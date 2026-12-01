@@ -16,7 +16,6 @@
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 547"%3E%3Crect width="100%25" height="100%25" fill="%23fff"/%3E%3Cg fill="%23171412" transform="translate%2851.5 0.0%29"%3E%3Cpath transform="matrix%281 0 0 -1 124.8 293.1%29" d="M0 0V-129.5H130C148-129.5 163.3-123.2 175.9-110.6 188.5-98 194.8-82.7 194.8-64.8 194.8-46.8 188.5-31.5 175.9-18.9 163.3-6.3 148 0 130 0ZM0 64.8H130C144.2 64.8 156.4 69.9 166.6 80 176.8 90.2 181.9 102.4 181.9 116.6 181.9 130.7 176.8 142.9 166.6 153.1 156.4 163.3 144.2 168.4 130 168.4H0ZM130 233.1C162.2 233.1 189.6 221.7 212.4 199 235.2 176.2 246.6 148.7 246.6 116.6 246.6 84.8 235.4 57.5 212.9 34.7 216.1 32.3 219 29.7 221.7 26.9 247 1.7 259.6-28.8 259.6-64.8 259.6-100.7 247-131.3 221.7-156.5 196.5-181.7 166-194.3 130-194.3H-64.8V233.1Z"/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/avif" href="media/hero-poster-720.avif" imagesrcset="media/hero-poster-720.avif 720w, media/hero-poster-1080.avif 1080w" imagesizes="(min-width: 1024px) 58vw, 100vw" fetchpriority="high">
 <script>
 /* Oferta: se decide antes del primer pintado. Estado por defecto del HTML: sin oferta. */
 var OFERTA={fin:'2026-12-03T04:59:59Z',cupon:'BLACKFRIDAY15',ultimoDia:'2026-12-02'};
@@ -46,14 +45,14 @@ fbq('track','ViewContent',{content_name:'Landing cursos',content_ids:['G10455744
    ========================================================================== */
 :root{
   --polvo:#F6EEE8; --nube:#FBF7F3; --blanco:#FFFFFF; --champan:#E3C39F; --arena:#ECDDD0;
-  --vino:#7A2420; --vino-2:#611A17; --sombra:#3A1310; --tinta:#2B1715; --suave:#6A4E47;
+  --vino:#7A2420; --vino-2:#611A17; --vino-hondo:#5A1A16; --sombra:#3A1310; --sombra-2:#2A0E0C; --tinta:#2B1715; --suave:#6A4E47;
   --luz:#FFF8F2; --humo:#D6C1B4;
   --linea:rgba(43,23,21,.14); --linea-luz:rgba(255,248,242,.18);
   --velo-alto:rgba(58,19,16,.55); --velo-medio:rgba(58,19,16,.45); --velo-bajo:rgba(58,19,16,.94);
   --halo:rgba(227,195,159,.55); --halo-suave:rgba(227,195,159,.28); --halo-oscuro:rgba(122,36,32,.42);
   --sombra-foto:0 40px 80px -40px rgba(90,28,22,.55);
   --sombra-barra:0 -14px 36px -20px rgba(90,28,22,.45);
-  --fondo-modal:rgba(30,10,8,.62);
+  --fondo-modal:rgba(30,10,8,.62); --error:#F2B7A6;
   --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .52 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --f-texto:"Jost","Century Gothic","Avenir Next",system-ui,sans-serif;
@@ -116,9 +115,10 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 
 /* ---------- Hero a sangre ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--sombra);color:var(--luz);isolation:isolate;overflow:hidden}
-.hero-medio{position:absolute;inset:0;z-index:-2}
-.hero-medio picture,.hero-medio img,.hero-medio video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.hero-medio video{opacity:0;transition:opacity var(--d-3) var(--curva)}
+/* Sin imagen fija: mientras carga el video, fondo vino de la paleta; el video entra con un fundido corto */
+.hero-medio{position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 55% at 50% 28%, var(--vino) 0%, transparent 70%),radial-gradient(70% 45% at 85% 70%, var(--halo-suave), transparent 70%),linear-gradient(180deg,var(--vino-hondo) 0%,var(--sombra) 60%,var(--sombra-2) 100%)}
+.hero-medio video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-medio video{opacity:0;transition:opacity 450ms var(--curva)}
 .hero-medio video.listo{opacity:1}
 .hero-velo{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
@@ -149,7 +149,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
   .hero{display:grid;grid-template-columns:46% 54%;background:var(--polvo);color:var(--tinta)}
   .hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 60% at 18% 30%, var(--halo) 0%, transparent 60%),radial-gradient(60% 60% at 40% 95%, var(--halo-suave), transparent 70%),var(--polvo)}
   .hero-medio{left:34%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
-  .hero-medio picture,.hero-medio img,.hero-medio video{object-position:50% 30%}
+  .hero-medio video{object-position:50% 30%}
   .hero-velo{display:none}
   .hero-col{grid-column:1;padding:24px 0 64px max(var(--m), calc((100vw - var(--ancho)) / 2))}
   .hero .caja{padding:0;max-width:none}
@@ -162,8 +162,6 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 
 /* ---------- Entrada (orquestada, una vez) ---------- */
 @keyframes aparece{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes enciende{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-.js .hero-medio picture{animation:enciende 1.6s var(--curva) both}
 .js .hero-texto > *{animation:aparece var(--d-3) var(--curva) both}
 .js .hero-texto > :nth-child(2){animation-delay:160ms}
 .js .revela{opacity:0;transform:translateY(24px);transition:opacity var(--d-4) var(--curva),transform var(--d-4) var(--curva)}
@@ -175,6 +173,10 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .clases h2 em{color:var(--champan)}
 .clases-texto{color:var(--humo);margin-top:16px;max-width:30rem}
 .registro{margin-top:28px;max-width:34rem}
+.frase{padding-top:56px}
+.frase p{font-family:var(--f-display);font-size:clamp(1.5rem, 1.2rem + 1.4vw, 2.3rem);line-height:1.2;max-width:22em}
+.frase em{color:var(--champan)}
+@media (min-width:1024px){.frase{padding-top:72px}}
 .registro-titulo{font-family:var(--f-display);font-size:var(--t-h3);line-height:1.15;margin-bottom:6px}
 .registro-titulo em{color:var(--champan)}
 .registro-sub{color:var(--humo);font-size:var(--t-meta);margin-bottom:16px}
@@ -198,8 +200,11 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
   .clases{padding:110px 0 120px}
   .clases-rejilla{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:0 64px;align-items:start}
   .clases-lado{grid-column:1}
-  .reels{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;margin:0;padding:0}
-  .reel{max-width:none;flex:none}
+  /* min-width:0 en los hijos de la rejilla: sin esto Safari/Firefox ensanchan la columna al tamaño
+     intrínseco de los pósteres (480 px c/u) y la tercera tarjeta se sale por la derecha */
+  .clases-lado{min-width:0}
+  .reels{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:780px;justify-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;margin:0;padding:0}
+  .reel{max-width:none;min-width:0;width:100%;flex:none}
   .reels .reel:nth-child(2){margin-top:72px}
   .reels .reel:nth-child(3){margin-top:144px}
   .reel-texto .display{font-size:1.35rem}
@@ -207,82 +212,106 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 @media (min-width:1024px) and (min-height:860px){.clases-lado{position:sticky;top:40px}}
 
 /* ---------- Formulario (página y ventana) ---------- */
-.tarjeta{background:var(--blanco);color:var(--tinta);padding:22px 20px 24px;border-radius:var(--radio);box-shadow:0 0 0 1px rgba(43,23,21,.06),0 40px 80px -46px rgba(0,0,0,.7)}
+/* Formulario como panel de vidrio vino oscuro con filete champán (en la página y en la ventana).
+   Contraste medido: texto luz 13,3:1 · humo 8,1:1 · champán 8,4:1 · error 8,1:1; borde de campo 3,2:1 */
+.tarjeta{container-type:inline-size;background:linear-gradient(160deg,rgba(255,248,242,.08),rgba(255,248,242,.03)),rgba(42,14,12,.35);color:var(--luz);padding:22px 20px 24px;border:1px solid rgba(227,195,159,.45);border-radius:var(--radio);box-shadow:inset 0 1px 0 rgba(255,248,242,.06),0 40px 80px -46px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .campo{margin:0 0 16px;padding:0;border:0;min-width:0}
-.campo > label,.opciones legend{display:block;font-weight:500;font-size:.9375rem;margin-bottom:6px;padding:0}
-.campo input[type=text],.campo input[type=email]{display:block;width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;color:var(--tinta);background:var(--nube);border:1px solid var(--suave);border-radius:var(--radio)}
-.campo input[aria-invalid=true]{border-color:var(--vino-2);box-shadow:inset 0 0 0 1px var(--vino-2)}
+.campo > label,.opciones legend{display:block;font-weight:500;font-size:.9375rem;margin-bottom:6px;padding:0;color:var(--luz)}
+.campo input[type=text],.campo input[type=email]{display:block;width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;color:var(--luz);background:rgba(255,248,242,.08);border:1px solid rgba(227,195,159,.6);border-radius:var(--radio);caret-color:var(--champan)}
+.campo input[type=text]:focus-visible,.campo input[type=email]:focus-visible{outline:2px solid var(--champan);outline-offset:2px;border-color:var(--champan)}
+.campo input[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
 .opciones-fila{display:grid;gap:8px}
-@media (min-width:480px){.opciones-fila{grid-template-columns:1fr 1fr}}
-.opcion{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;column-gap:10px;min-height:50px;padding:10px 14px;border:1px solid var(--linea);border-radius:var(--radio);cursor:pointer;line-height:1.3;font-size:.9375rem;transition:border-color var(--d-1),background-color var(--d-1)}
-.opcion:has(input:checked){border-color:var(--vino);background:var(--polvo)}
-.opcion input,.autoriza input{width:20px;height:20px;margin:0;accent-color:var(--vino);justify-self:center}
-.campo > label.autoriza,.autoriza{display:grid;font-weight:400;margin:0;grid-template-columns:20px minmax(0,1fr);align-items:start;column-gap:10px;cursor:pointer;font-size:.8125rem;line-height:1.5;color:var(--suave)}
+@container (min-width:440px){.opciones-fila{grid-template-columns:1fr 1fr}}
+.opcion{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;column-gap:10px;min-height:50px;padding:10px 14px;border:1px solid rgba(255,248,242,.22);border-radius:var(--radio);cursor:pointer;line-height:1.3;font-size:.9375rem;color:var(--luz);overflow-wrap:anywhere;transition:border-color var(--d-1),background-color var(--d-1)}
+.opcion:has(input:checked){border-color:var(--champan);background:rgba(227,195,159,.12)}
+.opcion input,.autoriza input{width:20px;height:20px;margin:0;accent-color:var(--champan);justify-self:center}
+.opcion input:focus-visible,.autoriza input:focus-visible{outline:2px solid var(--champan);outline-offset:2px}
+.campo > label.autoriza,.autoriza{display:grid;font-weight:400;margin:0;grid-template-columns:20px minmax(0,1fr);align-items:start;column-gap:10px;cursor:pointer;font-size:.8125rem;line-height:1.5;color:var(--humo)}
 .autoriza input{margin-top:1px}
-.error-campo{margin-top:6px;font-size:var(--t-meta);font-weight:500;color:var(--vino-2)}
+.error-campo{margin-top:6px;font-size:var(--t-meta);font-weight:500;color:var(--error)}
 .tarjeta .boton{width:100%}
-.estado-form{margin-top:10px;font-size:var(--t-meta);font-weight:500;color:var(--vino-2)}
+.estado-form{margin-top:10px;font-size:var(--t-meta);font-weight:500;color:var(--error)}
 .estado-form:empty{display:none}
-.form-ok h3{font-size:var(--t-h3);margin-bottom:8px}
-.form-ok h3 em{color:var(--vino)}
+.form-ok h3{font-size:var(--t-h3);margin-bottom:8px;color:var(--luz)}
+.form-ok h3 em{color:var(--champan)}
+.form-ok p{color:var(--humo)}
 .form-ok:focus{outline:none}
 .hueco-form{display:block}
 
-/* Ventana de registro: hoja inferior en celular, centrada en escritorio */
-.modal{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);background:var(--polvo);color:var(--tinta);border-radius:var(--radio) var(--radio) 0 0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -30px 60px -30px rgba(0,0,0,.5)}
+/* Ventana de registro: hoja inferior en celular, centrada en escritorio; mismo tono vino que «Así enseño» */
+.modal{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);background:radial-gradient(90% 40% at 85% 0%, var(--halo-oscuro), transparent 70%),var(--sombra);color:var(--luz);border-radius:var(--radio) var(--radio) 0 0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -30px 60px -30px rgba(0,0,0,.6);border-top:1px solid rgba(227,195,159,.45)}
 .modal::backdrop{background:var(--fondo-modal)}
 .modal[open]{animation:sube-hoja var(--d-2) var(--curva)}
 @keyframes sube-hoja{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.modal-cabeza{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 12px;background:var(--polvo)}
+.modal-cabeza{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 12px;background:var(--sombra)}
 .modal-cabeza h2{font-size:1.6rem;line-height:1.1}
-.modal-cabeza h2 em{color:var(--vino)}
-.modal-cerrar{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--linea);border-radius:var(--radio);background:transparent;cursor:pointer}
+.modal-cabeza h2 em{color:var(--champan)}
+.modal-cerrar{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(227,195,159,.5);border-radius:var(--radio);background:transparent;color:var(--luz);cursor:pointer}
+.modal :focus-visible{outline-color:var(--champan)}
 .modal-cuerpo{padding:0 20px calc(20px + env(safe-area-inset-bottom))}
-.modal-sub{color:var(--suave);font-size:var(--t-meta);margin-bottom:14px}
-.modal .tarjeta{box-shadow:0 0 0 1px var(--linea)}
-@media (min-width:768px){.modal{margin:auto;width:min(540px, calc(100% - 48px));max-height:calc(100dvh - 48px);border-radius:var(--radio)}.modal-cabeza{padding:26px 26px 12px}.modal-cuerpo{padding:0 26px 26px}}
+.modal-sub{color:var(--humo);font-size:var(--t-meta);margin-bottom:14px}
+@media (min-width:768px){.modal{margin:auto;width:min(540px, calc(100% - 48px));max-height:calc(100dvh - 48px);border-radius:var(--radio);border:1px solid rgba(227,195,159,.45)}.modal-cabeza{padding:26px 26px 12px}.modal-cuerpo{padding:0 26px 26px}}
 
-/* ---------- Cursos + Full Pass ---------- */
-.cursos{position:relative;background:var(--polvo);padding:88px 0 80px}
-.cursos h2 em{color:var(--vino)}
+/* ---------- Cursos + Full Pass: tocador de noche ----------
+   Fondo: la foto de la brocha (ya publicada) muy difuminada bajo un velo vino; tarjetas de vidrio con una
+   «muestra de pigmento» propia de cada curso. Primero lo que ganas; el precio y el botón, discretos. */
+.cursos{position:relative;padding:92px 0 132px;background:var(--sombra);color:var(--luz);isolation:isolate;overflow:hidden}
+.cursos-fondo{position:absolute;inset:-40px;z-index:-2}
+.cursos-fondo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:blur(26px) saturate(1.1);transform:scale(1.08);opacity:.55}
+.cursos::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 50% at 80% 10%, rgba(227,195,159,.16), transparent 70%),linear-gradient(180deg,rgba(58,19,16,.72) 0%,rgba(58,19,16,.86) 50%,var(--sombra) 100%),var(--grano)}
+.cursos h2 em{color:var(--champan)}
+.cursos .rotulo{color:var(--champan)}
 .cursos-intro{max-width:36rem;margin-bottom:36px}
-.cursos-intro p{margin-top:14px;color:var(--suave)}
-.oferta-rejilla{display:grid;gap:16px}
-.fp{position:relative;container-type:inline-size;background:var(--sombra);color:var(--luz);padding:30px 24px 28px;border-radius:var(--radio);overflow:hidden;isolation:isolate}
-.fp::before{content:"";position:absolute;z-index:-1;width:160%;aspect-ratio:1;right:-70%;top:-90%;background:radial-gradient(closest-side, rgba(227,195,159,.3), rgba(227,195,159,.08) 50%, transparent 72%)}
-.fp .rotulo{color:var(--champan);margin-bottom:6px}
-.fp-nombre{font-family:var(--f-display);font-size:clamp(2rem, 1.6rem + 2vw, 2.8rem);line-height:1}
-.fp-nombre em{color:var(--champan)}
-.fp-incluye{margin:18px 0 0;display:grid;gap:6px;color:var(--humo);font-size:.9375rem}
-.fp-incluye li{display:flex;justify-content:space-between;gap:12px}
-.fp-incluye .valor{white-space:nowrap;font-variant-numeric:tabular-nums}
-.fp-incluye .destacado{color:var(--luz)}
+.cursos-intro p{margin-top:14px;color:var(--humo)}
+.oferta-rejilla{display:grid;gap:20px}
+/* Pieza protagonista */
+.fp{position:relative;container-type:inline-size;padding:32px 24px 28px;border-radius:var(--radio);overflow:hidden;isolation:isolate;background:linear-gradient(160deg,rgba(227,195,159,.16),rgba(122,36,32,.28) 55%,rgba(42,14,12,.55));border:1px solid rgba(227,195,159,.5);box-shadow:inset 0 1px 0 rgba(255,248,242,.18),0 50px 90px -50px rgba(0,0,0,.8)}
+.fp::before{content:"";position:absolute;z-index:-1;width:150%;aspect-ratio:1;right:-75%;top:-85%;background:radial-gradient(closest-side, rgba(227,195,159,.34), rgba(227,195,159,.08) 52%, transparent 72%)}
+.fp .rotulo{margin-bottom:10px}
+.fp-titulo{font-family:var(--f-display);font-size:clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);line-height:1.04;letter-spacing:-.01em}
+.fp-titulo em{color:var(--champan)}
+.fp-gana{margin-top:14px;color:var(--humo);max-width:30rem}
+.fp-paleta{display:flex;gap:8px;margin-top:18px}
+.fp-paleta span{width:34px;height:14px;border-radius:50%;filter:blur(.3px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
 .fp-precio{margin-top:22px;padding-top:18px;border-top:1px solid var(--linea-luz)}
+.fp-ahorro{color:var(--champan);font-weight:500;font-size:var(--t-meta);letter-spacing:.04em}
 .fp-precio .linea-humo{color:var(--humo);font-size:var(--t-meta)}
 .fp-precio s{color:var(--humo)}
-.precio-grande{font-family:var(--f-display);font-style:italic;font-size:clamp(2.4rem, 15cqi, 4.4rem);line-height:1;color:var(--luz);margin-top:6px;letter-spacing:-.02em;white-space:nowrap}
-.precio-sub{margin-top:8px;color:var(--luz)}
-.nota-champan{color:var(--champan);font-weight:500;margin-top:8px}
+.precio-grande{font-family:var(--f-display);font-style:italic;font-size:clamp(2.3rem, 14cqi, 4rem);line-height:1;color:var(--luz);margin-top:8px;letter-spacing:-.02em;white-space:nowrap}
+.precio-sub{margin-top:8px;color:var(--humo)}
+.nota-champan{color:var(--champan);margin-top:6px;opacity:.9}
 .fp .boton{margin-top:22px;width:100%}
 .fp-seguro{margin-top:12px;color:var(--humo);font-size:var(--t-meta);text-align:center}
-.curso{background:var(--blanco);border-radius:var(--radio);padding:20px 20px 18px;box-shadow:0 0 0 1px var(--linea);display:flex;flex-direction:column}
-.curso h3{margin-bottom:6px}
-.curso h3 em{color:var(--vino)}
-.curso-desc{color:var(--suave);font-size:.9375rem;line-height:1.5}
-.curso-pie{margin-top:auto;padding-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.curso-precio{font-variant-numeric:tabular-nums;line-height:1.35}
-.curso-precio strong{font-weight:500;font-size:1.0625rem}
-.curso-precio s{color:var(--suave);font-size:.8125rem;margin-left:4px}
-.curso-precio .cop{display:block;color:var(--suave);font-size:.8125rem}
-.cursos-separado{display:grid;gap:12px}
-.nota-precios{margin-top:24px;max-width:44rem}
-@media (min-width:640px){.cursos-separado{grid-template-columns:1fr 1fr}}
+/* Cursos sueltos: tira deslizable en celular (receta táctil), rejilla en pantallas grandes */
+.cursos-separado{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:var(--m);padding:4px var(--m) 8px;margin-inline:calc(-1 * var(--m));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cursos-separado::-webkit-scrollbar{display:none}
+.curso{flex:0 0 84%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;padding:22px 20px 18px;border-radius:var(--radio);background:linear-gradient(165deg,rgba(255,248,242,.09),rgba(255,248,242,.03));border:1px solid rgba(255,248,242,.16);box-shadow:inset 0 1px 0 rgba(255,248,242,.1)}
+.curso:last-child{scroll-snap-align:end}
+.muestra{display:block;width:56px;height:20px;border-radius:50%;margin-bottom:16px;filter:blur(.4px);box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 6px 14px -6px rgba(0,0,0,.6)}
+.m-champan{background:radial-gradient(60% 80% at 35% 35%,#F6E2C8,#D9B48A 60%,#B88E63)}
+.m-rubor{background:radial-gradient(60% 80% at 35% 35%,#F0B3A2,#C9705F 60%,#9E4A3E)}
+.m-nude{background:radial-gradient(60% 80% at 35% 35%,#EBD0BA,#C59C82 60%,#9C7560)}
+.m-bronce{background:radial-gradient(60% 80% at 35% 35%,#E2B48E,#A8704A 60%,#7A4A2C)}
+.m-vino{background:radial-gradient(60% 80% at 35% 35%,#C4544A,#7A2420 60%,#4A1210)}
+.curso-gana{font-family:var(--f-display);font-style:italic;font-size:1.5rem;line-height:1.12;color:var(--luz)}
+.curso h3{font-family:var(--f-texto);font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--champan);margin:10px 0 8px}
+.curso-desc{color:var(--humo);font-size:.9375rem;line-height:1.5}
+.curso-para{color:var(--humo);font-size:.8125rem;margin-top:8px}
+.curso-para strong{color:var(--luz);font-weight:500}
+.curso-pie{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.curso-precio{font-variant-numeric:tabular-nums;line-height:1.35;font-size:.875rem;color:var(--humo)}
+.curso-precio strong{font-weight:500;color:var(--luz);font-size:.9375rem}
+.curso-precio s{margin-left:4px}
+.curso-precio .cop{display:block;font-size:.75rem}
+.nota-precios{margin-top:26px;max-width:44rem;color:var(--humo)}
+@media (min-width:640px){.curso{flex-basis:46%}}
 @media (min-width:1024px){
-  .cursos{padding:120px 0 110px}
-  .oferta-rejilla{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
-  .fp{padding:40px 36px 34px;display:flex;flex-direction:column}
+  .cursos{padding:120px 0 140px}
+  .oferta-rejilla{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:stretch}
+  .fp{padding:44px 38px 36px;display:flex;flex-direction:column}
   .fp .fp-precio{margin-top:auto}
-  .cursos-separado{gap:16px}
+  .cursos-separado{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible;margin:0;padding:0}
+  .curso{flex:none;align-self:stretch}
 }
 
 /* ---------- Trabajos: carril táctil ---------- */
@@ -318,6 +347,8 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .isa-texto h2{margin-bottom:18px;max-width:12ch}
 .isa-texto h2 em{color:var(--vino)}
 .isa-texto p{max-width:36rem}
+.isa-evento{display:none}
+@media (min-width:1024px){.isa-evento{display:block;width:240px;margin:40px 0 0 auto;box-shadow:var(--sombra-foto);border-radius:var(--radio);transform:rotate(-2deg)}.isa-evento img{border-radius:var(--radio);aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}}
 @media (min-width:1024px){
   .isa-rejilla{grid-template-columns:46% 1fr;align-items:stretch}
   .isa-foto{height:auto;max-height:none;min-height:620px}
@@ -343,15 +374,19 @@ details[open] > summary .mas{transform:rotate(45deg)}
 .ayuda{margin-top:28px}
 @media (min-width:1024px){.preguntas{padding:110px 0}.preg-rejilla{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 80px;align-items:start}.lista-preguntas{margin-top:0}}
 
-/* ---------- Pie con cierre ---------- */
-.pie{background:var(--sombra);color:var(--humo);font-size:var(--t-meta);position:relative;isolation:isolate;overflow:hidden}
-.cierre{position:relative;padding:96px 0 72px;text-align:center;color:var(--luz);isolation:isolate}
-.cierre::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 0%, var(--halo-oscuro), transparent 70%),var(--grano)}
-.cierre h2{margin:0 auto 18px;max-width:14ch;font-size:clamp(2rem, 1.4rem + 2.6vw, 3.4rem)}
+/* ---------- Cierre (restaurado tal como estaba publicado: foto a sangre con velo) ---------- */
+.cierre{position:relative;min-height:94svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:var(--luz);overflow:hidden;isolation:isolate;background:var(--sombra)}
+.cierre picture,.cierre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2}
+.cierre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(58,19,16,.2) 0%,rgba(58,19,16,.3) 35%,rgba(58,19,16,.9) 70%,var(--sombra) 100%)}
+.cierre .caja{padding-bottom:84px}
+.cierre h2{margin:0 auto 22px;max-width:13ch}
 .cierre h2 em{color:var(--champan)}
-.cierre p{max-width:30rem;margin:0 auto;font-size:1rem}
-.cierre .boton{margin-top:26px;width:100%;max-width:400px}
-.cierre .enlace{display:flex;justify-content:center;margin:6px auto 0;width:max-content}
+.cierre p{max-width:30rem;margin:0 auto;color:var(--luz)}
+.cierre .boton{margin-top:30px;width:100%;max-width:400px}
+.cierre .enlace{display:flex;justify-content:center;margin:8px auto 0;width:max-content}
+
+/* ---------- Pie ---------- */
+.pie{background:var(--sombra);color:var(--humo);font-size:var(--t-meta);position:relative}
 .pie-datos{padding:44px 0 calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--linea-luz)}
 .pie svg{height:44px;width:auto;color:var(--luz);margin-bottom:24px}
 .pie-datos p{max-width:40rem}
@@ -362,13 +397,43 @@ details[open] > summary .mas{transform:rotate(45deg)}
 .saltar{position:absolute;left:16px;top:-100px;z-index:40;background:var(--luz);color:var(--sombra);padding:12px 16px;border-radius:var(--radio)}
 .saltar:focus{top:16px}
 
-/* Barra fija: invita al video de bienvenida */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--nube);border-top:1px solid var(--linea);box-shadow:var(--sombra-barra);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform var(--d-2) var(--curva),visibility 0s linear var(--d-2)}
+/* ---------- Liquid Glass ----------
+   Vidrio translúcido con desenfoque y saturación, filete de luz, brillo especular arriba y sombra suave.
+   Refracción leve con filtro SVG solo donde el navegador lo admite en backdrop-filter (Chromium); en
+   Safari, iOS y Firefox queda el vidrio con desenfoque, y sin backdrop-filter, un respaldo opaco.
+   El desenfoque se limita a piezas pequeñas (barra, controles de video y el botón del hero). */
+.vidrio{position:relative;isolation:isolate;background:rgba(251,247,243,.74);border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px -18px rgba(42,14,12,.45);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%)}
+.vidrio::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%),radial-gradient(120% 60% at 50% -20%,rgba(255,255,255,.35),transparent 60%)}
+@supports (backdrop-filter:url(#a)) and (not (-webkit-touch-callout:none)){.vidrio{backdrop-filter:url(#refraccion) blur(16px) saturate(180%)}}
+/* Botones de vidrio teñido: el principal en vino (o champán sobre fondo oscuro), el secundario claro */
+.boton{background:linear-gradient(180deg,rgba(156,48,42,.96),rgba(110,28,24,.96));border:1px solid rgba(255,220,200,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.18),0 14px 30px -16px rgba(90,20,16,.75)}
+@media (hover:hover) and (pointer:fine){.boton:hover{background:linear-gradient(180deg,rgba(170,56,48,.98),rgba(122,34,30,.98));border-color:rgba(255,220,200,.5)}}
+.boton--champan{background:linear-gradient(180deg,rgba(246,226,200,.97),rgba(219,184,140,.97));border-color:rgba(255,255,255,.6);color:var(--sombra);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(120,80,40,.18),0 16px 34px -18px rgba(0,0,0,.6)}
+@media (hover:hover) and (pointer:fine){.boton--champan:hover{background:linear-gradient(180deg,#FFF3E4,#E8CCA6);border-color:#fff}}
+.boton--vidrio{background:linear-gradient(180deg,rgba(255,248,242,.16),rgba(255,248,242,.06));color:var(--luz);border:1px solid rgba(255,248,242,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -16px rgba(0,0,0,.6)}
+@media (hover:hover) and (pointer:fine){.boton--vidrio:hover{background:linear-gradient(180deg,rgba(255,248,242,.26),rgba(255,248,242,.1));border-color:rgba(227,195,159,.8)}}
+.boton--chico{min-height:44px;padding:10px 16px;font-size:.75rem;letter-spacing:.14em}
+.hero-accion .boton{-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+/* Controles de video: vidrio oscuro */
+.control-video,.boton-sonido{background:rgba(42,14,12,.38);border:1px solid rgba(255,248,242,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
+.boton-sonido[aria-pressed="true"]{background:linear-gradient(180deg,rgba(246,226,200,.95),rgba(219,184,140,.95));color:var(--sombra)}
+
+/* Barra fija de vidrio: invita al video de bienvenida (texto tinta sobre vidrio claro ≥ 8:1 aun sobre negro) */
+.barra{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:18px;padding:9px 9px 9px 18px;transform:translateY(160%);visibility:hidden;transition:transform var(--d-2) var(--curva),visibility 0s linear var(--d-2)}
 .barra.visible{transform:none;visibility:visible;transition:transform var(--d-2) var(--curva),visibility 0s}
-.barra-nombre{display:block;font-family:var(--f-display);font-size:1.0625rem;line-height:1.2}
+.barra-nombre{display:block;font-family:var(--f-display);font-size:1.0625rem;line-height:1.2;color:var(--tinta)}
 .barra-sub{display:block;font-size:.8125rem;color:var(--suave);line-height:1.35}
-.barra .boton{min-height:48px;padding-inline:20px;flex:none;letter-spacing:.12em}
-@media (min-width:768px){.barra{left:50%;right:auto;width:min(640px, calc(100% - 32px));bottom:16px;transform:translate(-50%,calc(100% + 24px));border:1px solid var(--linea);border-radius:var(--radio);padding:10px 12px 10px 22px}.barra.visible{transform:translate(-50%,0)}}
+.barra .boton{min-height:46px;padding-inline:18px;flex:none;letter-spacing:.12em;border-radius:12px}
+@media (min-width:768px){.barra{left:50%;right:auto;width:min(640px, calc(100% - 32px));bottom:16px;transform:translate(-50%,calc(100% + 40px))}.barra.visible{transform:translate(-50%,0)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidrio{background:var(--nube)}.control-video,.boton-sonido{background:var(--sombra)}}
+@media (prefers-reduced-transparency:reduce){.vidrio{background:var(--nube);-webkit-backdrop-filter:none;backdrop-filter:none}.control-video,.boton-sonido{background:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}.hero-accion .boton{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -383,12 +448,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
 
 <section class="hero sobre-video" id="inicio" aria-labelledby="titulo">
   <div class="hero-medio">
-    <picture>
-      <source type="image/avif" srcset="media/hero-poster-720.avif 720w, media/hero-poster-1080.avif 1080w" sizes="(min-width: 1024px) 58vw, 100vw">
-      <source type="image/webp" srcset="media/hero-poster-720.webp 720w, media/hero-poster-1080.webp 1080w" sizes="(min-width: 1024px) 58vw, 100vw">
-      <img src="media/hero-poster-720.jpg" srcset="media/hero-poster-720.jpg 720w, media/hero-poster-1080.jpg 1080w" sizes="(min-width: 1024px) 58vw, 100vw" width="720" height="940" alt="Isabella Jiménez Lafaurie con el look terminado" fetchpriority="high" decoding="async">
-    </picture>
-    <video id="video-hero" data-reel muted loop playsinline preload="none" aria-hidden="true" data-src="media/hero-pleno.mp4" data-src-movil="media/hero-movil.mp4"></video>
+    <video id="video-hero" data-reel muted loop playsinline preload="none" aria-hidden="true" data-base="hero" data-res="720" data-res-movil="720" data-res-lenta="480"></video>
   </div>
   <div class="hero-velo"></div>
   <div class="hero-col">
@@ -424,7 +484,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
       <p class="clases-texto">Clases prácticas, con consejos reales. Para aprender a maquillarte o perfeccionar tu técnica.</p>
       <div class="registro" id="registro">
         <p class="registro-titulo" id="t-registro">Recibe gratis mi <em>video de bienvenida</em></p>
-        <p class="registro-sub">Déjame tus datos y te lo enviaré a tu correo.</p>
+        <p class="registro-sub">Déjame tu nombre y tu correo, y cuéntame cómo vives el maquillaje. Con eso te enviaré a tu correo un video de bienvenida pensado para ti, completamente gratis.</p>
         <div class="hueco-form" id="hueco-form">
           <div class="tarjeta" id="tarjeta-registro">
             <form id="form-video" name="video-bienvenida" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="t-registro">
@@ -449,10 +509,10 @@ details[open] > summary .mas{transform:rotate(45deg)}
                 <p class="error-campo" id="e-perfil" hidden>Elige una de las dos opciones.</p>
               </fieldset>
               <div class="campo">
-                <label class="autoriza"><input type="checkbox" name="autorizacion" value="si" required aria-describedby="e-autoriza"><span>Autorizo a Bella by Isabella a usar mi nombre y mi correo para enviarme el video y novedades de los cursos (Ley 1581 de 2012). Puedo pedir que borren mis datos en bellabyisabella2@gmail.com.</span></label>
+                <label class="autoriza"><input type="checkbox" name="autorizacion" value="si" required aria-describedby="e-autoriza"><span>Autorizo a Bella by Isabella a guardar y usar mi nombre y mi correo para enviarme el video de bienvenida e información de los cursos, conforme a la Ley 1581 de 2012 de protección de datos personales. Puedo consultar, corregir o pedir que borren mis datos cuando quiera escribiendo a bellabyisabella2@gmail.com.</span></label>
                 <p class="error-campo" id="e-autoriza" hidden>Necesito tu autorización para guardar tus datos.</p>
               </div>
-              <button class="boton" type="submit">Quiero el video gratis</button>
+              <button class="boton boton--champan" type="submit">Quiero el video gratis</button>
               <p class="estado-form" id="form-estado" role="status" aria-live="polite"></p>
             </form>
             <div class="form-ok" id="form-ok" tabindex="-1" hidden>
@@ -470,7 +530,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
           <source type="image/webp" srcset="media/presentacion-poster-480.webp 480w, media/presentacion-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/presentacion-poster-480.jpg" srcset="media/presentacion-poster-480.jpg 480w, media/presentacion-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa hablando a cámara sobre sus cursos" loading="lazy" decoding="async">
         </picture>
-        <video data-reel muted loop playsinline preload="none" data-src="media/presentacion.mp4" data-src-movil="media/presentacion-movil.mp4"></video>
+        <video data-reel muted loop playsinline preload="none" data-base="presentacion" data-res="576" data-res-movil="576"></video>
         <div class="reel-velo"></div>
         <button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 25 s"><svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 5h3l4-3v10l-4-3h-3z" fill="currentColor"/><path d="M10.5 4.5c1 1.4 1 3.6 0 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><span class="etiqueta">Ver con sonido · 25 s</span></button>
         <div class="reel-texto"><figcaption>Te cuento qué vas a encontrar en mis cursos.</figcaption></div>
@@ -481,7 +541,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
           <source type="image/webp" srcset="media/tip-poster-480.webp 480w, media/tip-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/tip-poster-480.jpg" srcset="media/tip-poster-480.jpg 480w, media/tip-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa mirando a cámara antes de marcar los puntos de producto" loading="lazy" decoding="async">
         </picture>
-        <video data-reel muted loop playsinline preload="none" data-src="media/tip.mp4" data-src-movil="media/tip-movil.mp4"></video>
+        <video data-reel muted loop playsinline preload="none" data-base="tip" data-res="576" data-res-movil="576"></video>
         <div class="reel-velo"></div>
         <button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 27 s"><svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 5h3l4-3v10l-4-3h-3z" fill="currentColor"/><path d="M10.5 4.5c1 1.4 1 3.6 0 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><span class="etiqueta">Ver con sonido · 27 s</span></button>
         <div class="reel-texto"><figcaption>Un tip de mis redes: dónde van el corrector, el contorno y el rubor.</figcaption></div>
@@ -492,33 +552,42 @@ details[open] > summary .mas{transform:rotate(45deg)}
           <source type="image/webp" srcset="media/aerografia-poster-480.webp 480w, media/aerografia-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/aerografia-poster-480.jpg" srcset="media/aerografia-poster-480.jpg 480w, media/aerografia-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa con el aerógrafo en la mano" loading="lazy" decoding="async">
         </picture>
-        <video data-reel muted loop playsinline preload="none" data-src="media/aerografia.mp4" data-src-movil="media/aerografia-movil.mp4"></video>
+        <video data-reel muted loop playsinline preload="none" data-base="aerografia" data-res="576" data-res-movil="576"></video>
         <div class="reel-velo"></div>
         <button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 28 s"><svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 5h3l4-3v10l-4-3h-3z" fill="currentColor"/><path d="M10.5 4.5c1 1.4 1 3.6 0 5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><span class="etiqueta">Ver con sonido · 28 s</span></button>
         <div class="reel-texto"><span class="rotulo">El video del curso</span><p class="display">Especialización en <em>Aerografía</em></p><figcaption>No es tan difícil como crees.</figcaption></div>
       </figure>
     </div>
   </div>
+  <div class="caja frase revela">
+    <p>Para un buen maquillaje no siempre necesitas productos costosos, <em>solo productos de calidad.</em></p>
+  </div>
 </section>
 
-<section class="cursos" id="cursos" aria-labelledby="t-cursos">
+<section class="cursos oscuro" id="cursos" aria-labelledby="t-cursos">
+  <div class="cursos-fondo" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset="media/foto-brocha-480.avif 480w" sizes="100vw">
+      <source type="image/webp" srcset="media/foto-brocha-480.webp 480w" sizes="100vw">
+      <img src="media/foto-brocha-480.jpg" width="480" height="600" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
   <div class="caja">
     <div class="cursos-intro revela">
       <span class="rotulo">Cuatro cursos, juntos o por separado</span>
       <h2 id="t-cursos">Qué vas a <em>aprender</em></h2>
-      <p>Son para todas: si estás empezando, si amas el maquillaje, si ya maquillas profesionalmente o si solo quieres recordar un paso a paso.</p>
+      <p>Son para todas: si estás empezando, si amas el maquillaje, si ya maquillas profesionalmente o si solo quieres recordar un paso a paso. En cada curso te muestro los productos que uso y te los explico módulo por módulo.</p>
     </div>
     <div class="oferta-rejilla">
       <article class="fp" id="full-pass" aria-labelledby="t-fp">
-        <span class="rotulo">El paquete completo</span>
-        <h3 class="fp-nombre" id="t-fp">Full Pass <em>VIP</em></h3>
-        <ul class="fp-incluye">
-          <li><span>Los 4 cursos</span><span class="valor">US$ 19 + 29 + 47 + 57</span></li>
-          <li class="destacado"><span>Asesoría de 20 minutos conmigo</span><span class="valor">Solo en el Full Pass</span></li>
-        </ul>
+        <span class="rotulo">Full Pass VIP</span>
+        <h3 class="fp-titulo" id="t-fp">Los 4 cursos + <em>20 minutos de asesoría conmigo</em></h3>
+        <p class="fp-gana">Aprendes el paso a paso completo, de la piel al aerógrafo, y después miramos juntas tu kit y resolvemos tus preguntas puntuales.</p>
+        <div class="fp-paleta" aria-hidden="true"><span class="m-champan"></span><span class="m-rubor"></span><span class="m-nude"></span><span class="m-bronce"></span><span class="m-vino"></span></div>
         <div class="fp-precio">
-          <p class="linea-humo">Por separado: US$ 152</p>
+          <p class="linea-humo">Por separado: US$ 152 <span aria-hidden="true">(19 + 29 + 47 + 57)</span></p>
           <div class="solo-oferta">
+            <p class="fp-ahorro">Ahorras US$ 69,55</p>
             <p class="linea-humo">Full Pass VIP: <s><span class="vh">antes 97 dólares</span><span aria-hidden="true">US$ 97</span></s></p>
             <p class="precio-grande">≈ $305.000</p>
             <p class="precio-sub meta">pesos colombianos · US$ 82,45 con el cupón BLACKFRIDAY15</p>
@@ -526,49 +595,62 @@ details[open] > summary .mas{transform:rotate(45deg)}
             <p class="nota-champan meta solo-ultimo-dia">Termina hoy a las 11:59 p. m., hora de Colombia.</p>
           </div>
           <div class="sin-oferta">
+            <p class="fp-ahorro">Ahorras US$ 55</p>
             <p class="precio-grande">≈ $359.000</p>
             <p class="precio-sub meta">pesos colombianos · US$ 97</p>
           </div>
-          <a class="boton boton--champan" id="boton-fp" href="https://pay.hotmart.com/G104557448S?off=8d5zz3tl" data-producto="full-pass" data-ubicacion="full-pass">Comprar el Full Pass VIP</a>
+          <a class="boton boton--champan" id="boton-fp" href="https://pay.hotmart.com/G104557448S?off=8d5zz3tl" data-producto="full-pass" data-ubicacion="full-pass">Quiero el Full Pass VIP</a>
           <p class="fp-seguro">Pago seguro por Hotmart · Garantía de 7 días</p>
         </div>
       </article>
-      <div class="cursos-separado">
-        <article class="curso">
-          <h3>Soft Glam <em>Express</em></h3>
-          <p class="curso-desc">Un look Soft Glam que haces en 15 minutos: preparación de piel, unificación, ojos simplificados y sellado.</p>
+      <div class="cursos-separado" role="list" aria-label="Cursos por separado" tabindex="0">
+        <article class="curso" role="listitem">
+          <span class="muestra m-champan" aria-hidden="true"></span>
+          <p class="curso-gana">Un look listo en 15 minutos</p>
+          <h3>Soft Glam Express</h3>
+          <p class="curso-desc">Preparación de piel, unificación, ojos simplificados y sellado.</p>
+          <p class="curso-para"><strong>Para quién:</strong> para ti, si tienes poco tiempo y quieres salir arreglada.</p>
           <div class="curso-pie">
             <p class="curso-precio"><span class="solo-oferta"><strong>US$ 16,15</strong><s><span class="vh">antes 19 dólares</span><span aria-hidden="true">US$ 19</span></s><span class="cop">≈ $60.000 pesos</span></span><span class="sin-oferta"><strong>US$ 19</strong><span class="cop">≈ $70.000 pesos</span></span></p>
-            <a class="boton boton--linea boton--chico" href="https://pay.hotmart.com/G104559133N" data-producto="express" data-ubicacion="curso-express" aria-label="Comprar Soft Glam Express">Comprar</a>
+            <a class="boton boton--vidrio boton--chico" href="https://pay.hotmart.com/G104559133N" data-producto="express" data-ubicacion="curso-express" aria-label="Quiero el curso Soft Glam Express">Quiero este curso</a>
           </div>
         </article>
-        <article class="curso">
-          <h3>Soft Glam <em>Masterclass</em></h3>
-          <p class="curso-desc">Más de 30 minutos de clase: luz y contorno, difuminado y sellado para un look social que dure.</p>
+        <article class="curso" role="listitem">
+          <span class="muestra m-rubor" aria-hidden="true"></span>
+          <p class="curso-gana">Luz, contorno y un look social que dure</p>
+          <h3>Soft Glam Masterclass</h3>
+          <p class="curso-desc">Más de 30 minutos de clase: luz y contorno, difuminado y sellado.</p>
+          <p class="curso-para"><strong>Para quién:</strong> aficionadas al maquillaje y maquilladoras en formación.</p>
           <div class="curso-pie">
             <p class="curso-precio"><span class="solo-oferta"><strong>US$ 24,65</strong><s><span class="vh">antes 29 dólares</span><span aria-hidden="true">US$ 29</span></s><span class="cop">≈ $91.000 pesos</span></span><span class="sin-oferta"><strong>US$ 29</strong><span class="cop">≈ $107.000 pesos</span></span></p>
-            <a class="boton boton--linea boton--chico" href="https://pay.hotmart.com/U104513105Q" data-producto="masterclass" data-ubicacion="curso-masterclass" aria-label="Comprar Soft Glam Masterclass">Comprar</a>
+            <a class="boton boton--vidrio boton--chico" href="https://pay.hotmart.com/U104513105Q" data-producto="masterclass" data-ubicacion="curso-masterclass" aria-label="Quiero el curso Soft Glam Masterclass">Quiero este curso</a>
           </div>
         </article>
-        <article class="curso">
-          <h3>Protocolo de <em>Piel Blindada</em></h3>
+        <article class="curso" role="listitem">
+          <span class="muestra m-nude" aria-hidden="true"></span>
+          <p class="curso-gana">Una piel preparada para que el maquillaje dure</p>
+          <h3>Protocolo de Piel Blindada</h3>
           <p class="curso-desc">6 clases: química cosmética, preparación de la piel, diluyentes y blindajes, capas finas y sellado.</p>
+          <p class="curso-para"><strong>Para quién:</strong> para quien necesita que el maquillaje dure.</p>
           <div class="curso-pie">
             <p class="curso-precio"><span class="solo-oferta"><strong>US$ 39,95</strong><s><span class="vh">antes 47 dólares</span><span aria-hidden="true">US$ 47</span></s><span class="cop">≈ $148.000 pesos</span></span><span class="sin-oferta"><strong>US$ 47</strong><span class="cop">≈ $174.000 pesos</span></span></p>
-            <a class="boton boton--linea boton--chico" href="https://pay.hotmart.com/O104515487D" data-producto="piel" data-ubicacion="curso-piel" aria-label="Comprar Protocolo de Piel Blindada">Comprar</a>
+            <a class="boton boton--vidrio boton--chico" href="https://pay.hotmart.com/O104515487D" data-producto="piel" data-ubicacion="curso-piel" aria-label="Quiero el curso Protocolo de Piel Blindada">Quiero este curso</a>
           </div>
         </article>
-        <article class="curso">
-          <h3>Especialización en <em>Aerografía</em></h3>
-          <p class="curso-desc">13 clases: partes del equipo, microcapas, dilución, mantenimiento y dos técnicas de piel, 100 % con aerógrafo e híbrida.</p>
+        <article class="curso" role="listitem">
+          <span class="muestra m-bronce" aria-hidden="true"></span>
+          <p class="curso-gana">Pieles de alta definición con aerógrafo</p>
+          <h3>Especialización en Aerografía</h3>
+          <p class="curso-desc">13 clases: partes del equipo, microcapas, dilución, mantenimiento y dos técnicas de piel, 100 % con aerógrafo e híbrida. Te enseño a convertir tus productos convencionales en los correctos para el aerógrafo. No es tan difícil como crees. <a class="enlace" href="#video-aerografia">Ver el video del curso · 28 s</a></p>
+          <p class="curso-para"><strong>Para quién:</strong> novias, fotografía en alta definición y clientas exigentes.</p>
           <div class="curso-pie">
             <p class="curso-precio"><span class="solo-oferta"><strong>US$ 48,45</strong><s><span class="vh">antes 57 dólares</span><span aria-hidden="true">US$ 57</span></s><span class="cop">≈ $179.000 pesos</span></span><span class="sin-oferta"><strong>US$ 57</strong><span class="cop">≈ $211.000 pesos</span></span></p>
-            <a class="boton boton--linea boton--chico" href="https://pay.hotmart.com/E104556562M" data-producto="aerografia" data-ubicacion="curso-aerografia" aria-label="Comprar Especialización en Aerografía">Comprar</a>
+            <a class="boton boton--vidrio boton--chico" href="https://pay.hotmart.com/E104556562M" data-producto="aerografia" data-ubicacion="curso-aerografia" aria-label="Quiero el curso Especialización en Aerografía">Quiero este curso</a>
           </div>
         </article>
       </div>
     </div>
-    <p class="nota-precios meta suave">Los precios están en dólares de Estados Unidos (US$). Si pagas desde Colombia, Hotmart te muestra el valor en pesos colombianos al cambio del día; por eso el valor en pesos es aproximado. Puedes pagar con tarjeta, hasta en 12 cuotas, o con Nequi.</p>
+    <p class="nota-precios meta">Los precios están en dólares de Estados Unidos (US$). Si pagas desde Colombia, Hotmart te muestra el valor en pesos colombianos al cambio del día; por eso el valor en pesos es aproximado. Pagas en Hotmart con tarjeta, hasta en 12 cuotas, o con Nequi.</p>
   </div>
 </section>
 
@@ -576,6 +658,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
   <div class="caja trabajos-cabeza revela">
     <span class="rotulo">Más de 9.000 clientas en 9 años</span>
     <h2 id="t-trabajos">Maquillajes hechos <em>por mí</em></h2>
+    <p class="suave">Esta es la piel y el acabado que enseño.</p>
   </div>
   <ul class="galeria" aria-label="Galería de maquillajes" tabindex="0">
     <li><picture><source type="image/avif" srcset="media/trabajo-1-480.avif 480w, media/trabajo-1-800.avif 800w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 44vw, 80vw"><source type="image/webp" srcset="media/trabajo-1-480.webp 480w, media/trabajo-1-800.webp 800w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 44vw, 80vw"><img src="media/trabajo-1-480.jpg" srcset="media/trabajo-1-480.jpg 480w, media/trabajo-1-800.jpg 800w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 44vw, 80vw" width="480" height="600" alt="Maquillaje social con ojos ahumados y labios nude" loading="lazy" decoding="async"></picture></li>
@@ -601,6 +684,13 @@ details[open] > summary .mas{transform:rotate(45deg)}
       <span class="rotulo">Isabella Jiménez Lafaurie</span>
       <h2 id="t-isa">Empecé maquillando en el <em>comedor</em> de mi casa</h2>
       <p>Soy Isa, maquilladora hace 9 años. Mi primera clienta la maquillé en el comedor del apartamento donde vivía en Bogotá; hoy Bella by Isabella es un estudio en Bucaramanga donde trabajamos unas ocho mujeres. Me he certificado con maquilladores nacionales e internacionales y he atendido a más de 9.000 clientas.</p>
+      <div class="isa-evento">
+        <picture>
+          <source type="image/avif" srcset="media/foto-evento-480.avif 480w, media/foto-evento-800.avif 800w" sizes="240px" media="(min-width: 1024px)">
+          <source type="image/webp" srcset="media/foto-evento-480.webp 480w, media/foto-evento-800.webp 800w" sizes="240px" media="(min-width: 1024px)">
+          <img src="media/foto-evento-480.jpg" width="480" height="600" alt="Isa maquillando a una modelo frente a un espejo" loading="lazy" decoding="async">
+        </picture>
+      </div>
     </div>
   </div>
 </section>
@@ -627,18 +717,24 @@ details[open] > summary .mas{transform:rotate(45deg)}
   </div>
 </section>
 
+<section class="cierre sobre-video" id="cierre" aria-labelledby="t-cierre">
+  <picture>
+    <source type="image/avif" srcset="media/hero-poster-720.avif 720w, media/hero-poster-1080.avif 1080w" sizes="100vw">
+    <source type="image/webp" srcset="media/hero-poster-720.webp 720w, media/hero-poster-1080.webp 1080w" sizes="100vw">
+    <img src="media/hero-poster-720.jpg" srcset="media/hero-poster-720.jpg 720w, media/hero-poster-1080.jpg 1080w" sizes="100vw" width="720" height="940" alt="" loading="lazy" decoding="async">
+  </picture>
+  <div class="caja revela">
+    <h2 id="t-cierre">Aunque nadie te lo haya dicho, <em>tú también puedes lograr esto</em></h2>
+    <p class="solo-oferta">Los cuatro cursos y una asesoría conmigo por cerca de $305.000 pesos (US$ 82,45) con el cupón BLACKFRIDAY15, hasta el miércoles 2 de diciembre.</p>
+    <p class="sin-oferta">Los cuatro cursos y una asesoría conmigo por cerca de $359.000 pesos (US$ 97).</p>
+    <a class="boton boton--champan" id="boton-cierre" href="https://pay.hotmart.com/G104557448S?off=8d5zz3tl" data-producto="full-pass" data-ubicacion="cierre">Comprar el Full Pass VIP</a>
+    <a class="enlace" href="#cursos">Prefiero empezar por un curso</a>
+  </div>
+</section>
+
 </main>
 
 <footer class="pie">
-  <div class="cierre" id="cierre">
-    <div class="caja revela">
-      <h2>Aunque nadie te lo haya dicho, <em>tú también puedes lograr esto</em></h2>
-      <p class="solo-oferta">Los cuatro cursos y una asesoría conmigo por cerca de $305.000 pesos (US$ 82,45) con el cupón BLACKFRIDAY15, hasta el miércoles 2 de diciembre.</p>
-      <p class="sin-oferta">Los cuatro cursos y una asesoría conmigo por cerca de $359.000 pesos (US$ 97).</p>
-      <a class="boton boton--champan" id="boton-cierre" href="https://pay.hotmart.com/G104557448S?off=8d5zz3tl" data-producto="full-pass" data-ubicacion="cierre">Comprar el Full Pass VIP</a>
-      <a class="enlace" href="#cursos">Prefiero empezar por un curso</a>
-    </div>
-  </div>
   <div class="pie-datos">
     <div class="caja">
       <svg role="img" aria-label="Bella makeup studio" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2338 938" fill="currentColor"><path transform="matrix(1 0 0 -1 75.0 249.3)" d="M0 0V-134.1H134.6C153.2-134.1 169-127.5 182-114.5 195.1-101.4 201.6-85.6 201.6-67 201.6-48.4 195.1-32.6 182-19.6 169-6.5 153.2 0 134.6 0ZM0 67H134.6C149.2 67 161.8 72.3 172.4 82.8 182.9 93.4 188.2 106 188.2 120.6 188.2 135.3 182.9 147.9 172.4 158.4 161.8 169 149.2 174.3 134.6 174.3H0ZM134.6 241.3C167.8 241.3 196.3 229.5 219.8 205.9 243.4 182.3 255.2 153.9 255.2 120.6 255.2 87.8 243.6 59.5 220.4 35.9 223.6 33.4 226.6 30.7 229.5 27.9 255.6 1.8 268.6-29.9 268.6-67 268.6-104.2 255.6-135.8 229.5-161.9 203.4-188 171.8-201.1 134.6-201.1H-67V241.3Z"/><path transform="matrix(1 0 0 -1 843.8 8.0)" d="M0 0V-67H-214.5V-187.7H-53.6V-254.7H-214.5V-375.3H0V-442.4H-281.5V0Z"/><path transform="matrix(1 0 0 -1 1049.5 8.0)" d="M0 0H67V-375.3H268.1V-442.4H0Z"/><path transform="matrix(1 0 0 -1 1483.1 8.0)" d="M0 0H67V-375.3H268.1V-442.4H0Z"/><path transform="matrix(1 0 0 -1 2192.3 316.3)" d="M0 0-95.4 204.3-190.9 0ZM31.1-67H-223.1L-254.2-134.1H-328.2L-121.7 308.3H-70.2L137.3-134.1H62.2Z"/><path transform="matrix(1 0 0 -1 1470.4 718.2)" d="M0 0H-15.2V80.9C-15.2 92.1-19.1 101.6-27 109.5-34.9 117.4-44.4 121.3-55.6 121.3-66.8 121.3-76.3 117.4-84.1 109.6-87 106.8-89.3 103.8-91 100.7V0H-106.2V131.4H-91V123.8C-81 132.3-69.2 136.5-55.6 136.5-40.2 136.5-27.1 131.1-16.2 120.3-13.9 117.9-11.9 115.5-10.1 113-8.2 115.6-6.1 118-3.8 120.3 6.9 131.1 20 136.5 35.4 136.5 50.8 136.5 63.9 131.1 74.7 120.2 85.6 109.4 91 96.3 91 80.9V0H75.8V80.9C75.8 92.1 71.9 101.6 64 109.5 56.1 117.4 46.6 121.3 35.4 121.3 24.2 121.3 14.7 117.4 6.9 109.6 4 106.8 1.8 103.8 0 100.7Z"/><path transform="matrix(1 0 0 -1 1708.0 628.8)" d="M0 0C-2.7 5.7-6.4 10.9-11.1 15.8-22 26.6-35.2 32-50.6 32-65.9 32-79 26.5-89.9 15.7-100.7 4.8-106.2-8.3-106.2-23.7-106.2-39-100.7-52.1-89.9-63-79-73.8-65.9-79.3-50.6-79.3-35.2-79.3-22-73.8-11.1-62.9-6.4-58.2-2.7-53 0-47.3ZM0 42.3H15.2V-89.4H0V-73.2C-14.2-87.4-31-94.4-50.6-94.4-70.1-94.4-86.8-87.5-100.6-73.7-114.4-59.9-121.3-43.2-121.3-23.7-121.3-4.1-114.4 12.6-100.6 26.4-86.8 40.2-70.1 47.1-50.6 47.1-31 47.1-14.2 40 0 25.9Z"/><path transform="matrix(1 0 0 -1 1854.4 586.7)" d="M0 0-47.7-65.7 0-131.4H-18.8L-66.5-65.7-18.8 0ZM-75.6-131.4H-90.8V35.4H-75.6Z"/><path transform="matrix(1 0 0 -1 1979.4 608.1)" d="M0 0C-9.7 7.5-21 11.3-33.8 11.3-49.1 11.3-62.3 5.9-73.1-5-84-15.8-89.4-28.9-89.4-44.3-89.4-57.1-85.6-68.4-78.1-78.1ZM-67.3-88.8C-57.6-96.2-46.4-99.9-33.8-99.9-18.4-99.9-5.3-94.4 5.7-83.5L16.4-94.2C2.5-108.1-14.2-115.1-33.8-115.1-53.3-115.1-70-108.2-83.8-94.3-97.6-80.5-104.5-63.8-104.5-44.3-104.5-24.7-97.6-8.1-83.8 5.8-70 19.6-53.3 26.5-33.8 26.5-14.2 26.5 2.5 19.6 16.4 5.9 18.1 4 19.8 2 21.4 0Z"/><path transform="matrix(1 0 0 -1 2137.7 679.9)" d="M0 0V93.2H15.2V-38.2H0L.003-25.1C-12.7-37.2-27.8-43.3-45.5-43.3-63.7-43.3-79.2-36.9-92-24.1-104.8-11.3-111.2 4.2-111.2 22.4V93.2H-96.1V22.4C-96.1 8.4-91.1-3.5-81.3-13.3-71.5-23.2-59.5-28.1-45.5-28.1-31.5-28.1-19.6-23.2-9.7-13.3-5.7-9.3-2.4-4.9 0 0"/><path transform="matrix(1 0 0 -1 2208.3 676.1)" d="M0 0C2.7-5.7 6.5-10.9 11.3-15.8 22.1-26.6 35.2-32 50.6-32 65.9-32 79-26.5 89.9-15.7 100.7-4.8 106.2 8.3 106.2 23.7 106.2 39 100.7 52.1 89.9 63 79 73.8 65.9 79.3 50.6 79.3 35.2 79.3 22.1 73.8 11.3 62.9 6.5 58.2 2.7 53 0 47.3ZM0-77.5H-15.2V89.4H0V73.2C14.2 87.4 31 94.4 50.6 94.4 70.1 94.4 86.8 87.5 100.6 73.7 114.4 59.9 121.3 43.2 121.3 23.7 121.3 4.1 114.4-12.6 100.6-26.4 86.8-40.2 70.1-47.1 50.6-47.1 31-47.1 14.2-40 0-25.9Z"/><path transform="matrix(1 0 0 -1 1374.3 905.4)" d="M0 0C12-6.6 24.2-9.9 36.6-9.9 47.3-9.9 55.9-7.8 62.5-3.4 69.1 .875 72.4 6.6 72.4 13.8 72.4 19 70.8 23.5 67.7 27.1 64.6 30.7 59.7 33.3 52.8 34.8L24.5 41.7C14 44.8 6 49.5 .708 55.8-4.6 62.1-7.3 69.8-7.3 78.7-7.3 88.9-3.2 97.7 5.1 105.1 13.3 112.4 24.2 116.2 37.8 116.5 57 116.5 73 111.2 85.9 100.5L74.2 90.4C63.7 97.7 51.6 101.3 38 101.3 28.2 101 20.7 98.7 15.6 94.1 10.4 89.6 7.9 84.4 7.9 78.5 7.9 73.3 9.5 68.9 12.7 65.2 16 61.5 21 58.7 27.7 56.8L57.4 49.1C66.9 46.8 74.2 42.6 79.6 36.5 84.9 30.4 87.6 22.8 87.6 13.8 87.6 2.3 82.8-7 73.2-14.3 63.6-21.5 51.4-25.1 36.6-25.1 19.7-25.1 4.2-20.7-10.1-11.9Z"/><path transform="matrix(1 0 0 -1 1491.0 758.6)" d="M0 0H15.2V-35.4H35.4V-50.6H15.2V-166.8H0Z"/><path transform="matrix(1 0 0 -1 1657.8 887.2)" d="M0 0V93.2H15.2V-38.2H0L.003-25.1C-12.7-37.2-27.8-43.3-45.5-43.3-63.7-43.3-79.2-36.9-92-24.1-104.8-11.3-111.2 4.2-111.2 22.4V93.2H-96.1V22.4C-96.1 8.4-91.1-3.5-81.3-13.3-71.5-23.2-59.5-28.1-45.5-28.1-31.5-28.1-19.6-23.2-9.7-13.3-5.7-9.3-2.4-4.9 0 0"/><path transform="matrix(1 0 0 -1 1824.9 836.1)" d="M0 0C-2.7 5.7-6.5 10.9-11.3 15.8-22.1 26.6-35.2 32-50.6 32-65.9 32-79 26.5-89.9 15.7-100.7 4.8-106.2-8.3-106.2-23.7-106.2-39-100.7-52.1-89.9-63-79-73.8-65.9-79.3-50.6-79.3-35.2-79.3-22.1-73.8-11.3-62.9-6.5-58.2-2.7-53 0-47.3ZM0 77.5H15.2V-89.4H0V-73.2C-14.2-87.4-31-94.4-50.6-94.4-70.1-94.4-86.8-87.5-100.6-73.7-114.4-59.9-121.3-43.2-121.3-23.7-121.3-4.1-114.4 12.6-100.6 26.4-86.8 40.2-70.1 47.1-50.6 47.1-31 47.1-14.2 40 0 25.9Z"/><path transform="matrix(1 0 0 -1 -606.5 1451.2)" d="M2501.9 525.7H2486.7V657.2H2501.9Z"/><path transform="matrix(1 0 0 -1 1996.5 804.1)" d="M0 0C-15.4 0-28.5-5.4-39.3-16.3-50.2-27.1-55.6-40.2-55.6-55.6-55.6-71-50.2-84.1-39.3-94.9-28.5-105.8-15.4-111.2 0-111.2 15.4-111.2 28.5-105.8 39.3-94.9 50.2-84.1 55.6-71 55.6-55.6 55.6-40.2 50.2-27.1 39.3-16.3 28.5-5.4 15.4 0 0 0M70.8-55.6C70.8-75.2 63.9-91.8 50.1-105.7 36.2-119.5 19.5-126.4 0-126.4-19.5-126.4-36.2-119.5-50.1-105.7-63.9-91.8-70.8-75.2-70.8-55.6-70.8-36.1-63.9-19.4-50.1-5.6-36.2 8.3-19.5 15.2 0 15.2 19.5 15.2 36.2 8.3 50.1-5.6 63.9-19.4 70.8-36.1 70.8-55.6"/></svg>
@@ -653,7 +749,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
   </div>
 </footer>
 
-<div class="barra" id="barra">
+<div class="barra vidrio" id="barra">
   <div>
     <span class="barra-nombre">Mi video de bienvenida</span>
     <span class="barra-sub">Gratis, a tu correo</span>
@@ -671,6 +767,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
   </div>
 </dialog>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="refraccion" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="r"/><feGaussianBlur in="r" stdDeviation="2" result="rs"/><feDisplacementMap in="SourceGraphic" in2="rs" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1351217757048069&amp;ev=PageView&amp;noscript=1"></noscript>
 <script>
 (function(){
@@ -684,7 +781,8 @@ var PRODUCTOS={
 'aerografia':{nombre:'Especialización en Aerografía',codigo:'E104556562M',base:'https://pay.hotmart.com/E104556562M',usd:57,usdOferta:48.45}
 };
 var d=document,raiz=d.documentElement,$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
-var reducido=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+/* Con ahorro de datos o red 2G nada arranca solo: queda el póster y la persona decide */
+var cx=navigator.connection||{},reducido=matchMedia('(prefers-reduced-motion: reduce)').matches||!!cx.saveData||/(^|-)2g$/.test(cx.effectiveType||'');
 function px(){try{if(window.fbq)fbq.apply(null,arguments)}catch(e){}}
 
 /* Enlaces de pago */
@@ -721,10 +819,22 @@ b.addEventListener('click',function(e){if(e.detail&&(arr||performance.now()-ulti
 /* Videos: solo uno a la vez, el más visible; sonido solo si la persona lo activa */
 var videos=$$('video[data-reel]'),vh=d.getElementById('video-hero'),ch=d.getElementById('control-hero'),
 cargado=false,visibles=new Map(),pausaUsuario=new Set(),actual=null;
-function fuente(v){if(!v.src){v.src=(innerWidth<1024&&v.dataset.srcMovil)||v.dataset.src;v.addEventListener('playing',function(){v.classList.add('listo')})}}
+/* Cada video existe en AV1, HEVC y H.264. Se ofrecen como <source> en ese orden con su codec exacto:
+   el navegador toma el primero que sabe decodificar y, si uno falla, pasa al siguiente. Celular usa la
+   versión de menor resolución. Nada se pide hasta que el video está cerca de la pantalla. */
+var CODECS=[['av1','video/mp4; codecs="av01.0.08M.08"'],['hevc','video/mp4; codecs="hvc1.1.6.L120.90"'],['h264','video/mp4; codecs="avc1.640028"']];
+function fuente(v){if(v.dataset.listo)return;v.dataset.listo=1;
+/* Con red 3G (donde el navegador lo informa) el hero usa su versión liviana */
+var lenta=cx.effectiveType=='3g';
+var res=innerWidth<1024?(lenta&&v.dataset.resLenta||v.dataset.resMovil):v.dataset.res;
+CODECS.forEach(function(c){if(c[0]=='h264'||v.canPlayType(c[1])){var s=d.createElement('source');s.src='media/'+v.dataset.base+'-'+(c[0]!='av1'&&res==v.dataset.res&&v.dataset.resRespaldo||res)+'-'+c[0]+'.mp4';s.type=c[1];v.appendChild(s)}});
+v.addEventListener('playing',function(){v.classList.add('listo')})}
 function estadoHero(play){ch.dataset.estado=play?'play':'pausa';ch.setAttribute('aria-label',play?'Pausar video':'Reproducir video')}
 vh.addEventListener('playing',function(){estadoHero(true);ch.hidden=false});
 vh.addEventListener('pause',function(){estadoHero(false)});
+/* El archivo del hero es [últimos 2 s] + [video completo]: la introducción se ve una vez y el bucle
+   vuelve a t = 2 s (cuadro clave forzado), no a 0. Sin JavaScript, el atributo loop vuelve a 0. */
+vh.loop=false;vh.addEventListener('ended',function(){vh.currentTime=2;if(!pausaUsuario.has(vh))reproducir(vh)});
 function reproducir(v){fuente(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(v===vh){estadoHero(false);ch.hidden=false}})}
 function elegir(){if(!cargado)return;var mejor=null,r=0;
 visibles.forEach(function(rat,v){if(rat>r&&rat>=.45){r=rat;mejor=v}});
@@ -745,8 +855,9 @@ b.setAttribute('aria-pressed','true');et.textContent='Silenciar';
 px('trackCustom','VerVideo',{video:cont.dataset.video})});
 v.addEventListener('ended',function(){silenciar('Ver de nuevo con sonido');if(!reducido&&actual===v)reproducir(v)})});
 
-window.addEventListener('load',function(){cargado=true;
-if(reducido){ch.hidden=false;estadoHero(false)}else elegir();
+/* Sin póster: el video del hero se pide de inmediato (es lo primero que se ve); los demás, al acercarse */
+cargado=true;if(reducido){ch.hidden=false;estadoHero(false)}else{visibles.set(vh,1);elegir()}
+window.addEventListener('load',function(){
 if(CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,d,'clarity','script',CLARITY_ID);clarity('set','oferta',enOferta()?'si':'no')}
 });
 
