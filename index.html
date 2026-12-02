@@ -441,7 +441,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .aprende::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(201,140,124,0) 0%,rgba(201,140,124,.35) 50%,rgb(150,92,80) 100%)}
 /* Celular y tableta: cada tarjeta mide lo que su texto; el botón sigue al texto (sin hueco) */
-@media (max-width:1023px){.tonos{align-items:flex-start}.tono-pie{margin-top:0}.aprende{padding-bottom:104px}}
+@media (max-width:1023px){.tonos{align-items:stretch}.tono-pie{margin-top:auto}.aprende{padding-bottom:104px}}
 @media (max-width:1279px){.fp .boton{letter-spacing:.1em;padding-inline:14px}}
 @media (max-width:767px){.fp-precio{padding:18px 14px 16px}
   /* Celular: franja de lado a lado, foto completa con los cuatro bordes disueltos */
@@ -648,7 +648,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;color:var(--luz);isolation:isolate;
   padding-bottom:env(safe-area-inset-bottom);transform:none;visibility:visible;
   transition:transform 560ms var(--curva),visibility 0s linear 0s}
-.barra-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;
+.barra-fondo{overflow:hidden;position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(74,24,20,.86),rgba(42,14,12,.9));
   -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .barra-fondo::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(media/polvo-barra-1440.webp) 50% 50%/100% 100% no-repeat;opacity:.62;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 26%,rgba(0,0,0,.55) 44%,#000 56%,#000 68%,rgba(0,0,0,.12) 78%,rgba(0,0,0,.06) 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 26%,rgba(0,0,0,.55) 44%,#000 56%,#000 68%,rgba(0,0,0,.12) 78%,rgba(0,0,0,.06) 100%)}
@@ -833,19 +833,19 @@ html:not(.js) .barra-hueco{display:none}
    background-size:cover: nunca deforma las cerdas; si el botón es más ancho que 3:1 recorta arriba y abajo.
    Sustituye a las capas de vidrio del sistema anterior (se dejan arriba como respaldo de lectura del código). */
 :root{--pz-champan:url(media/pincelada-champan-480.webp);--pz-rubor:url(media/pincelada-rubor-480.webp);--pz-nude:url(media/pincelada-nude-480.webp);
-  --pz-bronce:url(media/polvo-bronce-640.webp);--pz-polvo:url(media/polvo-bronce-640.webp);
+  --pz-bronce:url(media/polvo-bronce-anim-640.webp);--pz-rubor:url(media/polvo-rubor-anim-640.webp);--pz-polvo:url(media/polvo-bronce-640.webp);
   --pz-sin:linear-gradient(transparent,transparent);
   --pz-filtro-base:url(#polvo-fino) drop-shadow(0 8px 12px rgba(20,5,4,.42));
   --pz-mascara-base:radial-gradient(ellipse 54% 62% at 50% 50%,#000 58%,transparent 100%);
   --pz-texto:#5A1A16;--pz-halo:0 0 6px rgba(255,225,190,.7),0 0 2px rgba(255,236,214,.6),0 1px 0 rgba(255,240,222,.45)}
 @supports (background-image:image-set(url("a.webp") 1x)){:root{
   --pz-champan:image-set(url(media/pincelada-champan-480.webp) 1x,url(media/pincelada-champan-800.webp) 2x);
-  --pz-rubor:image-set(url(media/pincelada-rubor-480.webp) 1x,url(media/pincelada-rubor-800.webp) 2x);
   --pz-nude:image-set(url(media/pincelada-nude-480.webp) 1x,url(media/pincelada-nude-800.webp) 2x)}}
 /* Pincelada (por defecto): imagen con #polvo-fino y máscara radial; detrás, la nube de polvo bronce como acabado */
 :is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver),.tono-pie{--pz:var(--pz-bronce);--pz-filtro:none;--pz-mascara:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);--pz-polvo-op:0}
 /* Solo polvo (el polvo bronce de Blender tal cual: sin capa ovalada, sin filtro ni máscara; el texto lleva halo) */
-/* solo polvo amarillo (champán): orden de Ricardo 2 dic */
+.tono.c-rubor .tono-pie{--pz:var(--pz-rubor);--pz-filtro:none;--pz-mascara:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);--pz-polvo-op:0}
+@media (prefers-reduced-motion:reduce){:root{--pz-bronce:url(media/polvo-bronce-640.webp);--pz-rubor:url(media/polvo-rubor-640.webp)}}/* solo polvo amarillo (champán): orden de Ricardo 2 dic */
 /* Alas de los cursos: el pigmento de cada curso */
 /* solo polvo amarillo (champán): orden de Ricardo 2 dic */
 /* solo polvo amarillo (champán): orden de Ricardo 2 dic */
@@ -896,6 +896,46 @@ html:not(.js) .barra-hueco{display:none}
 }
 /* Celular: opsz 6 ensancha un poco el glifo; se compensa con tracking para no crear saltos de línea nuevos */
 @media (max-width:767px){h1,h2,h3,.display,.fp-titulo,.precio-grande{letter-spacing:-.03em}}
+/* ---------- Celular y letra aumentada (2-dic-2026, orden de Ricardo) ----------
+   Con la letra del sistema al 150-200 % (Android y el navegador de Instagram escalan el texto) nada se corta
+   ni se sale: los textos pasan a otra línea, los botones crecen en alto (pincelada y polvo crecen con ellos,
+   sus capas van con inset) y la barra inferior toma el alto de su contenido. A letra normal no cambia nada. */
+h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
+:where(main,.pie) :where(div,ul,li,p,dl,dt,dd){min-width:0}
+.enlace{max-width:100%}
+@media (max-width:767px){.fp-incluye{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7rem,calc((100% - 14px)/2))),1fr))}}
+.hero h1 .linea,.frase em,.precio-grande{white-space:normal}
+:is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver){white-space:normal;padding-block:8px}
+/* Tarjetas de curso: el botón solo pasa a dos líneas con letra grande (la tarjeta mide menos de 12 em) */
+.tono{container:tono / inline-size}
+@container tono (max-width:12em){.tono .boton{white-space:normal;padding-block:8px}}
+.boton-sonido .etiqueta{overflow:visible;text-overflow:clip;white-space:normal}
+.barra-nombre,.barra-sub{white-space:normal;overflow:visible;text-overflow:clip}
+.barra-in{padding-block:4px;container:barra-in / inline-size}
+.barra-nombre{overflow-wrap:break-word}
+/* Letra del sistema ≥150 % (la barra mide menos de 17 em de su propia letra): queda el nombre a lo ancho;
+   el rótulo «Gratis, a tu correo» y la flecha se recogen (toda la barra sigue siendo el enlace). */
+@container barra-in (max-width:17em){.barra-sub,.barra-accion{display:none}}
+.control-video{height:auto;min-height:44px}
+.c-texto input{height:auto;min-height:58px}
+.aviso-ok{min-height:44px}
+/* Opciones del registro: dos columnas mientras quepan; con letra grande, una sola (sin partir palabras) */
+@media (max-width:767px){.opciones-fila{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.5rem,calc((100% - 10px)/2))),1fr))}}/* El aviso se apoya sobre el alto real de la barra (app.js lo publica en --alto-barra) y el pie reserva ese alto */
+.barra.visible ~ .aviso.visible{transform:translateY(calc(-1 * max(var(--sobre-barra), calc(var(--alto-barra, 0px) - env(safe-area-inset-bottom) + 1px))))}
+.pie-datos{padding-bottom:calc(max(110px, var(--alto-barra, 0px) + 40px) + env(safe-area-inset-bottom))}
+
+/* Polvo con movimiento en todas las direcciones (orden de Ricardo): dos capas orbitan en sentidos opuestos, respiran y brillan */
+@keyframes polvo-orbita-a{0%{transform:translate3d(11.0px,0.0px,0) scale(1.000)}12%{transform:translate3d(7.8px,7.8px,0) scale(1.050)}25%{transform:translate3d(0.0px,11.0px,0) scale(1.000)}37%{transform:translate3d(-7.8px,7.8px,0) scale(0.950)}50%{transform:translate3d(-11.0px,0.0px,0) scale(1.000)}62%{transform:translate3d(-7.8px,-7.8px,0) scale(1.050)}75%{transform:translate3d(-0.0px,-11.0px,0) scale(1.000)}87%{transform:translate3d(7.8px,-7.8px,0) scale(0.950)}100%{transform:translate3d(11.0px,-0.0px,0) scale(1.000)}}
+@keyframes polvo-orbita-b{0%{transform:translate3d(15.0px,0.0px,0) scale(1.000)}12%{transform:translate3d(10.6px,-10.6px,0) scale(1.050)}25%{transform:translate3d(0.0px,-15.0px,0) scale(1.000)}37%{transform:translate3d(-10.6px,-10.6px,0) scale(0.950)}50%{transform:translate3d(-15.0px,-0.0px,0) scale(1.000)}62%{transform:translate3d(-10.6px,10.6px,0) scale(1.050)}75%{transform:translate3d(-0.0px,15.0px,0) scale(1.000)}87%{transform:translate3d(10.6px,10.6px,0) scale(0.950)}100%{transform:translate3d(15.0px,0.0px,0) scale(1.000)}}
+@keyframes polvo-brillo{0%,100%{filter:brightness(.95)}50%{filter:brightness(1.35) saturate(1.15)}}
+:is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver)::before,.tono-pie::before{animation:polvo-orbita-a 9s linear infinite,polvo-brillo 4.3s ease-in-out infinite;will-change:transform,filter}
+:is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver)::after,.tono-pie::after{background-image:var(--pz);-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 55%,rgba(0,0,0,.45) 80%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 55%,rgba(0,0,0,.45) 80%,transparent 100%);opacity:.6;animation:polvo-orbita-b 13s linear infinite,polvo-brillo 5.7s ease-in-out infinite reverse;will-change:transform,filter}
+@media (prefers-reduced-motion:reduce){:is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver)::before,.tono-pie::before,:is(.boton:not(.boton-enviar):not(.tono-ver),.boton-sonido,.volver)::after,.tono-pie::after{animation:none!important}}
+/* Polvo de la barra inferior con movimiento: deriva a los lados y arriba/abajo, respira y brilla */
+@keyframes polvo-barra-mov{0%{transform:translate3d(-2.5%,-6%,0) scale(1.03)}25%{transform:translate3d(1.5%,5%,0) scale(1.08)}50%{transform:translate3d(3%,-4%,0) scale(1.04)}75%{transform:translate3d(-1%,6%,0) scale(1.09)}100%{transform:translate3d(-2.5%,-6%,0) scale(1.03)}}
+@keyframes polvo-barra-brillo{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.4) saturate(1.2)}}
+.barra-fondo::after{animation:polvo-barra-mov 11s ease-in-out infinite,polvo-barra-brillo 5s ease-in-out infinite;will-change:transform,filter}
+@media (prefers-reduced-motion:reduce){.barra-fondo::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1467,6 +1507,10 @@ if(aviso){var avisoVisto=false;try{avisoVisto=localStorage.getItem(AVISO_CLAVE)=
 if(!avisoVisto){aviso.hidden=false;setTimeout(function(){aviso.classList.add('visible')},reducido?30:1200);
 d.getElementById('aviso-ok').addEventListener('click',function(){try{localStorage.setItem(AVISO_CLAVE,'1')}catch(e){}
 aviso.classList.remove('visible');setTimeout(function(){aviso.hidden=true},reducido?0:620)})}}
+
+/* Letra aumentada: la barra crece con su texto; su alto real sube el aviso y reserva espacio al final del pie */
+var barraAlto=d.getElementById('barra');
+if(barraAlto&&'ResizeObserver' in window){new ResizeObserver(function(){d.documentElement.style.setProperty('--alto-barra',barraAlto.offsetHeight+'px')}).observe(barraAlto)}
 
 })();
 </script>
