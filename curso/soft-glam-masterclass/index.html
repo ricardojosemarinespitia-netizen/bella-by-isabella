@@ -198,14 +198,13 @@ p{text-wrap:pretty}
 /* Marcador «muestra»: el número editorial en Bodoni itálica sobre un toque de producto
    difuminado en la piel, en el pigmento del curso. Plano, sin aro ni brillo: decorativo, no botón. */
 .pastilla{position:relative;z-index:0;display:block;width:34px;height:34px;font-style:normal}
-.pastilla::before{content:"";position:absolute;left:-1px;top:6px;width:36px;height:22px;border-radius:62% 38% 56% 44% / 58% 52% 48% 42%;
-  background:linear-gradient(100deg,color-mix(in srgb,var(--pig-2) 80%,transparent) 0%,var(--pig-1) 28%,var(--pig-3) 55%,var(--pig-1) 82%,color-mix(in srgb,var(--pig-2) 70%,transparent) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px color-mix(in srgb,var(--pig-2) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--pig-2) 60%,transparent),0 3px 6px -2px color-mix(in srgb,var(--pig-2) 55%,transparent);
-  opacity:1;transform:rotate(-12deg);transform-origin:40% 50%;transition:transform var(--d-2) var(--curva),opacity var(--d-2) var(--curva)}
+.pastilla::before{content:"";position:absolute;left:-14px;top:-4px;width:62px;height:42px;pointer-events:none;background:url(../../media/polvo-bronce-640.webp) 50% 50%/100% 100% no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);mask-image:radial-gradient(ellipse closest-side at 50% 50%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);
+  opacity:1;transition:transform var(--d-2) var(--curva),opacity var(--d-2) var(--curva)}
 .pastilla::after{content:counter(tema);position:relative;display:block;text-align:center;font-family:var(--f-display);font-style:italic;font-size:1.625rem;line-height:34px;color:var(--vino-hondo);letter-spacing:-.02em}
-@media (hover:hover){.tema:hover .pastilla::before{transform:rotate(-12deg) scaleX(1.1)}}
+@media (hover:hover){.tema:hover .pastilla::before{transform:scale(1.08)}}
 .tema:focus-within .pastilla::before{opacity:.95}
-@media (prefers-reduced-motion:reduce){.pastilla::before{transition:none}.tema:hover .pastilla::before{transform:rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.pastilla::before{transition:none}.tema:hover .pastilla::before{transform:none}}
 .tema-nombre{display:block;font-family:var(--f-display);font-size:1.2rem;line-height:1.25}
 .tema-det{display:block;margin-top:2px;color:var(--suave);font-size:.9375rem;line-height:1.5}
 .dos{margin-top:22px;display:grid;gap:10px}
@@ -611,7 +610,7 @@ details[open] > summary .mas{transform:rotate(45deg)}
       <h1 id="titulo">Soft Glam <em>Masterclass</em></h1>
       <p class="promesa">Luz, contorno y un look social que dure</p>
       <div class="portada-accion">
-        <a class="boton-muestra" id="comprar-portada" href="https://pay.hotmart.com/U104513105Q" data-producto="masterclass" data-ubicacion="soft-glam-masterclass-portada"><span class="bm-fondo" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><filter id="polvo" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".7"/></filter></svg><picture><source type="image/webp" srcset="../../media/pincelada-rubor-480.webp 480w, ../../media/pincelada-rubor-800.webp 800w" sizes="440px"><img src="../../media/pincelada-rubor-800.webp" width="800" height="270" alt="" decoding="async"></picture></span><span class="bm-texto">Comprar el curso · US$&nbsp;29</span></a>
+        <a class="boton-muestra" id="comprar-portada" href="https://pay.hotmart.com/U104513105Q" data-producto="masterclass" data-ubicacion="soft-glam-masterclass-portada"><span class="bm-fondo bm-bruma" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><filter id="polvo" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".7"/></filter></svg><img src="../../media/polvo-bronce-640.webp" width="640" height="216" alt="" decoding="async"></span><span class="bm-texto">Comprar el curso · US$&nbsp;29</span></a>
         <p class="ficha-linea">Más de 30 minutos de contenido · Garantía de 7 días</p>
       </div>
     </div>

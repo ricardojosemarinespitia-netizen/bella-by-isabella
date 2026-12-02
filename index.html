@@ -394,7 +394,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .tonos{display:flex;gap:12px;margin:22px calc(-1 * var(--m)) 0;padding:6px var(--m) 22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tonos::-webkit-scrollbar{display:none}
 .tono{--ala:0deg;--z:0px;position:relative;flex:0 0 66%;max-width:290px;scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;padding:7px 7px 14px;isolation:isolate;
-  border-radius:50% 50% var(--radio) var(--radio) / 112px 112px var(--radio) var(--radio);
+  border-radius:var(--radio);
   background:linear-gradient(180deg,rgba(255,248,242,.10),rgba(255,248,242,.025) 48%,rgba(42,14,12,.32)),rgba(74,23,20,.62);
   box-shadow:0 30px 46px -30px rgba(20,5,4,.9),0 0 44px -18px rgba(227,195,159,.2);
   transform:rotateY(var(--ala)) translateZ(var(--z));transition:transform var(--d-3) var(--curva),box-shadow var(--d-2) var(--curva)}
@@ -405,7 +405,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .tono-marco{position:relative}
 .tono-foto{display:block;position:relative;overflow:hidden;aspect-ratio:5/6;background:var(--sombra);
-  border-radius:50% 50% 2px 2px / 105px 105px 2px 2px;box-shadow:0 0 0 1px rgba(246,226,200,.5),0 0 0 3px rgba(42,14,12,.6)}
+  border-radius:2px;box-shadow:0 0 0 1px rgba(246,226,200,.5),0 0 0 3px rgba(42,14,12,.6)}
 .tono-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform var(--d-4) var(--curva)}
 /* Velo de vidrio: brillo arriba, sombra abajo donde se apoya el godet */
 .tono-foto::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -416,7 +416,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .c-nude{--pig-1:var(--pig-nude);--pig-2:var(--pig-nude-2)}
 .c-bronce{--pig-1:var(--pig-bronce);--pig-2:var(--pig-bronce-2)}
 /* Muestra (antes godet con aro): un toque de producto plano y difuminado, mismo lenguaje que la lista de pasos */
-.godet{position:absolute;right:10px;bottom:-11px;z-index:2;width:46px;height:22px;pointer-events:none;
+.godet{display:none!important;position:absolute;right:10px;bottom:-11px;z-index:2;width:46px;height:22px;pointer-events:none;
   border-radius:58% 42% 55% 45% / 62% 48% 52% 38%;
   background:radial-gradient(72% 92% at 38% 55%,var(--pig-1) 0%,color-mix(in srgb,var(--pig-1) 60%,transparent) 55%,transparent 100%),
     radial-gradient(60% 70% at 70% 45%,color-mix(in srgb,var(--pig-2) 45%,transparent),transparent 80%);
@@ -491,7 +491,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
   .tono:nth-child(3),.tono:nth-child(4){grid-column:3;--ala:-11deg;--ala-ini:-78deg;--eje:0%}
   .tono:nth-child(1),.tono:nth-child(3){grid-row:1}
   .tono:nth-child(2),.tono:nth-child(4){grid-row:2}
-  .tono-foto{aspect-ratio:4/5;border-radius:50% 50% 2px 2px / 70px 70px 2px 2px}
+  .tono-foto{aspect-ratio:4/5;border-radius:2px}
   .godet{width:42px;height:20px;right:-16px;bottom:22px}
   .tono-texto{padding:6px 0;gap:8px}
   .tono-gana{font-size:clamp(1.12rem, .7rem + .55vw, 1.3rem)}
@@ -1013,10 +1013,6 @@ html:not(.js) .barra-hueco{display:none}
       </div>
     </div>
 
-    <blockquote class="frase revela">
-      <p>Para un buen maquillaje no siempre necesitas productos costosos, <em>solo productos de calidad.</em></p>
-    </blockquote>
-
     <div class="cursos" id="cursos" aria-labelledby="t-cursos">
       <div class="cursos-cabeza revela">
         <div>
@@ -1439,7 +1435,8 @@ M.x0=r.left;M.y0=r.top+scrollY;M.s1=bHueco.offsetWidth/w0;
 M.x1=bHueco.offsetLeft;M.y1=vh-barra.offsetHeight+bHueco.offsetTop+(bHueco.offsetHeight-h0*M.s1)/2;
 M.fin=Math.max(160,heroEl.offsetHeight-.35*vh);M.h0=h0;M.H=heroEl.getBoundingClientRect().bottom+scrollY;
 riel.style.setProperty('--fuera',Math.ceil(vh-M.y1+16)+'px');clave=-1}
-function aplicar(p){var e=suave(p),s=1+(M.s1-1)*e,b=rmLv?1:p,y=M.y0+(M.y1-M.y0)*e,
+function aplicar(p){if(!enReg){var hr=bHueco.getBoundingClientRect();if(hr.height){M.x1=hr.left;M.y1=hr.top+(hr.height-M.h0*M.s1)/2}}
+var e=suave(p),s=1+(M.s1-1)*e,b=rmLv?1:p,y=M.y0+(M.y1-M.y0)*e,
 c=suave((y+M.h0*s/2-(M.H-scrollY)+14)/28),f=tramo(b,.45,.85),t=tramo(b,.76,.96),a=tramo(b,.84,1);
 lv.style.transform='translate3d('+(M.x0+(M.x1-M.x0)*e).toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+s.toFixed(4)+')';
 lvLuz.style.opacity=c.toFixed(3);lvBase.style.opacity=Math.min(1,(1-c)*4).toFixed(3);
