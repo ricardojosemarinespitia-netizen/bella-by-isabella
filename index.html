@@ -119,7 +119,7 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .hero-arriba{padding-top:max(14px, env(safe-area-inset-top))}
 .cabecera{display:flex;align-items:center;min-height:48px}
 .cabecera a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
-.cabecera svg{height:20px;width:auto}
+.cabecera svg{height:29px;width:auto}
 .hero-texto{padding-bottom:max(26px, calc(env(safe-area-inset-bottom) + 18px))}
 .hero h1{font-size:var(--t-hero);line-height:.96;margin-bottom:20px}
 .hero h1 .linea{display:block;white-space:nowrap}
@@ -171,9 +171,12 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .clases-texto{color:var(--humo);margin-top:14px}
 .reels{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:var(--m);padding:8px var(--m) 4px;margin:28px calc(-1 * var(--m)) 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .reels::-webkit-scrollbar{display:none}
-.reel{position:relative;flex:0 0 66%;max-width:300px;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(180deg,rgba(255,248,242,.09),rgba(58,19,16,.55));border:0;box-shadow:0 0 0 1px rgba(227,195,159,.05),0 0 34px 4px rgba(227,195,159,.09),0 0 70px 10px rgba(122,36,32,.30),0 34px 60px -26px rgba(0,0,0,.72)}
+.reel{position:relative;flex:0 0 66%;max-width:300px;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,248,242,.09),rgba(58,19,16,.55));border:0;box-shadow:none;
+  /* Cuadrado, con los cuatro bordes difuminados hacia el fondo */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 /* Liquid Glass: borde de luz tenue con degradado (mas luz arriba) + brillo especular superior, sin contorno duro */
+.reel::before,.reel::after{display:none!important}
 .reel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(255,244,230,.5),rgba(227,195,159,.12) 38%,rgba(227,195,159,.04) 70%,rgba(255,244,230,.10));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .reel::after{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;pointer-events:none;z-index:3;background:linear-gradient(90deg,transparent,rgba(255,248,238,.75),transparent);opacity:.8}
 .reel:last-child{scroll-snap-align:end}
@@ -222,56 +225,108 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 }
 
 /* ---------- Formulario (página y ventana) ---------- */
-/* Formulario como panel de vidrio vino oscuro con filete champán (en la página y en la ventana).
-   Contraste medido: texto luz 13,3:1 · humo 8,1:1 · champán 8,4:1 · error 8,1:1; borde de campo 3,2:1 */
-.tarjeta{container-type:inline-size;background:linear-gradient(160deg,rgba(255,248,242,.08),rgba(255,248,242,.03)),rgba(42,14,12,.35);color:var(--luz);padding:22px 20px 24px;border:1px solid rgba(227,195,159,.45);border-radius:var(--radio);box-shadow:inset 0 1px 0 rgba(255,248,242,.06),0 40px 80px -46px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.campo{margin:0 0 16px;padding:0;border:0;min-width:0}
-.campo > label,.opciones legend{display:block;font-weight:500;font-size:.9375rem;margin-bottom:6px;padding:0;color:var(--luz)}
-.campo input[type=text],.campo input[type=email]{display:block;width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;color:var(--luz);background:rgba(255,248,242,.08);border:1px solid rgba(227,195,159,.6);border-radius:var(--radio);caret-color:var(--champan)}
-.campo input[type=text]:focus-visible,.campo input[type=email]:focus-visible{outline:2px solid var(--champan);outline-offset:2px;border-color:var(--champan)}
-.campo input[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
-.opciones-fila{display:grid;gap:8px}
-@container (min-width:440px){.opciones-fila{grid-template-columns:1fr 1fr}}
+/* Formulario editorial sobre vino: campos de línea inferior con etiqueta flotante, dos opciones como
+   piezas de vidrio y botón champán. Sin panel propio: lo enmarca el bloque de la página o la ventana.
+   Contraste: texto luz 13,3:1 · humo 8,1:1 · champán 8,4:1 · error 8,1:1; línea del campo 3,2:1 */
+.tarjeta{container-type:inline-size;color:var(--luz)}
+.campo{position:relative;margin:0 0 14px;padding:0;border:0;min-width:0}
+.c-texto input{display:block;width:100%;height:58px;padding:22px 0 6px;font:inherit;font-size:1.0625rem;color:var(--luz);caret-color:var(--champan);
+  background:linear-gradient(var(--champan),var(--champan)) no-repeat 0 100%/0 2px;background-origin:border-box;border:0;border-bottom:1px solid rgba(227,195,159,.5);border-radius:0;
+  transition:background-size var(--d-3) var(--curva),border-color var(--d-2) var(--curva)}
+.c-texto input:focus{outline:none;background-size:100% 2px}
+.c-texto input:-webkit-autofill{-webkit-text-fill-color:var(--luz);transition:background-color 99999s,background-size var(--d-3) var(--curva)}
+.c-texto label{position:absolute;left:0;top:22px;font-size:1rem;line-height:1.4;color:var(--humo);pointer-events:none;transform-origin:0 0;white-space:nowrap;
+  transition:transform var(--d-2) var(--curva),color var(--d-2) var(--curva)}
+.c-texto input:focus + label,.c-texto input:not(:placeholder-shown) + label{transform:translateY(-19px) scale(.75);color:var(--champan)}
+.c-texto input[aria-invalid=true]{border-bottom-color:var(--error);background-image:linear-gradient(var(--error),var(--error));background-size:100% 2px}
+.c-texto input[aria-invalid=true] + label{color:var(--error)}
+.opciones{margin-top:22px}
+.opciones legend{display:block;padding:0;margin-bottom:10px;font-size:var(--t-rotulo);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--champan)}
+.opciones-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcion{position:relative;display:block;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opcion input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opcion span{display:flex;align-items:center;gap:11px;height:100%;min-height:56px;padding:10px 14px;font-size:.875rem;line-height:1.3;color:var(--luz);overflow-wrap:anywhere;
+  background:linear-gradient(160deg,rgba(255,248,242,.07),rgba(255,248,242,.02));border:1px solid rgba(255,248,242,.2);border-radius:var(--radio);
+  transition:border-color var(--d-2) var(--curva),background-color var(--d-2) var(--curva),box-shadow var(--d-2) var(--curva)}
+.opcion span::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1px solid rgba(227,195,159,.75);box-shadow:inset 0 0 0 7px transparent;transition:box-shadow var(--d-2) var(--curva),background-color var(--d-2) var(--curva)}
+@media (hover:hover) and (pointer:fine){.opcion:hover span{border-color:rgba(227,195,159,.6)}}
+.opcion input:checked + span{border-color:var(--champan);background-color:rgba(227,195,159,.14);box-shadow:inset 0 1px 0 rgba(255,248,242,.14),0 14px 30px -20px rgba(227,195,159,.5)}
+.opcion input:checked + span::before{background:var(--champan);box-shadow:inset 0 0 0 3px var(--sombra)}
+.opcion input:focus-visible + span{outline:2px solid var(--champan);outline-offset:3px}
+.opcion input[aria-invalid=true] + span{border-color:var(--error)}
+.error-campo{margin-top:6px;font-size:.8125rem;font-weight:500;color:var(--error)}
+.tarjeta .boton{width:100%}
+.tarjeta .boton-enviar{position:relative;overflow:hidden;isolation:isolate;margin-top:22px;min-height:58px;border:0;color:var(--sombra);letter-spacing:.2em;
+  background:linear-gradient(135deg,#F6E2C8 0%,var(--champan) 42%,#C9A27A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 20px 40px -22px rgba(227,195,159,.6)}
+.boton-enviar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-110%);transition:transform 900ms var(--curva)}
+@media (hover:hover) and (pointer:fine){.tarjeta .boton-enviar:hover{background:linear-gradient(135deg,#F6E2C8 0%,var(--champan) 42%,#C9A27A 100%)}.boton-enviar:hover::after{transform:translateX(110%)}}
+.boton-enviar:disabled{opacity:.7;cursor:progress}
+.nota-datos{margin-top:12px;font-size:.75rem;line-height:1.45;color:var(--humo);text-align:center}
+.estado-form{margin-top:10px;font-size:var(--t-meta);font-weight:500;color:var(--error)}
+.estado-form:empty{display:none}
 @container (min-width:700px){
-  #form-video{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.2fr);grid-template-areas:"n c p" "a a b" "e e e";gap:12px 16px;align-items:end}
+  #form-video{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.2fr);grid-template-areas:"n c p" "b b d" "e e e";gap:18px 22px;align-items:end}
   #form-video .campo{margin:0}
   #form-video .c-nombre{grid-area:n}
   #form-video .c-correo{grid-area:c}
   #form-video .opciones{grid-area:p}
-  #form-video .c-autoriza{grid-area:a;align-self:center}
-  #form-video [type=submit]{grid-area:b;align-self:center}
+  #form-video [type=submit]{grid-area:b;margin:0}
+  #form-video .nota-datos{grid-area:d;align-self:center;margin:0;text-align:left}
   #form-video .estado-form{grid-area:e;margin:0}
-  #form-video .opciones-fila{grid-template-columns:1fr 1fr}
-  #form-video .opcion{min-height:50px;padding:6px 10px;font-size:.8125rem;line-height:1.25}
-  #form-video .autoriza{font-size:.75rem;line-height:1.45}
+  #form-video .opcion span{min-height:58px;font-size:.8125rem;line-height:1.25}
 }
-.opcion{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;column-gap:10px;min-height:50px;padding:10px 14px;border:1px solid rgba(255,248,242,.22);border-radius:var(--radio);cursor:pointer;line-height:1.3;font-size:.9375rem;color:var(--luz);overflow-wrap:anywhere;transition:border-color var(--d-1),background-color var(--d-1)}
-.opcion:has(input:checked){border-color:var(--champan);background:rgba(227,195,159,.12)}
-.opcion input,.autoriza input{width:20px;height:20px;margin:0;accent-color:var(--champan);justify-self:center}
-.opcion input:focus-visible,.autoriza input:focus-visible{outline:2px solid var(--champan);outline-offset:2px}
-.campo > label.autoriza,.autoriza{display:grid;font-weight:400;margin:0;grid-template-columns:20px minmax(0,1fr);align-items:start;column-gap:10px;cursor:pointer;font-size:.8125rem;line-height:1.5;color:var(--humo)}
-.autoriza input{margin-top:1px}
-.error-campo{margin-top:6px;font-size:var(--t-meta);font-weight:500;color:var(--error)}
-.tarjeta .boton{width:100%}
-.estado-form{margin-top:10px;font-size:var(--t-meta);font-weight:500;color:var(--error)}
-.estado-form:empty{display:none}
-.form-ok h3{font-size:var(--t-h3);margin-bottom:8px;color:var(--luz)}
-.form-ok p{color:var(--humo)}
+.form-ok{text-align:center;padding:8px 0 4px}
+.ok-sello{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:1px solid rgba(227,195,159,.6);background:radial-gradient(circle,rgba(227,195,159,.2),transparent 70%);color:var(--champan)}
+.ok-sello svg{width:26px;height:26px}
+.ok-sello path{stroke-dasharray:24;stroke-dashoffset:0}
+.form-ok:not([hidden]) .ok-sello{animation:entra 700ms var(--curva) both}
+.form-ok:not([hidden]) .ok-sello path{animation:traza 900ms var(--curva) 250ms both}
+@keyframes traza{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.form-ok h3{font-size:clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);line-height:1.1;margin-bottom:10px;color:var(--luz)}
+.form-ok p{color:var(--humo);max-width:26rem;margin-inline:auto}
 .form-ok:focus{outline:none}
 .hueco-form{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* Ventana de registro: hoja inferior en celular, centrada en escritorio; mismo tono vino que «Así enseño» */
-.modal{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);background:radial-gradient(90% 40% at 85% 0%, var(--halo-oscuro), transparent 70%),var(--sombra);color:var(--luz);border-radius:var(--radio) var(--radio) 0 0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -30px 60px -30px rgba(0,0,0,.6);border-top:1px solid rgba(227,195,159,.45)}
-.modal::backdrop{background:var(--fondo-modal)}
-.modal[open]{animation:sube-hoja var(--d-2) var(--curva)}
-@keyframes sube-hoja{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.modal-cabeza{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 12px;background:var(--sombra)}
-.modal-cabeza h2{font-size:1.6rem;line-height:1.1}
-.modal-cerrar{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(227,195,159,.5);border-radius:var(--radio);background:transparent;color:var(--luz);cursor:pointer}
+/* Ventana de registro: hoja desde abajo en celular (foto arriba que se funde en vino) y panel de dos
+   columnas en escritorio (foto a toda la altura a la izquierda, fundida hacia el formulario). */
+.modal{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 12px);color:var(--luz);overflow:auto;overscroll-behavior:contain;isolation:isolate;
+  background:radial-gradient(80% 50% at 100% 100%, var(--halo-oscuro), transparent 70%),linear-gradient(180deg,var(--sombra) 0%,var(--sombra-2) 100%);
+  border-top:1px solid rgba(227,195,159,.35);box-shadow:0 -30px 60px -30px rgba(0,0,0,.6)}
+.modal::backdrop{background:var(--fondo-modal);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal[open]{animation:sube-hoja 560ms var(--curva)}
+.modal[open]::backdrop{animation:fundido 420ms var(--curva)}
+@keyframes sube-hoja{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fundido{from{opacity:0}to{opacity:1}}
+.modal-foto{position:relative;height:clamp(170px, 30svh, 250px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.6) 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.6) 65%,transparent 100%)}
+.modal-foto picture,.modal-foto img{display:block;width:100%;height:100%}
+.modal-foto img{object-fit:cover;object-position:30% 24%;transform-origin:30% 30%}
+.modal-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,19,16,.05),rgba(90,28,22,.35));mix-blend-mode:multiply}
+.modal[open] .modal-foto img{animation:foto-lenta 9s cubic-bezier(.2,.6,.2,1) both}
+@keyframes foto-lenta{from{transform:scale(1.1)}to{transform:scale(1)}}
+.modal-panel{position:relative;z-index:1;margin-top:-64px;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+.modal-rotulo{font-size:var(--t-rotulo);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--champan);margin-bottom:8px}
+.modal-cabeza h2{font-size:clamp(1.85rem, 1.5rem + 1.6vw, 2.6rem);line-height:1.04;padding-right:8px}
+.modal-sub{color:var(--humo);font-size:var(--t-meta);line-height:1.5;margin:10px 0 16px;max-width:24rem}
+.modal-cerrar{position:absolute;z-index:3;top:12px;right:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;color:var(--luz);
+  background:rgba(42,14,12,.42);border:1px solid rgba(255,248,242,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color var(--d-2) var(--curva),transform var(--d-2) var(--curva)}
+@media (hover:hover) and (pointer:fine){.modal-cerrar:hover{background:rgba(42,14,12,.7);transform:rotate(90deg)}}
 .modal :focus-visible{outline-color:var(--champan)}
-.modal-cuerpo{padding:0 20px calc(20px + env(safe-area-inset-bottom))}
-.modal-sub{color:var(--humo);font-size:var(--t-meta);margin-bottom:14px}
-@media (min-width:768px){.modal{margin:auto;width:min(540px, calc(100% - 48px));max-height:calc(100dvh - 48px);border-radius:var(--radio);border:1px solid rgba(227,195,159,.45)}.modal-cabeza{padding:26px 26px 12px}.modal-cuerpo{padding:0 26px 26px}}
+/* Aparición escalonada: rótulo, título, texto y cada campo entran uno tras otro */
+.modal-rotulo{--i:0}.modal-cabeza h2{--i:1}.modal-sub{--i:2}.c-nombre{--i:3}.c-correo{--i:4}.opciones{--i:5}.boton-enviar{--i:6}.nota-datos{--i:7}
+.modal[open] .modal-rotulo,.modal[open] .modal-cabeza h2,.modal[open] .modal-sub,.modal[open] #form-video > .campo,.modal[open] #form-video > .boton-enviar,.modal[open] .nota-datos{animation:entra 720ms var(--curva) both;animation-delay:calc(160ms + var(--i) * 70ms)}
+@media (max-width:420px){.opcion span{padding:10px 12px;gap:9px;font-size:.8125rem}}
+@media (min-width:768px){
+  .modal{margin:auto;width:min(940px, calc(100% - 48px));max-height:calc(100dvh - 48px);border:1px solid rgba(227,195,159,.32);box-shadow:0 60px 120px -40px rgba(0,0,0,.8)}
+  .modal[open]{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);animation-name:aparece-ventana}
+  @keyframes aparece-ventana{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .modal-foto{height:auto;min-height:600px;-webkit-mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.55) 75%,transparent 100%);mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.55) 75%,transparent 100%)}
+  .modal-foto picture{position:absolute;inset:0}
+  .modal-foto img{object-position:26% 30%}
+  .modal-panel{align-self:center;margin:0 0 0 -56px;padding:56px 52px 44px 0}
+  .modal-cerrar{top:16px;right:16px}
+}
 
 /* 4 · La venta: Full Pass en tarjeta ancha y cuatro tarjetas de curso con foto */
 :root{
@@ -290,12 +345,35 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .cursos{margin-top:28px;scroll-margin-top:24px}
 .cursos-cabeza{display:grid;gap:12px}
 .cursos-cabeza p{color:var(--humo);max-width:34rem;font-size:1rem}
-/* Full Pass: tarjeta ancha con foto de Isa difuminada y velo vino */
-.fp{position:relative;margin-top:28px;border-radius:var(--radio);overflow:hidden;isolation:isolate;border:1px solid rgba(227,195,159,.35);box-shadow:var(--sombra-objeto)}
-.fp-fondo{position:absolute;inset:-28px;z-index:-2;display:block}
-.fp-fondo img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:blur(14px) saturate(1.05)}
-.fp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(58,19,16,.94) 0%,rgba(74,23,20,.86) 55%,rgba(122,36,32,.74) 100%)}
-.fp-cuerpo{display:grid;gap:26px;padding:30px 20px 24px}
+/* ==========================================================================
+   EL TOCADOR (zona de cursos, 2 dic 2026). Espejo de tres cuerpos de un tocador de maquillaje:
+   el Full Pass es el espejo central en arco (Isa en su estudio, «miramos juntas tu kit») y los cuatro
+   cursos son las alas. Desde 1280 px las alas se inclinan en 3D hacia el centro y se abren una vez al
+   entrar; en celular el espejo va arriba y los cursos en una tira táctil (receta de la galería).
+   Cada curso lleva su godet (pigmento prensado con aro de metal champán).
+   Contraste medido sobre --laca/--sombra: luz 14:1 · humo 8,5:1 · champán 8,8:1.
+   ========================================================================== */
+.tocador{position:relative;margin-top:28px;--arco:150px}
+/* Luz cálida de tocador detrás del espejo central (sin filter: solo degradado) */
+.tocador::before{content:"";position:absolute;left:50%;top:-60px;width:min(900px,150%);height:640px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(46% 46% at 50% 42%,rgba(227,195,159,.17),rgba(122,36,32,.14) 48%,transparent 74%)}
+/* Full Pass: espejo central en arco con borde de luz y sombra teñida */
+.fp{position:relative;isolation:isolate;padding:0;overflow:hidden;border-radius:var(--radio);
+  background:linear-gradient(180deg,rgba(255,248,242,.10) 0%,rgba(255,248,242,.03) 30%,rgba(42,14,12,.35) 100%),var(--laca);
+  box-shadow:var(--sombra-objeto),0 0 70px -18px rgba(227,195,159,.30);
+  transform:none}
+.fp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,244,230,.75),rgba(227,195,159,.30) 30%,rgba(227,195,159,.10) 70%,rgba(255,244,230,.22));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* El espejo: foto real en arco con doble filete de metal champán */
+.fp-espejo{position:relative;overflow:hidden;aspect-ratio:16/12;border-radius:0;background:none;transform:translateZ(0)}
+.fp-espejo picture,.fp-espejo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+/* Brillo especular del vidrio: una franja diagonal que corre con el puntero (fija en táctil) */
+.fp-reflejo{display:none;position:absolute;inset:-20%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,244,230,.34) 46%,rgba(255,244,230,.08) 52%,transparent 60%);
+  transform:translateX(calc((var(--mx,.35) - .5) * 40%));transition:transform 600ms var(--curva)}
+.fp-cuerpo{display:grid;gap:22px;padding:22px 13px 20px}
 .fp .rotulo{margin-bottom:8px}
 .fp-titulo{font-family:var(--f-display);font-size:clamp(1.8rem, 1.35rem + 2vw, 2.6rem);line-height:1.04;letter-spacing:-.01em}
 .fp-gana{margin-top:12px;color:var(--humo);max-width:30rem;font-size:1rem}
@@ -309,52 +387,123 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .precio-grande{font-family:var(--f-display);font-style:italic;font-size:clamp(2.4rem, 1.8rem + 2.4vw, 3.4rem);line-height:1;color:var(--luz);margin-top:6px;letter-spacing:-.02em;white-space:nowrap}
 .fp .boton{margin-top:18px;width:100%}
 .fp-seguro{margin-top:10px;color:var(--humo);font-size:var(--t-meta);text-align:center}
-@media (min-width:1024px){.fp{margin-top:40px}.fp-cuerpo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:center;padding:48px 48px}}
-@media (prefers-reduced-transparency:reduce){.fp-precio{-webkit-backdrop-filter:none;backdrop-filter:none}}
-/* Los cuatro cursos: tarjeta con foto de bordes difuminados */
-.tonos{margin-top:28px;display:grid;gap:14px}
-.tono{position:relative;display:flex;flex-direction:column;padding:0 0 16px;border-radius:var(--radio);isolation:isolate;overflow:hidden;
-  background:linear-gradient(160deg,rgba(255,248,242,.09),rgba(255,248,242,.03));border:1px solid rgba(255,248,242,.18);box-shadow:inset 0 1px 0 rgba(255,248,242,.12);transition:border-color var(--d-2) var(--curva)}
-.tono-foto{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;margin-bottom:-26px}
-.tono-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
-.tono>:not(.tono-foto){position:relative;margin-inline:18px}
-.tono-gana{font-family:var(--f-display);font-style:italic;font-size:1.3rem;line-height:1.12;color:var(--luz)}
-.tono h3{font-family:var(--f-texto);font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--champan);margin-top:8px}
-.tono-mas{font-size:.875rem;color:var(--humo)}
-.tono-mas summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--luz);text-decoration:underline;text-decoration-color:var(--champan);text-underline-offset:5px;list-style:none}
-.tono-mas summary::-webkit-details-marker{display:none}
-.tono-mas[open] summary{margin-bottom:4px}
-.curso-desc{color:var(--humo);font-size:.875rem;line-height:1.5}
-.curso-desc .enlace{min-height:40px;color:var(--luz)}
-.curso-para{color:var(--humo);font-size:.8125rem;margin-top:6px}
-.curso-para strong{color:var(--luz);font-weight:500}
-.tono-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,248,242,.12)}
-.curso-precio{font-variant-numeric:tabular-nums;line-height:1.35;font-size:.8125rem;color:var(--humo);white-space:nowrap}
-.curso-precio strong{font-weight:500;color:var(--luz);font-size:1.0625rem}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fp-precio{background:#5A1F1B}}
+@media (prefers-reduced-transparency:reduce){.fp-precio{-webkit-backdrop-filter:none;backdrop-filter:none;background:#5A1F1B}}
+/* Los cuatro cursos: alas del tocador. Celular y tableta: tira táctil con la receta de la galería
+   (solo se desplaza en x, el gesto vertical es de la página, la última tarjeta se alinea al final) */
+.tonos{display:flex;gap:12px;margin:22px calc(-1 * var(--m)) 0;padding:6px var(--m) 22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tonos::-webkit-scrollbar{display:none}
+.tono{--ala:0deg;--z:0px;position:relative;flex:0 0 66%;max-width:290px;scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;padding:7px 7px 14px;isolation:isolate;
+  border-radius:50% 50% var(--radio) var(--radio) / 112px 112px var(--radio) var(--radio);
+  background:linear-gradient(180deg,rgba(255,248,242,.10),rgba(255,248,242,.025) 48%,rgba(42,14,12,.32)),rgba(74,23,20,.62);
+  box-shadow:0 30px 46px -30px rgba(20,5,4,.9),0 0 44px -18px rgba(227,195,159,.2);
+  transform:rotateY(var(--ala)) translateZ(var(--z));transition:transform var(--d-3) var(--curva),box-shadow var(--d-2) var(--curva)}
+.tono:last-child{scroll-snap-align:end}
+/* Borde de luz del vidrio (más luz arriba), igual que los videos de «Así enseño» */
+.tono::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(255,244,230,.55),rgba(227,195,159,.16) 36%,rgba(227,195,159,.05) 72%,rgba(255,244,230,.14));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tono-marco{position:relative}
+.tono-foto{display:block;position:relative;overflow:hidden;aspect-ratio:5/6;background:var(--sombra);
+  border-radius:50% 50% 2px 2px / 105px 105px 2px 2px;box-shadow:0 0 0 1px rgba(246,226,200,.5),0 0 0 3px rgba(42,14,12,.6)}
+.tono-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform var(--d-4) var(--curva)}
+/* Velo de vidrio: brillo arriba, sombra abajo donde se apoya el godet */
+.tono-foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,244,230,.18) 0%,rgba(255,244,230,0) 30%),linear-gradient(180deg,rgba(42,14,12,0) 62%,rgba(42,14,12,.45))}
+/* Godet: el pigmento del look, prensado en un aro de metal champán (2D con volumen por luz y sombra) */
+.c-champan{--pig-1:var(--pig-champan);--pig-2:var(--pig-champan-2)}
+.c-rubor{--pig-1:var(--pig-rubor);--pig-2:var(--pig-rubor-2)}
+.c-nude{--pig-1:var(--pig-nude);--pig-2:var(--pig-nude-2)}
+.c-bronce{--pig-1:var(--pig-bronce);--pig-2:var(--pig-bronce-2)}
+/* Muestra (antes godet con aro): un toque de producto plano y difuminado, mismo lenguaje que la lista de pasos */
+.godet{position:absolute;right:10px;bottom:-11px;z-index:2;width:46px;height:22px;pointer-events:none;
+  border-radius:58% 42% 55% 45% / 62% 48% 52% 38%;
+  background:radial-gradient(72% 92% at 38% 55%,var(--pig-1) 0%,color-mix(in srgb,var(--pig-1) 60%,transparent) 55%,transparent 100%),
+    radial-gradient(60% 70% at 70% 45%,color-mix(in srgb,var(--pig-2) 45%,transparent),transparent 80%);
+  opacity:.92;transform:rotate(-14deg);transition:transform var(--d-3) var(--curva)}
+.tono-texto{position:relative;display:flex;flex-direction:column;gap:6px;flex:1;padding:0 8px}
+.tono-gana{font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.14;color:var(--luz);text-wrap:pretty}
+.tono h3{font-family:var(--f-texto);font-size:.6875rem;font-weight:500;line-height:1.45;letter-spacing:.2em;text-transform:uppercase;color:var(--champan)}
+.tono-pie{margin-top:auto;padding-top:8px}
 .tono .boton{white-space:nowrap}
-/* Tarjeta de curso sin venta: un solo botón «Ver el curso» (mismo estilo Jost de los botones) y toda la tarjeta clicable */
-.tono>.tono-pie{position:static;justify-content:flex-start}
+/* Toda la tarjeta es clicable: el ::after del enlace la cubre; foco visible en el borde de la tarjeta */
 .tono .tono-ver{position:static}
-.tono-ver::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
-.tono:has(.tono-ver:focus-visible){border-color:var(--champan)}
-.nota-precios{margin-top:22px;max-width:52rem;color:var(--humo)}
-@media (max-width:359px){.tono-pie{flex-direction:column;align-items:stretch}.tono-pie .boton{width:100%}}
-@media (hover:hover) and (pointer:fine){.tono:hover{border-color:rgba(227,195,159,.42)}}
-.tono:focus-within{border-color:rgba(227,195,159,.42)}
-@media (min-width:768px){.tonos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.tono-ver::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.tono:has(.tono-ver:focus-visible){box-shadow:0 0 0 2px var(--champan),0 30px 46px -30px rgba(20,5,4,.9)}
+.tono:has(.tono-ver:focus-visible) .tono-ver{outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .tono:hover{--z:14px;box-shadow:0 40px 56px -30px rgba(20,5,4,.95),0 0 56px -14px rgba(227,195,159,.34)}
+  .tono:hover .tono-foto img{transform:scale(1.045)}
+  .tono:hover .godet{transform:rotate(-14deg) scaleX(1.12)}
+}
+.nota-precios{margin-top:10px;max-width:52rem;color:var(--humo)}
+/* Costura con la galería: el vino se disuelve en un rubor y llega al polvo claro de «Maquillajes hechos por mí» */
+.aprende::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(201,140,124,0) 0%,rgba(201,140,124,.30) 45%,rgba(236,221,208,.82) 80%,var(--polvo) 100%)}
+/* Celular y tableta: cada tarjeta mide lo que su texto; el botón sigue al texto (sin hueco) */
+@media (max-width:1023px){.tonos{align-items:flex-start}.tono-pie{margin-top:0}.aprende{padding-bottom:104px}}
+@media (max-width:1279px){.fp .boton{letter-spacing:.1em;padding-inline:14px}}
+@media (max-width:767px){.fp-precio{padding:18px 14px 16px}
+  /* Celular: franja de lado a lado, foto completa con los cuatro bordes disueltos */
+  .fp{width:100vw;margin-inline:calc(50% - 50vw);border-radius:0;box-shadow:none}
+  .fp::before{display:none}
+  .fp-espejo{aspect-ratio:3/4}
+  .fp-espejo img{object-fit:cover;object-position:40% 35%;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)}
+  .fp-cuerpo{padding-inline:var(--m)}}
+@media (min-width:768px){.tono{flex-basis:calc((100% - 24px) / 2.6)}}
+@media (min-width:768px) and (max-width:1279px){
+  /* Franja de lado a lado (no una tarjeta flotante) */
+  .fp{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:0 26px;padding:0 var(--m) 0 0;border-radius:0;width:100vw;margin-inline:calc(50% - 50vw);box-shadow:none}
+  .fp::before{display:none}
+  .fp-espejo{aspect-ratio:auto;min-height:340px}
+  .fp-espejo picture{-webkit-mask-image:none;mask-image:none}
+  .fp-espejo img{object-fit:cover;object-position:35% 30%;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 70%,transparent 100%)}
+  .fp-cuerpo{padding:30px 0;align-content:center}
+}
 @media (min-width:1024px){
   .cursos{margin-top:36px}
   .cursos-cabeza{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:0 56px}
   .cursos-cabeza p{font-size:.9375rem;justify-self:end}
-  .tonos{margin-top:48px}
+  .tonos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;overflow:visible;margin:28px 0 0;padding:0}
+  .tono{max-width:none}
+  .nota-precios{margin-top:22px}
 }
+@media (min-width:1024px) and (max-width:1279px){
+  .fp{grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+  .fp-cuerpo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:center}
+}
+/* 1280+: espejo de tres cuerpos. El centro (Full Pass) marca la altura; las alas (2 cursos por lado) se
+   superponen con la misma rejilla y se inclinan hacia el centro con perspectiva (sin preserve-3d). */
 @media (min-width:1280px){
-  .tonos{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tono-foto{aspect-ratio:4/3}
-  .tono-gana{font-size:1.3rem}
-  .tono-pie{flex-direction:column;align-items:stretch;gap:10px}
-  .tono-pie .boton{width:100%}
+  .tocador{--arco:200px;--centro:clamp(400px, 30vw, 450px);display:grid;grid-template-columns:minmax(0,1fr) var(--centro) minmax(0,1fr);column-gap:26px;margin-top:40px}
+  .fp{grid-column:2;grid-row:1;padding:10px 10px 0}
+  .fp-espejo{aspect-ratio:16/12}
+  .fp-cuerpo{padding:22px 18px 22px}
+  .fp-titulo{font-size:2.05rem}
+  .nota-precios{text-align:center;margin:24px auto 0}
+  .aprende::after{height:170px}
+  .tonos{position:absolute;inset:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) var(--centro) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:26px 26px;pointer-events:none;perspective:1500px}
+  .tono{pointer-events:auto;display:grid;grid-template-columns:clamp(132px, 11vw, 160px) minmax(0,1fr);align-items:center;gap:0 20px;padding:9px 20px 9px 9px;
+    border-radius:var(--radio) var(--radio) var(--radio) var(--radio);transform-origin:var(--eje) 50%}
+  .tono:nth-child(1),.tono:nth-child(2){grid-column:1;--ala:11deg;--ala-ini:78deg;--eje:100%}
+  .tono:nth-child(3),.tono:nth-child(4){grid-column:3;--ala:-11deg;--ala-ini:-78deg;--eje:0%}
+  .tono:nth-child(1),.tono:nth-child(3){grid-row:1}
+  .tono:nth-child(2),.tono:nth-child(4){grid-row:2}
+  .tono-foto{aspect-ratio:4/5;border-radius:50% 50% 2px 2px / 70px 70px 2px 2px}
+  .godet{width:42px;height:20px;right:-16px;bottom:22px}
+  .tono-texto{padding:6px 0;gap:8px}
+  .tono-gana{font-size:clamp(1.12rem, .7rem + .55vw, 1.3rem)}
+  .tono-pie{padding-top:10px}
+  @media (hover:hover) and (pointer:fine){.tono:hover{--ala:0deg;--z:22px}}
+  .tono:focus-within{--ala:0deg}
+  /* Firma: las alas del espejo se abren una sola vez al entrar en pantalla */
+  .js .tocador.visto .tono{animation:abre-ala 1300ms var(--curva) backwards}
+  .js .tocador.visto .tono:nth-child(1),.js .tocador.visto .tono:nth-child(3){animation-delay:260ms}
+  .js .tocador.visto .tono:nth-child(2),.js .tocador.visto .tono:nth-child(4){animation-delay:400ms}
 }
+@keyframes abre-ala{from{transform:rotateY(var(--ala-ini,0deg));opacity:0}}
 
 /* ---------- Trabajos: carril táctil ---------- */
 .trabajos{padding:88px 0 72px;background:linear-gradient(180deg,var(--polvo),var(--nube));position:relative}
@@ -488,34 +637,60 @@ details[open] > summary .mas{transform:rotate(45deg)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
 .boton-sonido[aria-pressed="true"]{background:linear-gradient(180deg,rgba(246,226,200,.95),rgba(219,184,140,.95));color:var(--sombra)}
 
-/* Barra fija de vidrio: invita al video de bienvenida (texto tinta sobre vidrio claro ≥ 8:1 aun sobre negro) */
-.barra{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:24px;padding:8px 8px 8px 10px;
-  background:linear-gradient(180deg,rgba(255,250,246,.82),rgba(246,238,232,.72)),var(--grano);border:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 22px -16px rgba(122,36,32,.16),0 1px 2px rgba(42,14,12,.14),0 12px 24px -12px rgba(42,14,12,.4),0 30px 56px -26px rgba(42,14,12,.5)}
-/* Borde de luz fino con degradado (champán arriba, vino tenue abajo) */
-.barra::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(227,195,159,.85) 38%,rgba(122,36,32,.28) 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-/* Sello: aro champán con play delicado (identidad del video) */
-.barra-sello{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#F4DEC0,#C99B66 55%,#EBCFA8);padding:1.5px;box-shadow:0 4px 10px -4px rgba(90,28,22,.55),inset 0 1px 0 rgba(255,255,255,.7)}
-.barra-sello::before{content:"";position:absolute;inset:1.5px;border-radius:50%;background:radial-gradient(120% 120% at 30% 18%,#9C302A,#611A17 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.barra-sello::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:13px;margin:-6.5px 0 0 -4px;background:linear-gradient(180deg,#FBE9CF,#E3C39F);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
-.barra-texto{min-width:0;flex:1}
-.barra-nombre{display:block;font-family:var(--f-display);font-size:1.125rem;font-weight:500;line-height:1.15;letter-spacing:-.005em;color:var(--tinta)}
-.barra-sub{display:block;margin-top:3px;font-family:var(--f-texto);font-size:.6875rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#523631;line-height:1.3}
-.barra .boton{position:relative;overflow:hidden;min-height:46px;padding-inline:20px;flex:none;letter-spacing:.14em;border-radius:17px;font-size:.75rem;color:#FFF8F2;
-  background:linear-gradient(180deg,rgba(168,56,48,.97),rgba(104,26,23,.98));border:1px solid rgba(255,214,190,.45);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 14px -8px rgba(40,6,4,.5),0 10px 20px -10px rgba(90,20,16,.85);
-  transition:background-color var(--d-1) var(--curva),transform var(--d-1) var(--curva),box-shadow var(--d-2) var(--curva),border-color var(--d-2) var(--curva)}
-.barra .boton::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
-@media (hover:hover) and (pointer:fine){.barra .boton:hover{background:linear-gradient(180deg,rgba(184,66,56,.98),rgba(118,32,28,.98));border-color:rgba(255,226,206,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 14px -8px rgba(40,6,4,.5),0 0 0 3px rgba(227,195,159,.35),0 12px 22px -10px rgba(90,20,16,.9)}}
-.barra .boton:focus-visible{outline:2px solid #5A1A16;outline-offset:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 6px rgba(227,195,159,.9)}
-.barra .boton:active{transform:scale(.97)}
-.barra > div{min-width:0;flex:1}
-@media (max-width:430px){.barra{gap:10px;padding-left:9px}.barra-sello{width:36px;height:36px}.barra-nombre{font-size:1rem}.barra-sub{font-size:.625rem;letter-spacing:.12em}.barra .boton{padding-inline:12px;letter-spacing:.08em;font-size:.6875rem;line-height:1.2;max-width:104px;border-radius:15px}}
-@media (max-width:340px){.barra-sello{display:none}.barra{padding-left:14px}}
-@media (min-width:768px){.barra{left:50%;right:auto;width:min(600px, calc(100% - 32px));bottom:20px;transform:translateX(-50%);padding:9px 9px 9px 12px}.barra-sello{width:44px;height:44px}.barra-nombre{font-size:1.25rem}.barra .boton{padding-inline:26px}}
-@media (prefers-reduced-motion:reduce){.barra .boton{transition:none}.barra .boton:active{transform:none}}
+/* Barra inferior de bienvenida: a todo el ancho y pegada al borde inferior (sin márgenes ni esquinas).
+   Aparece al dejar el hero, con el logo que «baja» del encabezado; se oculta solo mientras el bloque de
+   registro está en pantalla. Vidrio vino quemado con filete champán; respaldo opaco sin backdrop-filter. */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;color:var(--luz);
+  background:linear-gradient(180deg,rgba(74,24,20,.86),rgba(42,14,12,.9));border-top:1px solid rgba(227,195,159,.3);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  padding-bottom:env(safe-area-inset-bottom);transform:none;visibility:visible;
+  transition:transform 560ms var(--curva),visibility 0s linear 0s}
+.js .barra:not(.visible){transform:translateY(100%);visibility:hidden;transition:transform 420ms var(--curva),visibility 0s linear 420ms}
+.barra-in{display:flex;align-items:center;gap:18px;min-height:58px;width:100%;max-width:calc(var(--ancho) + 2*var(--m));margin-inline:auto;padding-inline:max(var(--m), env(safe-area-inset-left)) max(var(--m), env(safe-area-inset-right))}
+.barra-logo{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--luz)}
+.barra-logo svg{height:15px;width:auto}
+.js .barra-logo{opacity:0;transform:translateY(-14px);transition:opacity 520ms var(--curva) 160ms,transform 640ms var(--curva) 160ms}
+.js .barra.visible .barra-logo{opacity:1;transform:none}
+.barra-cta{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.barra-texto{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.barra-nombre{font-size:.875rem;font-weight:500;letter-spacing:.01em;color:var(--luz);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra-sep{display:none}
+.barra-sub{margin-top:2px;font-size:.625rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--champan);white-space:nowrap}
+.barra-accion{flex:none;display:inline-flex;align-items:center;gap:12px;font-size:.6875rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--champan)}
+.barra-accion .txt{display:none;padding-bottom:3px;border-bottom:1px solid rgba(227,195,159,.55);transition:border-color var(--d-2) var(--curva)}
+.barra-flecha{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid rgba(227,195,159,.5);border-radius:50%;transition:transform var(--d-2) var(--curva),border-color var(--d-2) var(--curva)}
+.barra-flecha svg{width:14px;height:14px}
+.barra :focus-visible{outline-color:var(--champan)}
+@media (hover:hover) and (pointer:fine){.barra-cta:hover .txt{border-color:var(--luz)}.barra-cta:hover .barra-flecha{transform:translateX(3px);border-color:var(--champan)}}
+@media (min-width:560px){.barra-accion .txt{display:inline}}
+@media (min-width:768px){.barra-in{min-height:66px;gap:32px}.barra-logo svg{height:19px}
+  .barra-texto{flex-direction:row;align-items:baseline;gap:0}.barra-nombre{font-size:1rem}.barra-sep{display:inline;color:var(--champan);padding-inline:.6em}
+  .barra-sub{margin-top:0;font-size:1rem;font-weight:400;letter-spacing:.01em;text-transform:none;color:var(--humo)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.barra{background:var(--sombra)}}
+@media (prefers-reduced-transparency:reduce){.barra{background:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Aviso de cookies y datos: tarjeta baja y discreta, no bloquea. Cuando la barra inferior está a la vista
+   sube justo por encima de ella (mismo vidrio vino); la elección se recuerda en localStorage. */
+.aviso{--sobre-barra:59px;position:fixed;z-index:31;left:max(10px, env(safe-area-inset-left));right:max(10px, env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;row-gap:6px;padding:10px 12px 10px 14px;font-size:.75rem;line-height:1.5;color:var(--humo);
+  background:linear-gradient(180deg,rgba(74,24,20,.9),rgba(42,14,12,.94));border:1px solid rgba(227,195,159,.28);border-radius:var(--radio);
+  box-shadow:0 24px 48px -24px rgba(20,5,4,.75);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  opacity:0;transform:translateY(14px);transition:opacity 500ms var(--curva),transform 600ms var(--curva)}
+.aviso[hidden],html:not(.js) .aviso{display:none}
+.aviso.visible{opacity:1;transform:none}
+.barra.visible ~ .aviso.visible{transform:translateY(calc(-1 * var(--sobre-barra)))}
+.aviso-texto{flex:1 1 100%}
+.aviso a{color:var(--champan);text-decoration:underline;text-decoration-color:rgba(227,195,159,.45);text-underline-offset:3px;overflow-wrap:anywhere}
+.aviso-ok{flex:none;display:inline-flex;align-items:center;margin:0;min-height:32px;padding:0 14px;border:1px solid rgba(227,195,159,.55);border-radius:999px;background:transparent;color:var(--champan);
+  font-size:.625rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background-color var(--d-2) var(--curva),color var(--d-2) var(--curva)}
+@media (hover:hover) and (pointer:fine){.aviso-ok:hover{background:var(--champan);color:var(--sombra)}}
+.aviso :focus-visible{outline-color:var(--champan)}
+@media (min-width:768px){
+  .aviso{--sobre-barra:67px;left:max(var(--m), env(safe-area-inset-left));right:auto;bottom:16px;width:min(780px, calc(100% - 2 * var(--m)));flex-wrap:nowrap;gap:20px;padding:12px 14px 12px 20px;font-size:.78125rem}
+  .aviso-texto{flex:1 1 auto}
+  .aviso-ok{flex:none;margin:0;min-height:36px;padding:0 18px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.aviso{background:var(--sombra)}}
+@media (prefers-reduced-transparency:reduce){.aviso{background:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidrio{background:var(--nube)}.control-video,.boton-sonido{background:var(--sombra)}}
 @media (prefers-reduced-transparency:reduce){.vidrio{background:var(--nube);-webkit-backdrop-filter:none;backdrop-filter:none}.control-video,.boton-sonido{background:var(--sombra);-webkit-backdrop-filter:none;backdrop-filter:none}.hero-accion .boton{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
@@ -546,7 +721,6 @@ details[open] > summary .mas{transform:rotate(45deg)}
     <div class="hero-texto caja">
       <h1 id="titulo"><span class="linea">Aprende a</span> <span class="linea"><em>maquillarte</em></span> <span class="linea">sin complicaciones</span></h1>
       <div class="hero-accion">
-        <a class="boton" id="boton-hero" href="https://pay.hotmart.com/G104557448S?off=8d5zz3tl" data-producto="full-pass" data-ubicacion="hero">Comprar el Full Pass VIP</a>
         <p class="ficha">4 cursos · Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
@@ -569,7 +743,6 @@ details[open] > summary .mas{transform:rotate(45deg)}
   <div class="caja">
     <div class="clases-rejilla">
       <div class="clases-cabeza revela">
-        <span class="rotulo">Mira antes de comprar</span>
         <h2 id="t-clases">Así <em>enseño</em></h2>
         <p class="clases-texto">Clases prácticas, con consejos reales. Para aprender a maquillarte o perfeccionar tu técnica.</p>
       </div>
@@ -611,14 +784,14 @@ details[open] > summary .mas{transform:rotate(45deg)}
             <form id="form-video" name="video-bienvenida" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="t-registro">
               <input type="hidden" name="form-name" value="video-bienvenida">
               <p class="vh" aria-hidden="true"><label>No llenes este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-              <div class="campo c-nombre">
+              <div class="campo c-texto c-nombre">
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" placeholder=" " aria-describedby="e-nombre">
                 <label for="f-nombre">Tu nombre</label>
-                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-nombre">
                 <p class="error-campo" id="e-nombre" hidden>Escribe tu nombre.</p>
               </div>
-              <div class="campo c-correo">
+              <div class="campo c-texto c-correo">
+                <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder=" " aria-describedby="e-correo">
                 <label for="f-correo">Tu correo</label>
-                <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-correo">
                 <p class="error-campo" id="e-correo" hidden>Escribe un correo válido, por ejemplo nombre@correo.com.</p>
               </div>
               <fieldset class="campo opciones" aria-describedby="e-perfil">
@@ -629,14 +802,14 @@ details[open] > summary .mas{transform:rotate(45deg)}
                 </div>
                 <p class="error-campo" id="e-perfil" hidden>Elige una de las dos opciones.</p>
               </fieldset>
-              <div class="campo c-autoriza">
-                <label class="autoriza"><input type="checkbox" name="autorizacion" value="si" required aria-describedby="e-autoriza"><span>Autorizo a Bella by Isabella a guardar y usar mi nombre y mi correo para enviarme el video de bienvenida e información de los cursos, conforme a la Ley 1581 de 2012 de protección de datos personales. Puedo consultar, corregir o pedir que borren mis datos cuando quiera escribiendo a bellabyisabella2@gmail.com.</span></label>
-                <p class="error-campo" id="e-autoriza" hidden>Necesito tu autorización para guardar tus datos.</p>
-              </div>
-              <button class="boton boton--champan" type="submit">Quiero el video gratis</button>
+              <!-- Autorización de datos: se acepta al enviar (línea bajo el botón + aviso de cookies). El campo se conserva para el registro en Netlify. -->
+              <input type="hidden" name="autorizacion" value="si">
+              <button class="boton boton-enviar" type="submit">Quiero el video gratis</button>
+              <p class="nota-datos">Al enviar aceptas el tratamiento de tus datos (Ley 1581).</p>
               <p class="estado-form" id="form-estado" role="status" aria-live="polite"></p>
             </form>
             <div class="form-ok" id="form-ok" tabindex="-1" hidden>
+              <span class="ok-sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <h3>¡Gracias, <em id="ok-nombre"></em>!</h3>
               <p>Ya tengo tus datos. Te escribiré a tu correo con el video de bienvenida.</p>
             </div>
@@ -665,12 +838,17 @@ details[open] > summary .mas{transform:rotate(45deg)}
         <p>Son para todas: si estás empezando, si amas el maquillaje, si ya maquillas profesionalmente o si solo quieres recordar un paso a paso. En cada curso te muestro los productos que uso y te los explico módulo por módulo.</p>
       </div>
 
-      <article class="fp revela" id="full-pass" aria-labelledby="t-fp">
-        <picture class="fp-fondo" aria-hidden="true">
-          <source type="image/avif" srcset="media/foto-isa-480.avif 480w, media/foto-isa-800.avif 800w, media/foto-isa-1200.avif 1200w" sizes="(min-width: 1024px) 1240px, 100vw">
-          <source type="image/webp" srcset="media/foto-isa-480.webp 480w, media/foto-isa-800.webp 800w, media/foto-isa-1200.webp 1200w" sizes="(min-width: 1024px) 1240px, 100vw">
-          <img src="media/foto-isa-800.jpg" srcset="media/foto-isa-480.jpg 480w, media/foto-isa-800.jpg 800w, media/foto-isa-1200.jpg 1200w" sizes="(min-width: 1024px) 1240px, 100vw" width="480" height="600" alt="" loading="lazy" decoding="async">
-        </picture>
+      <!-- El tocador: el Full Pass es el espejo central (Isa en su estudio) y los cuatro cursos son las
+           alas del espejo de tres cuerpos. En escritorio ancho las alas se abren en 3D al entrar en pantalla. -->
+      <div class="tocador revela">
+      <article class="fp" id="full-pass" aria-labelledby="t-fp">
+        <div class="fp-espejo" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="media/foto-fp-480.webp 480w, media/foto-fp-800.webp 747w" sizes="(min-width: 1280px) 440px, (min-width: 768px) 38vw, 100vw">
+            <img src="media/foto-fp-480.jpg" srcset="media/foto-fp-480.jpg 480w, media/foto-fp-800.jpg 747w" sizes="(min-width: 1280px) 440px, (min-width: 768px) 38vw, 100vw" width="480" height="643" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="fp-reflejo"></span>
+        </div>
         <div class="fp-cuerpo">
           <div class="fp-texto">
             <span class="rotulo">Full Pass VIP</span>
@@ -696,37 +874,46 @@ details[open] > summary .mas{transform:rotate(45deg)}
 
       <div class="tonos" role="list" aria-label="Cursos por separado">
         <article class="tono c-champan" role="listitem">
-          <picture class="tono-foto"><source type="image/avif" srcset="media/trabajo-1-480.avif 480w, media/trabajo-1-800.avif 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><source type="image/webp" srcset="media/trabajo-1-480.webp 480w, media/trabajo-1-800.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><img src="media/trabajo-1-480.jpg" srcset="media/trabajo-1-480.jpg 480w, media/trabajo-1-800.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" width="480" height="600" alt="Maquillaje social suave con labios nude" loading="lazy" decoding="async"></picture>
-          <p class="tono-gana">Un look listo en 15 minutos</p>
-          <h3>Soft Glam Express</h3>
-          <div class="tono-pie">
-            <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-express/" aria-label="Ver el curso Soft Glam Express">Ver el curso</a>
+          <div class="tono-marco"><picture class="tono-foto"><source type="image/avif" srcset="media/trabajo-1-480.avif 480w, media/trabajo-1-800.avif 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><source type="image/webp" srcset="media/trabajo-1-480.webp 480w, media/trabajo-1-800.webp 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><img src="media/trabajo-1-480.jpg" srcset="media/trabajo-1-480.jpg 480w, media/trabajo-1-800.jpg 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw" width="480" height="600" alt="Maquillaje social suave con labios nude" loading="lazy" decoding="async"></picture><span class="godet" aria-hidden="true"></span></div>
+          <div class="tono-texto">
+            <p class="tono-gana">Un look listo en 15 minutos</p>
+            <h3>Soft Glam Express</h3>
+            <div class="tono-pie">
+              <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-express/" aria-label="Ver el curso Soft Glam Express">Ver el curso</a>
+            </div>
           </div>
         </article>
         <article class="tono c-rubor" role="listitem">
-          <picture class="tono-foto"><source type="image/avif" srcset="media/trabajo-4-480.avif 480w, media/trabajo-4-800.avif 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><source type="image/webp" srcset="media/trabajo-4-480.webp 480w, media/trabajo-4-800.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><img src="media/trabajo-4-480.jpg" srcset="media/trabajo-4-480.jpg 480w, media/trabajo-4-800.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" width="480" height="600" alt="Maquillaje glam con luz y contorno" loading="lazy" decoding="async"></picture>
-          <p class="tono-gana">Luz, contorno y un look social que dure</p>
-          <h3>Soft Glam Masterclass</h3>
-          <div class="tono-pie">
-            <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-masterclass/" aria-label="Ver el curso Soft Glam Masterclass">Ver el curso</a>
+          <div class="tono-marco"><picture class="tono-foto"><source type="image/avif" srcset="media/trabajo-4-480.avif 480w, media/trabajo-4-800.avif 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><source type="image/webp" srcset="media/trabajo-4-480.webp 480w, media/trabajo-4-800.webp 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><img src="media/trabajo-4-480.jpg" srcset="media/trabajo-4-480.jpg 480w, media/trabajo-4-800.jpg 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw" width="480" height="600" alt="Maquillaje glam con luz y contorno" loading="lazy" decoding="async"></picture><span class="godet" aria-hidden="true"></span></div>
+          <div class="tono-texto">
+            <p class="tono-gana">Luz, contorno y un look social que dure</p>
+            <h3>Soft Glam Masterclass</h3>
+            <div class="tono-pie">
+              <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-masterclass/" aria-label="Ver el curso Soft Glam Masterclass">Ver el curso</a>
+            </div>
           </div>
         </article>
         <article class="tono c-nude" role="listitem">
-          <picture class="tono-foto"><source type="image/avif" srcset="media/foto-brocha-480.avif 480w, media/foto-brocha-800.avif 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><source type="image/webp" srcset="media/foto-brocha-480.webp 480w, media/foto-brocha-800.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><img src="media/foto-brocha-480.jpg" srcset="media/foto-brocha-480.jpg 480w, media/foto-brocha-800.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" width="480" height="600" alt="Isa preparando la piel con brocha" loading="lazy" decoding="async"></picture>
-          <p class="tono-gana">Una piel preparada para que el maquillaje dure</p>
-          <h3>Protocolo de Piel Blindada</h3>
-          <div class="tono-pie">
-            <a class="boton boton--vidrio boton--chico tono-ver" href="curso/piel-blindada/" aria-label="Ver el curso Protocolo de Piel Blindada">Ver el curso</a>
+          <div class="tono-marco"><picture class="tono-foto"><source type="image/avif" srcset="media/foto-brocha-480.avif 480w, media/foto-brocha-800.avif 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><source type="image/webp" srcset="media/foto-brocha-480.webp 480w, media/foto-brocha-800.webp 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><img src="media/foto-brocha-480.jpg" srcset="media/foto-brocha-480.jpg 480w, media/foto-brocha-800.jpg 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw" width="480" height="600" alt="Isa preparando la piel con brocha" loading="lazy" decoding="async"></picture><span class="godet" aria-hidden="true"></span></div>
+          <div class="tono-texto">
+            <p class="tono-gana">Una piel preparada para que el maquillaje dure</p>
+            <h3>Protocolo de Piel Blindada</h3>
+            <div class="tono-pie">
+              <a class="boton boton--vidrio boton--chico tono-ver" href="curso/piel-blindada/" aria-label="Ver el curso Protocolo de Piel Blindada">Ver el curso</a>
+            </div>
           </div>
         </article>
         <article class="tono c-bronce" role="listitem">
-          <picture class="tono-foto"><source type="image/avif" srcset="media/foto-aerografo-480.avif 480w, media/foto-aerografo-800.avif 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><source type="image/webp" srcset="media/foto-aerografo-480.webp 480w, media/foto-aerografo-800.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"><img src="media/foto-aerografo-480.jpg" srcset="media/foto-aerografo-480.jpg 480w, media/foto-aerografo-800.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" width="480" height="600" alt="Isa aplicando piel con aerógrafo a una modelo" loading="lazy" decoding="async"></picture>
-          <p class="tono-gana">Pieles de alta definición con aerógrafo</p>
-          <h3>Especialización en Aerografía</h3>
-          <div class="tono-pie">
-            <a class="boton boton--vidrio boton--chico tono-ver" href="curso/aerografia/" aria-label="Ver el curso Especialización en Aerografía">Ver el curso</a>
+          <div class="tono-marco"><picture class="tono-foto"><source type="image/avif" srcset="media/foto-aerografo-480.avif 480w, media/foto-aerografo-800.avif 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><source type="image/webp" srcset="media/foto-aerografo-480.webp 480w, media/foto-aerografo-800.webp 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw"><img src="media/foto-aerografo-480.jpg" srcset="media/foto-aerografo-480.jpg 480w, media/foto-aerografo-800.jpg 800w" sizes="(min-width: 1280px) 150px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 66vw" width="480" height="600" alt="Isa aplicando piel con aerógrafo a una modelo" loading="lazy" decoding="async"></picture><span class="godet" aria-hidden="true"></span></div>
+          <div class="tono-texto">
+            <p class="tono-gana">Pieles de alta definición con aerógrafo</p>
+            <h3>Especialización en Aerografía</h3>
+            <div class="tono-pie">
+              <a class="boton boton--vidrio boton--chico tono-ver" href="curso/aerografia/" aria-label="Ver el curso Especialización en Aerografía">Ver el curso</a>
+            </div>
           </div>
         </article>
+      </div>
       </div>
       <p class="nota-precios meta">Precios en dólares (US$). Pago seguro por Hotmart.</p>
     </div>
@@ -856,22 +1043,36 @@ details[open] > summary .mas{transform:rotate(45deg)}
   </div>
 </footer>
 
-<div class="barra vidrio" id="barra">
-  <span class="barra-sello" aria-hidden="true"></span>
-  <div class="barra-texto">
-    <span class="barra-nombre">Mi video de bienvenida</span>
-    <span class="barra-sub">Gratis, a tu correo</span>
+<div class="barra" id="barra">
+  <div class="barra-in">
+    <a class="barra-logo" href="#inicio" aria-label="Bella by Isabella, volver al inicio"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3803 562" fill="currentColor"><path transform="matrix(1 0 0 -1 72.8 241.1)" d="M0 0V-129.5H130C148-129.5 163.3-123.2 175.9-110.6 188.5-98 194.8-82.7 194.8-64.8 194.8-46.8 188.5-31.5 175.9-18.9 163.3-6.3 148 0 130 0ZM0 64.8H130C144.2 64.8 156.4 69.9 166.6 80 176.8 90.2 181.9 102.4 181.9 116.6 181.9 130.7 176.8 142.9 166.6 153.1 156.4 163.3 144.2 168.4 130 168.4H0ZM130 233.1C162.2 233.1 189.6 221.7 212.4 199 235.2 176.2 246.6 148.7 246.6 116.6 246.6 84.8 235.4 57.5 212.9 34.7 216.1 32.3 219 29.7 221.7 26.9 247 1.7 259.6-28.8 259.6-64.8 259.6-100.7 247-131.3 221.7-156.5 196.5-181.7 166-194.3 130-194.3H-64.8V233.1Z"/><path transform="matrix(1 0 0 -1 837.4 8.0)" d="M0 0V-64.8H-207.2V-181.3H-51.8V-246.1H-207.2V-362.7H0V-427.4H-272V0Z"/><path transform="matrix(1 0 0 -1 1058.1 8.0)" d="M0 0H64.8V-362.7H259.1V-427.4H0Z"/><path transform="matrix(1 0 0 -1 1502.2 8.0)" d="M0 0H64.8V-362.7H259.1V-427.4H0Z"/><path transform="matrix(1 0 0 -1 2209.3 305.9)" d="M0 0-92.2 197.4-184.4 0ZM30.1-64.8H-215.5L-245.6-129.5H-317.1L-117.6 297.9H-67.9L132.6-129.5H60.1Z"/><path transform="matrix(1 0 0 -1 2761.0 357.1)" d="M0 0C0 0-.4 0-.8-.4 0-.4 .4-.8 0-.4ZM-6-2.4C-20.8-9.2-41.2-26.8-60-44.8-60-49.2-58.8-66.4-42-62.4-26.4-58.4-10.8-34-5.2-14.4-3.6-9.6-2.8-4.8-2.4-.8-3.6-1.2-4.8-2-6-2.4M14.4 132.8C15.6 134.8 19.2 133.6 22.8 130.4 26 127.2 28 122.8 26.8 120.8L-62.8-24C-46.4-8.8-29.6 5.2-16.8 10.8-9.6 14-3.6 13.6 1.2 10L1.6 9.6C7.6 4.8 10.4-1.6 10.4-8.8 10.8-13.6 9.6-19.2 8-25.2 1.6-46-14.8-72-32.4-76-56.8-82-66.4-68.4-70.4-55.2-89.6-74.4-104-91.2-104.4-91.2-105.6-92.8-109.2-91.6-112.4-88.4-116-85.2-117.6-80.8-116.4-78.8Z"/><path transform="matrix(1 0 0 -1 2797.0 468.7)" d="M0 0C-30-6.4-50.8-14.8-64-24.4-74-31.2-79.6-38.8-82-45.6-84-52-83.2-57.2-81.2-61.2-77.6-66.8-68.8-70.8-57.6-71.2-46.8-71.2-23.2-38.4 0 0M206 18.4C209.2 18 213.2 14.8 215.2 10.8 217.2 7.2 216.8 4.4 213.6 4.4 128.8 11.6 66.4 10 21.2 3.6-5.6-41.6-35.6-85.2-49.2-85.2-67.6-84.8-83.6-74.8-91.6-60.8-96-52.8-97.6-43.6-94.8-34.8-92-26.8-86-18.8-75.2-11.2-58.8 .4-31.6 10.8 10 17.2 20.4 34.8 30.4 52.4 38.8 67.6 26.4 56.8 13.6 48.4 5.2 49.2 1.6 49.6-1.2 50.4-4 52-12 56.4-16.4 63.2-16.4 71.6-16.8 76.4-15.2 82.4-12.4 88.8-7.2 101.6 3.2 117.2 16 132.4 17.6 134.4 21.6 132.8 24.8 129.6 28 126 29.6 122 28 120 15.2 105.2 5.2 90 0 77.6-.8 76-1.6 67.2 .8 65.6 28.4 59.6 75.6 127.6 72.4 130V129.6C74 131.6 77.2 130.4 80.8 127.2 84 124 86 120 84.8 118L76 102.4 75.6 102C75.6 101.6 55.2 62.4 30.8 19.6 74.4 24.4 132 24.8 206 18.4"/><path transform="matrix(1 0 0 -1 3069.7 328.7)" d="M0 0C-1.6-2-5.6-.4-8.8 2.8-12 6.4-13.6 10.4-12 12.4L10.4 38C12 40 15.6 38.4 19.2 35.2 22.4 31.6 23.6 27.6 22.4 25.6ZM-24.8-11.6C-22.8-10-18.8-11.6-15.6-15.2-12.4-18.8-11.2-22.8-13.2-24.4-22-32-36.4-49.2-45.2-66-50.8-77.2-50.4-83.6-46.4-85.6-30-88 14.4-44.8 14.4-44.4 16-42.8 18.8-39.6 22-43.2 25.6-46.8 24-48 22.4-49.6 22-49.6-44.4-121.6-61.6-91.6-67.2-81.6-64.4-68-57.6-54.4-48.8-37.2-34-19.2-24.8-11.6"/><path transform="matrix(1 0 0 -1 3086.1 385.1)" d="M0 0C-1.6-1.6-6.4-4-9.6-.8-12.8 2.8-4.4 10-2.8 11.6L27.2 48C32.4 53.6 36.4 56.8 36.4 56.8 38 58.4 42 56.8 44.8 53.2 48 50 49.6 45.6 48 44L38.4 34.8C30 25.2 18.8 8 23.2-10.4 25.6-22 24.4-31.2 21.2-38 19.2-41.6 16.4-44.4 13.6-46.8 10.8-48.8 7.6-50.4 4.4-51.2-1.2-52.4-6.8-51.6-11.2-49.2-34-37.6-21.6-15.2-21.6-14.8-20.4-12.8-16.8-13.6-13.2-16.8-9.6-20-8-24.4-8.8-26.4-8.8-26.8-14.4-36.8-13.6-37.2-12-38-8.8-38-5.6-37.2-2.8-36.8 0-35.6 2.4-33.6 4.8-32 7.2-29.2 8.4-26.4 11.2-20.8 12.4-13.6 10.4-4.4 10.4 .8 6.8 1.2 16.4 18.8Z"/><path transform="matrix(1 0 0 -1 3215.3 364.7)" d="M0 0C1.6-4 .4-6.4-2.8-5.6-6-4.8-10-1.2-11.6 2.4-19.6 10-39.2 .8-46.4-5.2-61.2-17.2-69.6-31.6-74-50-60-46-23.6-3.6-23.6-3.6-22-2-18.4-3.2-14.8-6.8-12-10-10.4-13.6-11.6-15.6-12.4-17.6-17.2-28-14.8-39.2-13.2-48.8 38.8-5.2 39.6-4.8 41.2-3.2 44.4-1.2 47.6-4.4 50.8-8 50.4-11.2 48.8-12.8 22.4-36.4 6.8-50.4-4-56-22.4-65.6-36.4-60-36-40.4-50.4-54-65.2-66.4-74-62.4-77.2-61.2-79.6-58.8-82-56.4-86-51.2-87.6-45.6-86.8-39.6-86.4-34.8-84.8-29.6-82.4-24.4-77.2-13.2-68-.8-57.6 7.6-39.6 22.4-6.8 23.2 0 0"/><path transform="matrix(1 0 0 -1 3326.1 357.1)" d="M0 0C0 0-.4 0-.8-.4 0-.4 .4-.8 0-.4ZM-6-2.4C-20.8-9.2-41.2-26.8-60-44.8-60-49.2-58.8-66.4-42-62.4-26.4-58.4-10.8-34-5.2-14.4-3.6-9.6-2.8-4.8-2.4-.8-3.6-1.2-4.8-2-6-2.4M14.4 132.8C15.6 134.8 19.2 133.6 22.8 130.4 26 127.2 28 122.8 26.8 120.8L-62.8-24C-46.4-8.8-29.6 5.2-16.8 10.8-9.6 14-3.6 13.6 1.2 10L1.6 9.6C7.6 4.8 10.4-1.6 10.4-8.8 10.8-13.6 9.6-19.2 8-25.2 1.6-46-14.8-72-32.4-76-56.8-82-66.4-68.4-70.4-55.2-89.6-74.4-104-91.2-104.4-91.2-105.6-92.8-109.2-91.6-112.4-88.4-116-85.2-117.6-80.8-116.4-78.8Z"/><path transform="matrix(1 0 0 -1 3371.3 369.1)" d="M0 0C5.6 1.6 11.6 4 18 6.8 26.4 11.2 33.6 19.6 38 27.2 38.8 28.8 39.2 30 40 31.6 35.6 29.6 30.4 26.4 24.4 22 16.4 16 7.2 8.4 0 0M28.4-6.4C9.6-16-11.6-18.4-12.8-18.4-40-76.8 68-27.2 80.4-4.8 81.6-2.4 85.6 .4 89.2-2.8 92.4-6 92.4-7.6 91.2-10 80-29.6 17.6-72.8-10-57.2-23.6-49.6-32-33.6-28.8-18-26.8-8-20.8 2.4-12.8 11.6-4.8 20.4 4.4 28.8 13.2 35.2 24.8 43.2 35.6 48 40 47.2 43.6 46.4 46.8 44.4 49.6 41.2 53.6 36.8 55.2 31.6 54.4 26.8 54 23.2 52.4 19.6 50.4 15.6 46 7.2 38-1.6 28.4-6.4"/><path transform="matrix(1 0 0 -1 3646.8 264.3)" d="M0 0C-.8-.8-7.6-10.8-20.4-30-33.2-49.2-48-72.8-65.2-100-47.2-85.6-27.6-68-6.8-48 13.6-27.6 28.8-8.8 38.8 8.8 44.8 20.8 46.8 29.6 45.6 34.4 44.4 34.4 42.4 34.4 40.4 33.6 27.2 29.6 14 18.4 0 0M-84 40.4C-84.8 39.6-91.6 29.6-104.4 10.4-117.2-8.8-132-32.4-149.2-59.6-131.2-45.2-112-27.6-91.2-7.6-70.4 12.8-55.2 31.6-45.6 49.2-39.6 61.2-37.2 70-38.4 74.8-40 74.8-41.6 74.8-43.6 74-56.8 70-70 58.8-84 40.4M-113.2-157.6-112.8-155.6C-122.4-164-132.8-172-143.2-180-159.6-192.8-172.4-201.2-180.8-206-188.4-210-197.2-212.8-206.8-214-216.4-215.2-224-212-229.2-204.8-234.4-195.2-230.8-177.6-218.8-151.2-206.8-124.8-191.2-96-172.4-65.6-153.6-35.2-136.8-8.8-121.2 13.6-105.6 36-97.2 47.6-95.2 48.8-81.2 68-67.2 79.2-53.6 83.2-48.8 84.8-44.4 84.8-40.8 83.6-33.6 81.2-29.2 76.8-27.2 70.4-25.2 64.8-27.2 54.8-34 41.2-40.8 28.4-51.6 14.4-65.6-.8-79.6-16-94.4-30.4-110-44-125.6-57.6-138.8-68.8-149.6-77.6-160.4-86.4-166.4-90.8-166.8-91.2-167.2-91.2-168-91.6-168.4-91.6-183.6-117.2-195.6-140.4-204-160.4-212.4-180.4-215.6-193.6-212.8-200.4-211.6-202-209.2-202.4-205.6-202-202.4-201.6-199.2-200.8-195.6-200-192-198.8-189.6-198-188-197.2-179.6-192.4-167.6-184-151.2-172-135.2-160-120-147.6-105.2-135.2-104-134-102.8-132.8-101.6-132-94.4-117.2-85.6-101.6-75.6-86-60-60.4-46-38.8-32.8-20.4-20-2-12.8 7.6-11.2 8.4 2.8 27.6 16.8 38.8 30.8 42.8 35.2 44.4 39.6 44.4 43.6 42.8 50.4 40.8 55.2 36.4 57.2 30 59.2 24.4 56.8 14.4 50 .8 43.2-12 32.4-26.4 18.4-41.6 4.4-56.8-10.4-71.2-26-84.8-41.6-98.4-54.8-109.2-65.6-118-76.4-126.8-82.4-131.2-82.8-132-84-132.8-86.4-136.8-90-143.2-93.6-149.6-96.8-156.8-100.4-165.2-104-173.2-106-180.8-106.8-188-108-195.2-106.4-199.6-102-202-98-204.4-90.4-202.8-78.8-197.2-70.4-192.4-58.8-184-43.2-172-27.6-160-12.8-147.6 2-134.8 16.4-122 26.4-112.8 32.4-106.8 32.8-106.4 33.2-106 33.6-105.6 34-104.8 34.8-104.4 35.6-104.4 36-104.4 36.8-104.8 38-105.6 39.6-106.4 40.8-107.6 41.6-108.8 42.4-110 42.8-111.2 42.4-112 38-118.4 28.4-128 13.6-141.2-1.6-154.4-17.6-167.2-34-180-50.4-192.8-63.2-201.2-71.6-206-79.2-210-88-212.8-97.2-214-106.8-215.2-114.4-212-120-204.8-125.2-195.6-122.8-180-113.2-157.6"/><path transform="matrix(1 0 0 -1 3744.4 364.7)" d="M0 0C1.6-4 .4-6.4-2.8-5.6-6-4.8-10-1.2-11.6 2.4-19.6 10-39.2 .8-46.4-5.2-61.2-17.2-69.6-31.6-74-50-60-46-23.6-3.6-23.6-3.6-22-2-18.4-3.2-14.8-6.8-12-10-10.4-13.6-11.6-15.6-12.4-17.6-17.2-28-14.8-39.2-13.2-48.8 38.8-5.2 39.6-4.8 41.2-3.2 44.4-1.2 47.6-4.4 50.8-8 50.4-11.2 48.8-12.8 22.4-36.4 6.8-50.4-4-56-22.4-65.6-36.4-60-36-40.4-50.4-54-65.2-66.4-74-62.4-77.2-61.2-79.6-58.8-82-56.4-86-51.2-87.6-45.6-86.8-39.6-86.4-34.8-84.8-29.6-82.4-24.4-77.2-13.2-68-.8-57.6 7.6-39.6 22.4-6.8 23.2 0 0"/></svg></a>
+    <a class="barra-cta" id="abrir-registro" href="#registro">
+      <span class="barra-texto"><span class="barra-nombre">Mi video de bienvenida</span><span class="barra-sep" aria-hidden="true">·</span><span class="barra-sub">gratis, a tu correo</span></span>
+      <span class="barra-accion"><span class="txt">Ver video gratis</span><span class="barra-flecha" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+    </a>
   </div>
-  <a class="boton" id="abrir-registro" href="#registro">Ver video gratis</a>
 </div>
 
+<aside class="aviso" id="aviso-cookies" aria-label="Aviso de cookies y datos personales" hidden>
+  <p class="aviso-texto">Usamos cookies para mejorar tu experiencia. Tu nombre y correo solo se usan para enviarte el video y novedades de los cursos (Ley 1581 de 2012). Consultas o borrado: <a href="mailto:bellabyisabella2@gmail.com">bellabyisabella2@gmail.com</a></p>
+  <button class="aviso-ok" type="button" id="aviso-ok">Entendido</button>
+</aside>
+
 <dialog class="modal" id="modal-registro" aria-labelledby="t-modal">
-  <div class="modal-cabeza">
-    <h2 id="t-modal">Recibe gratis mi <em>video de bienvenida</em></h2>
-    <button class="modal-cerrar" type="button" id="cerrar-modal" aria-label="Cerrar"><svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
-  </div>
-  <div class="modal-cuerpo" id="modal-cuerpo">
-    <p class="modal-sub">Déjame tus datos y te lo enviaré a tu correo.</p>
+  <button class="modal-cerrar" type="button" id="cerrar-modal" aria-label="Cerrar"><svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  <div class="modal-foto" aria-hidden="true"><picture>
+    <source type="image/avif" srcset="media/foto-isa-480.avif 480w, media/foto-isa-800.avif 800w, media/foto-isa-1200.avif 1200w" sizes="(min-width: 768px) 440px, 100vw">
+    <source type="image/webp" srcset="media/foto-isa-480.webp 480w, media/foto-isa-800.webp 800w, media/foto-isa-1200.webp 1200w" sizes="(min-width: 768px) 440px, 100vw">
+    <img src="media/foto-isa-480.jpg" srcset="media/foto-isa-480.jpg 480w, media/foto-isa-800.jpg 800w, media/foto-isa-1200.jpg 1200w" sizes="(min-width: 768px) 440px, 100vw" width="480" height="600" alt="" loading="lazy" decoding="async">
+  </picture></div>
+  <div class="modal-panel">
+    <div class="modal-cabeza">
+      <p class="modal-rotulo">Regalo de bienvenida</p>
+      <h2 id="t-modal">Recibe gratis mi <em>video de bienvenida</em></h2>
+    </div>
+    <div class="modal-cuerpo" id="modal-cuerpo">
+      <p class="modal-sub">Déjame tus datos y te lo enviaré a tu correo.</p>
+    </div>
   </div>
 </dialog>
 
@@ -968,8 +1169,8 @@ local=(location.protocol=='file:'||h=='localhost'||h=='127.0.0.1')&&!qs.has('pru
 fm.noValidate=true;
 var reglas=[[fm.nombre,'e-nombre',function(){return fm.nombre.value.trim().length>1}],
 [fm.correo,'e-correo',function(){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fm.correo.value.trim())}],
-[fm.perfil[0],'e-perfil',function(){return !!fm.perfil.value}],
-[fm.autorizacion,'e-autoriza',function(){return fm.autorizacion.checked}]];
+[fm.perfil[0],'e-perfil',function(){return !!fm.perfil.value}]];
+/* La autorización de datos se acepta al enviar (línea bajo el botón y aviso de cookies): ya no hay casilla */
 fm.addEventListener('submit',function(ev){ev.preventDefault();var mal=null;
 reglas.forEach(function(r){var b=r[2]();d.getElementById(r[1]).hidden=b;(r[0].type=='radio'?fm.perfil[1]:r[0]).setAttribute('aria-invalid',!b);r[0].setAttribute('aria-invalid',!b);if(!b&&!mal)mal=r[0]});
 if(mal){mal.focus();return}
@@ -1007,13 +1208,34 @@ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cerr
 mc.addEventListener('focusin',function(e){if(/^(text|email)$/.test(e.target.type))setTimeout(function(){e.target.scrollIntoView({block:'center'})},300)});
 }
 
-/* Observadores: revelado y videos (la barra fija es permanente) */
+/* Tocador: el espejo del Full Pass se inclina apenas con el puntero y su brillo corre en sentido del
+   puntero. Solo con puntero fino y sin movimiento reducido; un rAF por movimiento, sin bucle propio. */
+var fpEl=d.getElementById('full-pass');
+if(fpEl&&!reducido&&matchMedia('(hover:hover) and (pointer:fine)').matches){var pend=0,tx=.5,ty=.5;
+function inclinar(){pend=0;fpEl.style.setProperty('--ry',((tx-.5)*5).toFixed(2)+'deg');fpEl.style.setProperty('--rx',((.5-ty)*3.5).toFixed(2)+'deg');fpEl.style.setProperty('--mx',tx.toFixed(3))}
+fpEl.addEventListener('pointermove',function(e){var r=fpEl.getBoundingClientRect();tx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));ty=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));if(!pend)pend=requestAnimationFrame(inclinar)});
+fpEl.addEventListener('pointerleave',function(){tx=ty=.5;if(!pend)pend=requestAnimationFrame(inclinar)})}
+
+/* Observadores: revelado, videos y barra inferior. La barra aparece cuando el borde inferior del hero
+   sube por encima del 35 % de la pantalla y se oculta solo mientras el bloque de registro está a la vista. */
+var barra=d.getElementById('barra'),heroEl=d.getElementById('inicio'),regEl=d.getElementById('registro'),enHero=true,enReg=false;
+function pintarBarra(){barra.classList.toggle('visible',!enHero&&!enReg)}
 if('IntersectionObserver' in window){
+new IntersectionObserver(function(es){enHero=es[es.length-1].isIntersecting;pintarBarra()},{rootMargin:'-35% 0px -64% 0px'}).observe(heroEl);
+new IntersectionObserver(function(es){enReg=es[es.length-1].isIntersecting;pintarBarra()}).observe(regEl);
 var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 $$('.revela').forEach(function(s){rv.observe(s)});
 var vo=new IntersectionObserver(function(es){es.forEach(function(e){visibles.set(e.target,e.isIntersecting?e.intersectionRatio:0);if(e.isIntersecting&&cargado){fuente(e.target);e.target.preload='auto'}});elegir()},{threshold:[0,.25,.45,.6,.8,1]});
 videos.forEach(function(v){vo.observe(v)});
-}else $$('.revela').forEach(function(s){s.classList.add('visto')});
+}else{$$('.revela').forEach(function(s){s.classList.add('visto')});barra.classList.add('visible')}
+
+/* Aviso de cookies y datos: discreto, no bloquea y NO cambia el Meta Pixel. «Entendido» se recuerda en
+   este navegador (localStorage); sin almacenamiento disponible el aviso solo se cierra por esta visita. */
+var aviso=d.getElementById('aviso-cookies'),AVISO_CLAVE='bella-aviso-cookies';
+if(aviso){var avisoVisto=false;try{avisoVisto=localStorage.getItem(AVISO_CLAVE)=='1'}catch(e){}
+if(!avisoVisto){aviso.hidden=false;setTimeout(function(){aviso.classList.add('visible')},reducido?30:1200);
+d.getElementById('aviso-ok').addEventListener('click',function(){try{localStorage.setItem(AVISO_CLAVE,'1')}catch(e){}
+aviso.classList.remove('visible');setTimeout(function(){aviso.hidden=true},reducido?0:620)})}}
 
 })();
 </script>

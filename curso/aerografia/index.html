@@ -152,6 +152,19 @@ p{text-wrap:pretty}
 .muestra-bruma{display:block;width:min(240px,70%);margin-top:0}
 .muestra-bruma svg{width:100%;height:auto;opacity:0;transform:scale(.92);transform-origin:30% 50%;transition:opacity var(--d-4) var(--curva) 360ms,transform var(--d-4) var(--curva) 360ms}
 .listo .muestra-bruma svg,html:not(.js) .muestra-bruma svg{opacity:1;transform:none}
+/* Botón de compra de la portada = la muestra del curso (2 dic 2026): el trazo (o la bruma) del pigmento
+   es el botón; texto oscuro sobre el centro claro del pigmento. Sin rectángulo, sin aro. */
+.boton-muestra{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:400px;min-height:72px;margin:14px 0 0 -4px;padding:12px 30px;
+  font-family:var(--f-texto);font-size:var(--t-boton);font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;text-align:center;text-decoration:none;color:var(--sombra-2);
+  border-radius:40px;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.bm-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 12px 16px rgba(20,5,4,.45));transition:transform var(--d-2) var(--curva),filter var(--d-2) var(--curva)}
+.bm-fondo svg{display:block;width:100%;height:100%;overflow:visible}
+.bm-texto{position:relative;white-space:nowrap}
+.boton-muestra:focus-visible{outline:2px solid var(--champan);outline-offset:4px}
+.boton-muestra:active .bm-fondo{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.boton-muestra:hover .bm-fondo{transform:scaleX(1.03);filter:drop-shadow(0 14px 20px rgba(20,5,4,.5)) brightness(1.06)}}
+@media (max-width:420px){.boton-muestra{font-size:.8125rem;letter-spacing:.1em;padding-inline:22px}}
+@media (prefers-reduced-motion:reduce){.bm-fondo{transition:none}.boton-muestra:active .bm-fondo,.boton-muestra:hover .bm-fondo{transform:none}}
 
 /* Entrada de la portada (una vez) */
 @keyframes aparece{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -167,12 +180,11 @@ p{text-wrap:pretty}
   .marca svg{height:22px}
   .portada-rejilla{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:center;padding-block:84px 32px}
   .portada h1{font-size:clamp(2.4rem, 1rem + 3.6vw, 4.2rem)}
-  .portada-foto{grid-column:2;grid-row:1;height:auto;aspect-ratio:4/5;width:100%;max-width:300px;justify-self:end;padding:9px;border-radius:26px;
-    background:linear-gradient(180deg,rgba(255,248,242,.16),rgba(255,248,242,.04));border:1px solid rgba(255,248,242,.26);
-    box-shadow:inset 0 1px 0 rgba(255,248,242,.35),0 0 60px 6px rgba(227,195,159,.12),0 0 120px 20px rgba(122,36,32,.35),var(--sombra-objeto);
-    transform:perspective(1400px) rotateY(-7deg) rotateZ(.6deg)}
-  .portada-foto img{border-radius:18px;-webkit-mask-image:none;mask-image:none}
-  .portada-foto::after{inset:9px;border-radius:18px;background:linear-gradient(200deg,rgba(255,248,242,.16) 0%,rgba(255,248,242,0) 30%)}
+  /* Foto completa, sin marco: sus bordes se disuelven en el fondo vino */
+  .portada-foto{position:absolute;top:0;right:0;bottom:0;width:62%;height:auto;max-width:none;aspect-ratio:auto;padding:0;border:0;background:none;box-shadow:none;transform:none;z-index:0}
+  .portada-foto img{width:100%;height:100%;object-fit:cover;border-radius:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .portada-foto::after{display:none}
   .portada-texto{grid-column:1;grid-row:1;margin:0;padding:0}
   .promesa{margin-top:18px}
 }
@@ -186,26 +198,19 @@ p{text-wrap:pretty}
 .subtitulo{margin-top:22px;font-size:var(--t-rotulo);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--vino)}
 .temas-intro{margin-top:8px;color:var(--suave)}
 .temas{margin-top:14px;counter-reset:tema;border-radius:var(--radio-vidrio);background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 24px 50px -38px rgba(90,28,22,.5);overflow:hidden}
-.tema{position:relative;counter-increment:tema;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start;padding:10px 44px 10px 14px;border-bottom:1px solid var(--linea)}
+.tema{position:relative;counter-increment:tema;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 16px 12px 12px;border-bottom:1px solid var(--linea)}
 .tema:last-child{border-bottom:0}
-/* Hilo champán que une los pigmentos, y numeración editorial 01, 02, 03 */
-.tema::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(184,142,99,.55),rgba(184,142,99,.25))}
-.tema:first-child::before{top:29px}
-.tema:last-child::before{bottom:calc(100% - 29px)}
-.tema::after{content:counter(tema,decimal-leading-zero);position:absolute;right:14px;top:12px;font-family:var(--f-display);font-style:italic;font-size:.9375rem;line-height:1;letter-spacing:.04em;color:var(--suave)}
-/* Pastilla de pigmento: polvo compacto con brillo y relieve, en el tono del curso */
-.pastilla{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;
-  background:linear-gradient(160deg,#fff,var(--nube) 60%,var(--arena));border:1px solid rgba(184,142,99,.55);
-  box-shadow:inset 0 1px 0 #fff,0 8px 14px -8px rgba(90,28,22,.5)}
-/* Godet: aro metálico champán, superficie con grano en el pigmento del curso, brillo especular */
-.pastilla::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2.5px solid transparent;
-  background:radial-gradient(ellipse at 32% 26%, rgba(255,255,255,.8) 0 7%, transparent 30%) padding-box,repeating-conic-gradient(rgba(60,20,10,.07) 0 25%, transparent 0 50%) 0 0/3px 3px padding-box,radial-gradient(circle at 50% 48%, var(--pig-3) 0%, var(--pig-1) 45%, var(--pig-2) 100%) padding-box,conic-gradient(from 200deg,#F6E3C4,#B88E63,#F9EBD3,#9C7248,#F6E3C4) border-box;
-  box-shadow:inset 0 2px 4px rgba(60,20,10,.4),0 1px 0 rgba(255,255,255,.9);transition:filter .25s ease}
-.pastilla::after{content:"";position:absolute;left:12px;top:11px;width:7px;height:4px;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-30deg);opacity:.55;transition:opacity .25s ease}
-@media (hover:hover){.tema:hover .pastilla::before{filter:brightness(1.1) saturate(1.1)}.tema:hover .pastilla::after{opacity:1}}
-.tema:focus-within .pastilla::before{filter:brightness(1.1) saturate(1.1)}
-.tema:focus-within .pastilla::after{opacity:1}
-@media (prefers-reduced-motion:reduce){.pastilla::before,.pastilla::after{transition:none}}
+/* Marcador «muestra»: el número editorial en Bodoni itálica sobre un toque de producto
+   difuminado en la piel, en el pigmento del curso. Plano, sin aro ni brillo: decorativo, no botón. */
+.pastilla{position:relative;z-index:0;display:block;width:34px;height:34px;font-style:normal}
+.pastilla::before{content:"";position:absolute;left:1px;top:9px;width:32px;height:17px;border-radius:58% 42% 55% 45% / 62% 48% 52% 38%;
+  background:radial-gradient(70% 90% at 38% 55%,var(--pig-1) 0%,color-mix(in srgb,var(--pig-1) 55%,transparent) 55%,transparent 100%),
+    radial-gradient(60% 70% at 70% 45%,color-mix(in srgb,var(--pig-2) 40%,transparent),transparent 80%);
+  opacity:.72;transform:rotate(-14deg);transform-origin:40% 50%;transition:transform var(--d-2) var(--curva),opacity var(--d-2) var(--curva)}
+.pastilla::after{content:counter(tema);position:relative;display:block;text-align:center;font-family:var(--f-display);font-style:italic;font-size:1.625rem;line-height:34px;color:var(--vino-hondo);letter-spacing:-.02em}
+@media (hover:hover){.tema:hover .pastilla::before{opacity:.95;transform:rotate(-14deg) scaleX(1.12)}}
+.tema:focus-within .pastilla::before{opacity:.95}
+@media (prefers-reduced-motion:reduce){.pastilla::before{transition:none}.tema:hover .pastilla::before{transform:rotate(-14deg)}}
 .tema-nombre{display:block;font-family:var(--f-display);font-size:1.2rem;line-height:1.25}
 .tema-det{display:block;margin-top:2px;color:var(--suave);font-size:.9375rem;line-height:1.5}
 .dos{margin-top:22px;display:grid;gap:10px}
@@ -449,9 +454,8 @@ details[open] > summary .mas{transform:rotate(45deg)}
       <span class="rotulo">Especialización en aerografía HD · 13 clases</span>
       <h1 id="titulo">Especialización en <em>Aerografía</em></h1>
       <p class="promesa">Pieles de alta definición con aerógrafo</p>
-      <span class="muestra-bruma" aria-hidden="true"><svg viewBox="0 0 360 96" width="360" height="96" focusable="false"><defs><radialGradient id="m-nube" cx=".42" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="m-spray" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="4" k3="-4" result="puntos"/><feFlood style="flood-color:var(--pig-3)" result="c"/><feComposite in="c" in2="puntos" operator="in" result="p"/><feFlood style="flood-color:var(--pig-1)" flood-opacity=".38" result="c2"/><feComposite in="c2" in2="SourceAlpha" operator="in" result="velo"/><feMerge><feMergeNode in="velo"/><feMergeNode in="p"/></feMerge></filter></defs><ellipse cx="160" cy="48" rx="158" ry="42" fill="url(#m-nube)" filter="url(#m-spray)"/></svg></span>
       <div class="portada-accion">
-        <a class="boton boton--champan" id="comprar-portada" href="https://pay.hotmart.com/E104556562M" data-producto="aerografia" data-ubicacion="aerografia-portada">Comprar el curso · US$&nbsp;57</a>
+        <a class="boton-muestra" id="comprar-portada" href="https://pay.hotmart.com/E104556562M" data-producto="aerografia" data-ubicacion="aerografia-portada"><span class="bm-fondo bm-bruma" aria-hidden="true"><svg viewBox="0 0 400 72" preserveAspectRatio="none" focusable="false"><defs><radialGradient id="m-nube" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="m-spray" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="4" k3="-4" result="puntos"/><feFlood style="flood-color:var(--pig-3)" result="c"/><feComposite in="c" in2="puntos" operator="in" result="p"/><feFlood style="flood-color:var(--pig-1)" flood-opacity=".45" result="c2"/><feComposite in="c2" in2="SourceAlpha" operator="in" result="velo"/><feMerge><feMergeNode in="velo"/><feMergeNode in="p"/></feMerge></filter><radialGradient id="m-nucleo" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--pig-3)"/><stop offset=".6" style="stop-color:var(--pig-3);stop-opacity:.96"/><stop offset=".85" style="stop-color:var(--pig-1);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--pig-1);stop-opacity:0"/></radialGradient><filter id="m-suave" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><ellipse cx="200" cy="36" rx="198" ry="35" fill="url(#m-nube)" filter="url(#m-spray)"/><ellipse cx="200" cy="36" rx="176" ry="27" fill="url(#m-nucleo)" filter="url(#m-suave)"/></svg></span><span class="bm-texto">Comprar el curso · US$&nbsp;57</span></a>
         <p class="ficha-linea">13 clases · Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
