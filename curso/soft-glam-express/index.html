@@ -162,20 +162,21 @@ p{text-wrap:pretty}
 .js .revela{opacity:0;transform:translateY(22px);transition:opacity var(--d-4) var(--curva),transform var(--d-4) var(--curva)}
 .js .revela.visto{opacity:1;transform:none}
 
-@media (min-width:1024px){
+@media (min-width:768px){
   .cabecera{padding-top:20px}
   .marca svg{height:22px}
-  .portada-rejilla{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:center;padding-block:96px 44px}
-  .portada-foto{grid-column:2;grid-row:1;height:auto;aspect-ratio:4/5;width:100%;max-width:340px;justify-self:end;padding:9px;border-radius:26px;
+  .portada-rejilla{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:center;padding-block:84px 32px}
+  .portada h1{font-size:clamp(2.4rem, 1rem + 3.6vw, 4.2rem)}
+  .portada-foto{grid-column:2;grid-row:1;height:auto;aspect-ratio:4/5;width:100%;max-width:300px;justify-self:end;padding:9px;border-radius:26px;
     background:linear-gradient(180deg,rgba(255,248,242,.16),rgba(255,248,242,.04));border:1px solid rgba(255,248,242,.26);
     box-shadow:inset 0 1px 0 rgba(255,248,242,.35),0 0 60px 6px rgba(227,195,159,.12),0 0 120px 20px rgba(122,36,32,.35),var(--sombra-objeto);
     transform:perspective(1400px) rotateY(-7deg) rotateZ(.6deg)}
   .portada-foto img{border-radius:18px;-webkit-mask-image:none;mask-image:none}
   .portada-foto::after{inset:9px;border-radius:18px;background:linear-gradient(200deg,rgba(255,248,242,.16) 0%,rgba(255,248,242,0) 30%)}
   .portada-texto{grid-column:1;grid-row:1;margin:0;padding:0}
-  .promesa{margin-top:30px}
+  .promesa{margin-top:18px}
 }
-@media (min-width:1440px){.portada-foto{max-width:340px}}
+@media (min-width:1024px){.portada-rejilla{gap:0 56px;padding-block:80px 24px}.promesa{margin-top:12px}}
 
 /* ---------- El curso ---------- */
 .curso{position:relative;padding:36px 0 40px;background:var(--polvo)}
@@ -184,12 +185,27 @@ p{text-wrap:pretty}
 .curso-intro{margin-top:12px;font-family:var(--f-display);font-size:clamp(1.1rem, 1.05rem + .6vw, 1.6rem);line-height:1.32;max-width:34ch}
 .subtitulo{margin-top:22px;font-size:var(--t-rotulo);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--vino)}
 .temas-intro{margin-top:8px;color:var(--suave)}
-.temas{margin-top:14px;border-top:1px solid var(--linea)}
-.tema{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--linea)}
+.temas{margin-top:14px;counter-reset:tema;border-radius:var(--radio-vidrio);background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 24px 50px -38px rgba(90,28,22,.5);overflow:hidden}
+.tema{position:relative;counter-increment:tema;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start;padding:10px 44px 10px 14px;border-bottom:1px solid var(--linea)}
+.tema:last-child{border-bottom:0}
+/* Hilo champán que une los pigmentos, y numeración editorial 01, 02, 03 */
+.tema::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(184,142,99,.55),rgba(184,142,99,.25))}
+.tema:first-child::before{top:29px}
+.tema:last-child::before{bottom:calc(100% - 29px)}
+.tema::after{content:counter(tema,decimal-leading-zero);position:absolute;right:14px;top:12px;font-family:var(--f-display);font-style:italic;font-size:.9375rem;line-height:1;letter-spacing:.04em;color:var(--suave)}
 /* Pastilla de pigmento: polvo compacto con brillo y relieve, en el tono del curso */
-.pastilla{width:20px;height:20px;margin-top:4px;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.75) 0 8%, transparent 32%),radial-gradient(circle at 50% 50%, var(--pig-3) 0%, var(--pig-1) 42%, var(--pig-2) 100%);
-  box-shadow:inset 0 -2px 3px rgba(60,20,10,.28),inset 0 1px 1px rgba(255,255,255,.6),0 0 0 3px var(--polvo),0 0 0 4px rgba(122,36,32,.22),0 6px 10px -4px rgba(90,28,22,.45)}
+.pastilla{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(160deg,#fff,var(--nube) 60%,var(--arena));border:1px solid rgba(184,142,99,.55);
+  box-shadow:inset 0 1px 0 #fff,0 8px 14px -8px rgba(90,28,22,.5)}
+/* Godet: aro metálico champán, superficie con grano en el pigmento del curso, brillo especular */
+.pastilla::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2.5px solid transparent;
+  background:radial-gradient(ellipse at 32% 26%, rgba(255,255,255,.8) 0 7%, transparent 30%) padding-box,repeating-conic-gradient(rgba(60,20,10,.07) 0 25%, transparent 0 50%) 0 0/3px 3px padding-box,radial-gradient(circle at 50% 48%, var(--pig-3) 0%, var(--pig-1) 45%, var(--pig-2) 100%) padding-box,conic-gradient(from 200deg,#F6E3C4,#B88E63,#F9EBD3,#9C7248,#F6E3C4) border-box;
+  box-shadow:inset 0 2px 4px rgba(60,20,10,.4),0 1px 0 rgba(255,255,255,.9);transition:filter .25s ease}
+.pastilla::after{content:"";position:absolute;left:12px;top:11px;width:7px;height:4px;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-30deg);opacity:.55;transition:opacity .25s ease}
+@media (hover:hover){.tema:hover .pastilla::before{filter:brightness(1.1) saturate(1.1)}.tema:hover .pastilla::after{opacity:1}}
+.tema:focus-within .pastilla::before{filter:brightness(1.1) saturate(1.1)}
+.tema:focus-within .pastilla::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.pastilla::before,.pastilla::after{transition:none}}
 .tema-nombre{display:block;font-family:var(--f-display);font-size:1.2rem;line-height:1.25}
 .tema-det{display:block;margin-top:2px;color:var(--suave);font-size:.9375rem;line-height:1.5}
 .dos{margin-top:22px;display:grid;gap:10px}
@@ -210,18 +226,44 @@ p{text-wrap:pretty}
 .ficha dd{font-family:var(--f-display);font-size:1.0625rem;line-height:1.3;text-align:right}
 @media (min-width:768px){.dos{grid-template-columns:1fr 1fr}}
 /* Celular y tableta: la foto ya está en la portada; la ficha va en dos columnas para ocupar poco */
-@media (max-width:1023px){
-  .foto-lado{display:none}
-  .ficha{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
-  .ficha-fila{flex-direction:column;align-items:flex-start;gap:2px}
-  .ficha dd{text-align:left}
-  .ficha-fila:nth-last-child(-n+2){border-bottom:0}
+.foto-lado{display:none}
+.ficha{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.ficha-fila{flex-direction:column;align-items:flex-start;gap:2px}
+.ficha dd{text-align:left}
+.ficha-fila:nth-last-child(-n+2){border-bottom:0}
+/* Tableta y escritorio: texto a lo ancho en columnas lado a lado (lado = display:contents para ubicar video y ficha en la rejilla) */
+@media (min-width:768px){
+  .curso{padding:40px 0 44px}
+  .curso-rejilla{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+  .lado{display:contents}
+  .curso-cabeza{grid-column:1/-1;grid-row:1}
+  .curso-intro{max-width:64ch}
+  .curso-aprende{grid-column:1;grid-row:2/span 2}
+  .curso-aprende .subtitulo{margin-top:0}
+  .dos{grid-column:2;grid-row:2;margin-top:0;grid-template-columns:1fr}
+  .ficha{grid-column:2;grid-row:3}
+  .curso-rejilla:has(.reel) .reel{grid-column:2;grid-row:2;max-width:220px}
+  .curso-rejilla:has(.reel) .dos{grid-row:3}
+  .curso-rejilla:has(.reel) .ficha{grid-row:4}
+  .curso-rejilla:has(.reel) .curso-aprende{grid-row:2/span 3}
 }
 @media (min-width:1024px){
-  .curso{padding:64px 0 64px}
-  .curso-rejilla{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 72px;align-items:start}
-  .lado{grid-column:1;grid-row:1;position:sticky;top:32px}
-  .curso-texto{grid-column:2;grid-row:1}
+  .curso{padding:36px 0 36px}
+  .comprar{padding:32px 0}
+  .curso-rejilla{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px}
+  .curso-cabeza{grid-column:1;grid-row:1}
+  .curso-intro{font-size:1.4rem;max-width:none}
+  .curso-aprende{grid-column:2;grid-row:1}
+  .curso-aprende .subtitulo{margin-top:0}
+  .curso-aprende .subtitulo::before{content:"";display:block;height:0}
+  .ficha{grid-column:1;grid-row:2}
+  .dos{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr}
+  .curso-rejilla:has(.reel){grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+  .curso-rejilla:has(.reel) .reel{grid-column:1;grid-row:1/span 2;max-width:220px}
+  .curso-rejilla:has(.reel) .curso-cabeza{grid-column:2;grid-row:1}
+  .curso-rejilla:has(.reel) .curso-aprende{grid-column:3;grid-row:1}
+  .curso-rejilla:has(.reel) .ficha{grid-column:2;grid-row:2}
+  .curso-rejilla:has(.reel) .dos{grid-column:3;grid-row:2;grid-template-columns:1fr}
 }
 
 /* Video del curso (Aerografía): reel de vidrio como en la landing */
@@ -276,8 +318,9 @@ p{text-wrap:pretty}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tarjeta-compra{background:var(--sombra-2)}}
 @media (min-width:768px){.comprar-cuerpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}.fp{display:flex;flex-direction:column}.fp .boton{margin-top:auto}.fp-precio{margin-bottom:18px}}
 @media (min-width:768px){
-  .comprar{padding:56px 0}
-  .tarjeta-compra{max-width:880px;margin-inline:auto;padding:30px 34px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 40px;align-items:center}
+  .comprar{padding:40px 0}
+  .tarjeta-compra{max-width:none;margin-inline:0;padding:26px 34px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 64px;align-items:center}
+  .incluye{grid-template-columns:1fr 1fr;gap:6px 24px}
   .compra-accion{display:flex;flex-direction:column}
   .precio-grande{margin-top:0}
 }
@@ -375,8 +418,8 @@ details[open] > summary .mas{transform:rotate(45deg)}
 .barra .boton{min-height:46px;padding-inline:16px;flex:none;letter-spacing:.1em;font-size:.75rem;border-radius:12px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.barra{background:var(--nube)}}
 @media (prefers-reduced-transparency:reduce){.barra,.volver{background:var(--nube);-webkit-backdrop-filter:none;backdrop-filter:none}.volver{background:var(--sombra)}}
-@media (min-width:768px){.barra{left:50%;right:auto;width:min(560px, calc(100% - 32px));bottom:16px;transform:translate(-50%, calc(100% + 32px))}.barra.ver{transform:translateX(-50%)}}
-@media (min-width:1024px){.barra{display:none}}
+@media (min-width:768px){.barra{display:none!important}}
+@media (max-width:767px){.pie-linea{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -417,10 +460,12 @@ details[open] > summary .mas{transform:rotate(45deg)}
 
 <section class="curso" id="curso" aria-labelledby="t-curso">
   <div class="caja curso-rejilla">
-    <div class="curso-texto revela">
+    <div class="curso-cabeza revela">
       <span class="rotulo">El curso</span>
       <h2 id="t-curso">Lo que te <em>enseño</em></h2>
       <p class="curso-intro">Un curso práctico y directo al grano. Te enseño la técnica Soft Glam para lograr una piel fresca y jugosa y una mirada de impacto en solo 15 minutos, sin pasar horas frente al espejo.</p>
+    </div>
+    <div class="curso-aprende revela">
       <h3 class="subtitulo">Qué aprendes</h3>
       <p class="temas-intro">Paso a paso:</p>
       <ul class="temas">
@@ -429,10 +474,10 @@ details[open] > summary .mas{transform:rotate(45deg)}
         <li class="tema"><i class="pastilla" aria-hidden="true"></i><span><span class="tema-nombre">Técnica simplificada de ojos</span></span></li>
         <li class="tema"><i class="pastilla" aria-hidden="true"></i><span><span class="tema-nombre">Sellado</span><span class="tema-det">Para un acabado duradero y radiante</span></span></li>
       </ul>
-      <div class="dos">
-        <div class="nota"><h3>Para quién es</h3><p>Para mujeres modernas y profesionales que quieren proyectar seguridad sin pasar horas frente al espejo.</p></div>
-        <div class="nota nota--resultado"><h3>El resultado</h3><p>Tu rutina de belleza diaria, optimizada: piel fresca y jugosa, una mirada de impacto y un acabado que dura.</p></div>
-      </div>
+    </div>
+    <div class="dos revela">
+      <div class="nota"><h3>Para quién es</h3><p>Para mujeres modernas y profesionales que quieren proyectar seguridad sin pasar horas frente al espejo.</p></div>
+      <div class="nota nota--resultado"><h3>El resultado</h3><p>Tu rutina de belleza diaria, optimizada: piel fresca y jugosa, una mirada de impacto y un acabado que dura.</p></div>
     </div>
     <aside class="lado revela" aria-label="Ficha del curso">
       <figure class="foto-lado"><picture><source type="image/avif" srcset="../../media/foto-evento-480.avif 480w, ../../media/foto-evento-800.avif 800w" sizes="(min-width: 1024px) 420px, 92vw"><source type="image/webp" srcset="../../media/foto-evento-480.webp 480w, ../../media/foto-evento-800.webp 800w" sizes="(min-width: 1024px) 420px, 92vw"><img src="../../media/foto-evento-480.jpg" srcset="../../media/foto-evento-480.jpg 480w" sizes="(min-width: 1024px) 420px, 92vw" width="480" height="600" alt="Isa maquillando a una modelo frente a un espejo" loading="lazy" decoding="async" style="object-position:50% 40%"></picture></figure>
