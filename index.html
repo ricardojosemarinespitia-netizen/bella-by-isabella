@@ -528,6 +528,14 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 
 /* ---------- Quién soy ---------- */
 .isa{position:relative;background:var(--nube)}
+/* Safari de iPhone: la foto difuminada con máscara y el vidrio sobre videos en carrusel se dibujan a cuadros
+   (franja plana, título tapado, recuadros). En pantallas táctiles/pequeñas se usan fondos planos y sin desenfoque. */
+@media (max-width:1023px){
+  .aprende{z-index:2}
+  .aprende-fondo{display:none}
+  .reel-pie{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(58,19,16,.9),rgba(42,14,12,.96))}
+  .clases-cabeza.revela{transform:none}
+}
 .isa-rejilla{display:grid}
 .isa-foto{position:relative;overflow:hidden;height:62svh;min-height:380px;max-height:560px}
 .isa-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
