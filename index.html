@@ -1483,7 +1483,7 @@ bAccion.style.opacity=a.toFixed(3);bAccion.style.transform='translate3d('+((a-1)
 barra.classList.toggle('vacia',!rmLv&&p<=0)}
 function estadoBarra(p){var vis=p>=.9&&!enReg;
 if(vis!==visAnt){visAnt=vis;barra.classList.toggle('visible',vis);barra.inert=!vis}
-barra.classList.toggle('fuera',enReg);riel.classList.toggle('fuera',enReg)}
+barra.classList.toggle('fuera',false);riel.classList.toggle('fuera',false)}
 function cuadro(ts){rafLv=0;if(d.body.classList.contains('bloqueado'))return;
 var p=Math.min(1,Math.max(0,scrollY/M.fin)),dt=(ts||0)-tPrevio,obj,q;tPrevio=ts||0;dt=dt>0&&dt<80?dt:16;
 if(rmLv){q=p>=1?1:0;
