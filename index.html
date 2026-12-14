@@ -717,15 +717,17 @@ html:not(.js) .barra-hueco{display:none}
 .aviso[hidden],html:not(.js) .aviso{display:none}
 .aviso.visible{opacity:1;transform:none}
 .barra.visible ~ .aviso.visible{transform:translateY(calc(-1 * var(--sobre-barra)))}
-.aviso-texto{flex:1 1 100%}
+/* Aviso simple, como el de Felipe: una fila en celular y tarjeta pequeña en PC */
+.aviso{flex-wrap:nowrap;gap:14px;padding:10px 10px 10px 16px;font-size:.8125rem}
+.aviso-texto{flex:1 1 auto;min-width:0}
 .aviso a{color:var(--champan);text-decoration:underline;text-decoration-color:rgba(227,195,159,.45);text-underline-offset:3px;overflow-wrap:anywhere}
 .aviso-ok{flex:none;display:inline-flex;align-items:center;margin:0;min-height:32px;padding:0 14px;border:1px solid rgba(227,195,159,.55);border-radius:999px;background:transparent;color:var(--champan);
   font-size:.625rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background-color var(--d-2) var(--curva),color var(--d-2) var(--curva)}
 @media (hover:hover) and (pointer:fine){.aviso-ok:hover{background:var(--champan);color:var(--sombra)}}
 .aviso :focus-visible{outline-color:var(--champan)}
 @media (min-width:768px){
-  .aviso{--sobre-barra:67px;left:max(var(--m), env(safe-area-inset-left));right:auto;bottom:16px;width:min(780px, calc(100% - 2 * var(--m)));flex-wrap:nowrap;gap:20px;padding:12px 14px 12px 20px;font-size:.78125rem}
-  .aviso-texto{flex:1 1 auto}
+  .aviso{--sobre-barra:67px;left:24px;right:auto;bottom:24px;width:240px;flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+  .aviso-texto{flex:0 0 auto}
   .aviso-ok{flex:none;margin:0;min-height:36px;padding:0 18px}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.aviso{background:var(--sombra)}}
@@ -1275,8 +1277,8 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
 </div>
 
 <aside class="aviso" id="aviso-cookies" aria-label="Aviso de cookies y datos personales" hidden>
-  <p class="aviso-texto">Usamos cookies para mejorar tu experiencia. Tu nombre y correo solo se usan para enviarte el video y novedades de los cursos (Ley 1581 de 2012). Consultas o borrado: <a href="mailto:bellabyisabella2@gmail.com">bellabyisabella2@gmail.com</a></p>
-  <button class="aviso-ok" type="button" id="aviso-ok">Entendido</button>
+  <p class="aviso-texto">Usamos cookies para mejorar tu experiencia.</p>
+  <button class="aviso-ok" type="button" id="aviso-ok">Aceptar</button>
 </aside>
 
 <dialog class="modal" id="modal-registro" aria-labelledby="t-modal">
