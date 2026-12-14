@@ -2,7 +2,18 @@
 <html lang="es-CO" class="c-rubor">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Como en felipevergel.com: alto de pantalla CONGELADO (la barra de Instagram aparece y se esconde y no recalcula las
+   secciones altas; solo se vuelve a medir si cambia el ancho) y, solo en Android, salida del navegador embebido. */
+(function(){var d=document.documentElement,w=window.innerWidth;
+function fijar(){d.style.setProperty('--vh-fijo',window.innerHeight+'px')}fijar();
+window.addEventListener('resize',function(){if(window.innerWidth!==w){w=window.innerWidth;fijar()}},{passive:true});
+window.addEventListener('orientationchange',function(){setTimeout(fijar,250)});
+var ua=navigator.userAgent||'';
+if(/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)&&/Android/i.test(ua)){try{if(!sessionStorage.getItem('bella_salida')){sessionStorage.setItem('bella_salida','1');
+location.href='intent://'+(location.host+location.pathname+location.search)+'#Intent;scheme=https;action=android.intent.action.VIEW;end'}}catch(e){}}})();
+</script>
 <title>Soft Glam Masterclass · Curso online de maquillaje · Bella by Isabella</title>
 <meta name="description" content="Masterclass intensiva de Soft Glam con Isabella Jiménez Lafaurie: luz y contorno, difuminado de sombras y sellado para un look social que dure. Garantía de 7 días.">
 <meta name="robots" content="noindex">
@@ -663,6 +674,15 @@ h1,h2,h3,p,li,dd,summary{overflow-wrap:break-word}
 @media (max-width:767px){.portada-texto{margin-top:-14px;padding-bottom:max(20px, calc(env(safe-area-inset-bottom) + 14px))}
   .portada-texto .rotulo{margin-bottom:6px}.portada h1{margin-top:0;line-height:1.04}.promesa{margin-top:6px}
   .boton-muestra{min-height:84px;margin-top:0;padding-block:8px}.portada-texto > p:not(.promesa){margin-top:2px}}
+
+/* ---------- Celular e Instagram (mismas correcciones que felipevergel.com) ---------- */
+html,body{overscroll-behavior-y:contain}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (max-width:1023px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .portada-foto{height:clamp(190px, calc(var(--vh-fijo,100svh)*0.27), 250px)}
+  .reel-video{max-height:calc(var(--vh-fijo,100svh)*0.72)}
+}
 </style>
 </head>
 <body>

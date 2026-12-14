@@ -2,7 +2,18 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Como en felipevergel.com: alto de pantalla CONGELADO (la barra de Instagram aparece y se esconde y no recalcula las
+   secciones altas; solo se vuelve a medir si cambia el ancho) y, solo en Android, salida del navegador embebido. */
+(function(){var d=document.documentElement,w=window.innerWidth;
+function fijar(){d.style.setProperty('--vh-fijo',window.innerHeight+'px')}fijar();
+window.addEventListener('resize',function(){if(window.innerWidth!==w){w=window.innerWidth;fijar()}},{passive:true});
+window.addEventListener('orientationchange',function(){setTimeout(fijar,250)});
+var ua=navigator.userAgent||'';
+if(/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)&&/Android/i.test(ua)){try{if(!sessionStorage.getItem('bella_salida')){sessionStorage.setItem('bella_salida','1');
+location.href='intent://'+(location.host+location.pathname+location.search)+'#Intent;scheme=https;action=android.intent.action.VIEW;end'}}catch(e){}}})();
+</script>
 <title>Cursos online de maquillaje · Bella by Isabella</title>
 <meta name="description" content="Aprende a maquillarte sin complicaciones con Isabella Jiménez Lafaurie. Cuatro cursos online, acceso para siempre y garantía de 7 días.">
 <meta name="robots" content="noindex">
@@ -950,6 +961,17 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
 @keyframes polvo-barra-brillo{0%,100%{filter:brightness(1.05)}50%{filter:brightness(1.32) saturate(1.1)}}
 .barra-fondo::after{animation:none;opacity:.6}.barra-fondo canvas{z-index:0}
 @media (prefers-reduced-motion:reduce){.barra-fondo::after{animation:none}}
+
+/* ---------- Celular e Instagram (mismas correcciones que felipevergel.com) ---------- */
+html,body{overscroll-behavior-y:contain}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (max-width:1023px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .hero{min-height:var(--vh-fijo,100svh)}
+  .hero-col{min-height:var(--vh-fijo,100svh)}
+  .isa-foto{height:calc(var(--vh-fijo,100svh)*0.62)}
+  .cierre{min-height:calc(var(--vh-fijo,100svh)*0.94)}
+}
 </style>
 </head>
 <body>
@@ -960,7 +982,7 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
 
 <section class="hero sobre-video" id="inicio" aria-labelledby="titulo">
   <div class="hero-medio">
-    <video id="video-hero" data-reel muted loop playsinline preload="none" aria-hidden="true" data-base="hero" data-res="720" data-res-movil="720" data-res-lenta="480"></video>
+    <video id="video-hero" data-reel muted loop playsinline webkit-playsinline disableremoteplayback preload="none" aria-hidden="true" data-base="hero" data-res="720" data-res-movil="720" data-res-lenta="480"></video>
   </div>
   <div class="hero-velo"></div>
   <div class="hero-col">
@@ -1003,7 +1025,7 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
           <source type="image/avif" srcset="media/presentacion-poster-480.avif 480w, media/presentacion-poster-720.avif 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <source type="image/webp" srcset="media/presentacion-poster-480.webp 480w, media/presentacion-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/presentacion-poster-480.jpg" srcset="media/presentacion-poster-480.jpg 480w, media/presentacion-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa hablando a cámara sobre sus cursos" loading="lazy" decoding="async">
-        </picture><video data-reel muted loop playsinline preload="none" data-base="presentacion" data-res="576" data-res-movil="576"></video></div>
+        </picture><video data-reel muted loop playsinline webkit-playsinline disableremoteplayback preload="none" data-base="presentacion" data-res="576" data-res-movil="576"></video></div>
           <figcaption class="reel-pie"><span class="reel-frase">Te cuento qué vas a encontrar en mis cursos.</span><button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 25 s"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.6 6.1h2.1L8 3.3v9.4L4.7 9.9H2.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.5 6a2.9 2.9 0 0 1 0 4M12.3 4.3a5.3 5.3 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="etiqueta">Ver con sonido · 25 s</span></button></figcaption>
         </figure>
       <figure class="reel" role="listitem" data-video="tip">
@@ -1011,7 +1033,7 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
           <source type="image/avif" srcset="media/tip-poster-480.avif 480w, media/tip-poster-720.avif 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <source type="image/webp" srcset="media/tip-poster-480.webp 480w, media/tip-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/tip-poster-480.jpg" srcset="media/tip-poster-480.jpg 480w, media/tip-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa mirando a cámara antes de marcar los puntos de producto" loading="lazy" decoding="async">
-        </picture><video data-reel muted loop playsinline preload="none" data-base="tip" data-res="576" data-res-movil="576"></video></div>
+        </picture><video data-reel muted loop playsinline webkit-playsinline disableremoteplayback preload="none" data-base="tip" data-res="576" data-res-movil="576"></video></div>
           <figcaption class="reel-pie"><span class="reel-frase">Un tip de mis redes: dónde van el corrector, el contorno y el rubor.</span><button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 27 s"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.6 6.1h2.1L8 3.3v9.4L4.7 9.9H2.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.5 6a2.9 2.9 0 0 1 0 4M12.3 4.3a5.3 5.3 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="etiqueta">Ver con sonido · 27 s</span></button></figcaption>
         </figure>
       <figure class="reel" role="listitem" data-video="aerografia" id="video-aerografia">
@@ -1019,7 +1041,7 @@ h1,h2,h3,p,li,dd,summary,label{overflow-wrap:break-word}
           <source type="image/avif" srcset="media/aerografia-poster-480.avif 480w, media/aerografia-poster-720.avif 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <source type="image/webp" srcset="media/aerografia-poster-480.webp 480w, media/aerografia-poster-720.webp 720w" sizes="(min-width: 1024px) 250px, 74vw">
           <img src="media/aerografia-poster-480.jpg" srcset="media/aerografia-poster-480.jpg 480w, media/aerografia-poster-720.jpg 720w" sizes="(min-width: 1024px) 250px, 74vw" width="480" height="853" alt="Isa con el aerógrafo en la mano" loading="lazy" decoding="async">
-        </picture><video data-reel muted loop playsinline preload="none" data-base="aerografia" data-res="576" data-res-movil="576"></video></div>
+        </picture><video data-reel muted loop playsinline webkit-playsinline disableremoteplayback preload="none" data-base="aerografia" data-res="576" data-res-movil="576"></video></div>
           <figcaption class="reel-pie"><span class="reel-curso">Especialización en <em>Aerografía</em> · video del curso</span><span class="reel-frase">No es tan difícil como crees.</span><button class="boton-sonido" type="button" aria-pressed="false" data-etiqueta="Ver con sonido · 28 s"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.6 6.1h2.1L8 3.3v9.4L4.7 9.9H2.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.5 6a2.9 2.9 0 0 1 0 4M12.3 4.3a5.3 5.3 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="etiqueta">Ver con sonido · 28 s</span></button></figcaption>
         </figure>
     </div>
@@ -1341,7 +1363,7 @@ var ultimoScroll=0;addEventListener('scroll',function(){ultimoScroll=performance
 $$('.boton-sonido,.control-video').forEach(function(b){var x0=0,y0=0,arr=false;
 b.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;arr=false},{passive:true});
 b.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>12)arr=true},{passive:true});
-b.addEventListener('click',function(e){if(e.detail&&(arr||performance.now()-ultimoScroll<220)){e.stopImmediatePropagation();e.preventDefault()}},true)});
+b.addEventListener('click',function(e){if(e.detail&&(arr||performance.now()-ultimoScroll<100)){e.stopImmediatePropagation();e.preventDefault()}},true)});
 
 /* Videos: solo uno a la vez, el más visible; sonido solo si la persona lo activa */
 var videos=$$('video[data-reel]'),vh=d.getElementById('video-hero'),ch=d.getElementById('control-hero'),
