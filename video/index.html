@@ -74,7 +74,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <p class="firma">Isa</p>
  </div>
  <div class="espejo">
-  <video id="v" playsinline webkit-playsinline width="720" height="1280" disableremoteplayback preload="metadata" poster="amante.jpg" src="amante.mp4"></video>
+  <video id="v" playsinline webkit-playsinline width="720" height="1280" disableremoteplayback preload="metadata" poster="amante.jpg"><source src="amante-av1.mp4" type='video/mp4; codecs="av01.0.05M.08, mp4a.40.2"'><source src="amante.mp4" type="video/mp4"></video>
   <button class="tapa" id="tapa" type="button"><span class="play" aria-hidden="true"></span>Ver mi video</button>
  </div>
 </main>
@@ -93,7 +93,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <footer>Bella by Isabella · Bucaramanga</footer>
 <script>
 var v=document.getElementById('v'),t=document.getElementById('tapa');
-if(new URLSearchParams(location.search).get('p')==='profesional'){v.poster='profesional.jpg';v.src='profesional.mp4'}
+if(new URLSearchParams(location.search).get('p')==='profesional'){v.poster='profesional.jpg';v.innerHTML=v.innerHTML.replace(/amante/g,'profesional');v.load()}
 t.addEventListener('click',function(){t.hidden=true;v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){t.hidden=false;v.controls=false})});
 v.addEventListener('play',function(){t.hidden=true;v.controls=true});
 </script>
