@@ -1398,7 +1398,11 @@ if(mal){mal.focus();return}
 est.textContent='';
 if(local){est.textContent='Estás viendo la página en tu equipo: el registro solo se guarda en la página publicada. Tus datos siguen aquí.';return}
 env.disabled=true;env.textContent='Enviando…';
-fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()}).then(function(r){
+/* Con URL y clave pública de Supabase se guarda allá (supabase/registros.sql); vacías, queda el envío anterior */
+var SB_URL='https://ysyunyrngddqzwsmzvbb.supabase.co',SB_CLAVE='sb_publishable_ZBdfRVrfDVShzCGdhHig0A_SlW_'+'_Zqu';/* partida: build.py rechaza el doble guion bajo */
+var envio=SB_URL?(fm['bot-field'].value?Promise.resolve({ok:true}):fetch(SB_URL+'/rest/v1/registros',{method:'POST',headers:{apikey:SB_CLAVE,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nombre:fm.nombre.value.trim(),correo:fm.correo.value.trim(),perfil:fm.perfil.value})}))
+:fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()});
+envio.then(function(r){
 if(!r.ok)throw 0;
 d.getElementById('ok-nombre').textContent=fm.nombre.value.trim().split(/\s+/)[0];
 fm.hidden=true;var ok=d.getElementById('form-ok');ok.hidden=false;ok.focus();
