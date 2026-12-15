@@ -1084,7 +1084,7 @@ a,button{-webkit-tap-highlight-color:transparent}
             <div class="form-ok" id="form-ok" tabindex="-1" hidden>
               <span class="ok-sello" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <h3>¡Gracias, <em id="ok-nombre"></em>!</h3>
-              <p>Ya tengo tus datos. Te escribiré a tu correo con el video de bienvenida.</p>
+              <p>Ya quedó tu registro. Revisa tu correo: ahí te llega el video de bienvenida. Si no lo ves, mira también en spam.</p>
             </div>
           </div>
       </div>
@@ -1316,7 +1316,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <h2 id="t-modal">Recibe gratis mi <em>video de bienvenida</em></h2>
     </div>
     <div class="modal-cuerpo" id="modal-cuerpo">
-      <p class="modal-sub">Déjame tus datos y te lo enviaré a tu correo.</p>
+      <p class="modal-sub">Déjame tu nombre y tu correo, y te lo envío.</p>
     </div>
   </div>
 </dialog>
@@ -1429,7 +1429,7 @@ var envio=SB_URL?(fm['bot-field'].value?Promise.resolve({ok:true}):fetch(SB_URL+
 envio.then(function(r){
 if(!r.ok)throw 0;
 d.getElementById('ok-nombre').textContent=fm.nombre.value.trim().split(/\s+/)[0];
-fm.hidden=true;var ok=d.getElementById('form-ok');ok.hidden=false;ok.focus();
+var mo=d.getElementById('modal-registro');if(mo&&mo.open)mo.style.minHeight=mo.offsetHeight+'px';var sub=mo&&mo.querySelector('.modal-sub');if(sub)sub.hidden=true;/* la hoja no se encoge al confirmar */fm.hidden=true;var ok=d.getElementById('form-ok');ok.hidden=false;ok.focus({preventScroll:true});
 px('track','Lead',{content_name:'Video de bienvenida',content_category:fm.perfil.value})
 }).catch(function(){env.disabled=false;env.textContent='Quiero el video gratis';
 est.textContent='No pude guardar tus datos. Revisa tu conexión e inténtalo de nuevo; lo que escribiste sigue aquí.'})});
@@ -1438,7 +1438,7 @@ est.textContent='No pude guardar tus datos. Revisa tu conexión e inténtalo de 
    traslada a la ventana y vuelve a su sitio al cerrar. Sin <dialog>, el enlace baja al formulario. */
 var modal=d.getElementById('modal-registro'),mc=d.getElementById('modal-cuerpo'),tarjeta=d.getElementById('tarjeta-registro'),
 hueco=d.getElementById('hueco-form'),abrir=d.getElementById('abrir-registro'),yPrevia=0,disparador=null;
-function cerrarModal(){if(modal.open)modal.close()}
+function cerrarModal(){if(modal.open)modal.close();modal.style.minHeight=''}
 if(modal.showModal){
 abrir.addEventListener('click',function(ev){ev.preventDefault();if(modal.open)return;
 disparador=abrir;yPrevia=scrollY;
