@@ -3,14 +3,12 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3A1310">
 <script>
 /* Como en felipevergel.com: alto de pantalla CONGELADO (la barra de Instagram aparece y se esconde y no recalcula las
-   secciones altas; solo se vuelve a medir si cambia el ancho) y, solo en Android, salida del navegador embebido. */
+   secciones altas; solo se vuelve a medir si cambia el ancho). */
 (function(){var d=document.documentElement,w=window.innerWidth;
 function fijar(){d.style.setProperty('--vh-fijo',window.innerHeight+'px')}fijar();
 window.addEventListener('resize',function(){if(window.innerWidth!==w){w=window.innerWidth;fijar()}},{passive:true});
 window.addEventListener('orientationchange',function(){setTimeout(fijar,250)});
-var ua=navigator.userAgent||'';
-if(/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)&&/Android/i.test(ua)){try{if(!sessionStorage.getItem('bella_salida')){sessionStorage.setItem('bella_salida','1');
-location.href='intent://'+(location.host+location.pathname+location.search)+'#Intent;scheme=https;action=android.intent.action.VIEW;end'}}catch(e){}}})();
+})();
 </script>
 <title>Tu Video de Bienvenida · Bella by Isabella</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 547"%3E%3Crect width="100%25" height="100%25" fill="%23fff"/%3E%3Cg fill="%23171412" transform="translate%2851.5 0.0%29"%3E%3Cpath transform="matrix%281 0 0 -1 124.8 293.1%29" d="M0 0V-129.5H130C148-129.5 163.3-123.2 175.9-110.6 188.5-98 194.8-82.7 194.8-64.8 194.8-46.8 188.5-31.5 175.9-18.9 163.3-6.3 148 0 130 0ZM0 64.8H130C144.2 64.8 156.4 69.9 166.6 80 176.8 90.2 181.9 102.4 181.9 116.6 181.9 130.7 176.8 142.9 166.6 153.1 156.4 163.3 144.2 168.4 130 168.4H0ZM130 233.1C162.2 233.1 189.6 221.7 212.4 199 235.2 176.2 246.6 148.7 246.6 116.6 246.6 84.8 235.4 57.5 212.9 34.7 216.1 32.3 219 29.7 221.7 26.9 247 1.7 259.6-28.8 259.6-64.8 259.6-100.7 247-131.3 221.7-156.5 196.5-181.7 166-194.3 130-194.3H-64.8V233.1Z"/%3E%3C/g%3E%3C/svg%3E">

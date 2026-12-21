@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 /* Como en felipevergel.com: alto de pantalla CONGELADO (la barra de Instagram aparece y se esconde y no recalcula las
-   secciones altas; solo se vuelve a medir si cambia el ancho) y, solo en Android, salida del navegador embebido. */
+   secciones altas; solo se vuelve a medir si cambia el ancho). */
 (function(){var d=document.documentElement,w=window.innerWidth;
 function fijar(){d.style.setProperty('--vh-fijo',window.innerHeight+'px')}fijar();
 window.addEventListener('resize',function(){if(window.innerWidth!==w){w=window.innerWidth;fijar()}},{passive:true});
 window.addEventListener('orientationchange',function(){setTimeout(fijar,250)});
-var ua=navigator.userAgent||'';
-if(/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)&&/Android/i.test(ua)){try{if(!sessionStorage.getItem('bella_salida')){sessionStorage.setItem('bella_salida','1');
-location.href='intent://'+(location.host+location.pathname+location.search)+'#Intent;scheme=https;action=android.intent.action.VIEW;end'}}catch(e){}}})();
+})();
 </script>
 <title>Especialización en Aerografía · Curso Online de Maquillaje · Bella by Isabella</title>
 <meta name="description" content="Especialización en Aerografía HD con Isabella Jiménez Lafaurie: 13 clases, del equipo a las microcapas, Piel 100 % Aerógrafo y Piel Híbrida. Garantía de 7 días.">
