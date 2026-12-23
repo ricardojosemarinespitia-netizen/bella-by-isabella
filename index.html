@@ -446,6 +446,8 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .tono-gana{font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.14;color:var(--luz);text-wrap:pretty}
 .tono h3{font-family:var(--f-texto);font-size:.6875rem;font-weight:500;line-height:1.45;letter-spacing:.2em;text-transform:uppercase;color:var(--champan)}
 .tono-pie{margin-top:auto;padding-top:8px}
+.tono-precio{margin:auto 0 0;padding-top:8px;font-size:1.125rem;font-weight:600;letter-spacing:.02em}
+.tono-precio + .tono-pie{margin-top:0!important}
 .tono .boton{white-space:nowrap}
 /* Toda la tarjeta es clicable: el ::after del enlace la cubre; foco visible en el borde de la tarjeta */
 .tono .tono-ver{position:static}
@@ -1003,6 +1005,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="hero-texto caja">
       <h1 id="titulo"><span class="linea">Aprende a</span> <span class="linea"><em>maquillarte</em></span> <span class="linea">sin complicaciones</span></h1>
       <div class="hero-accion">
+        <a class="boton boton--vidrio hero-registro" href="#registro">Quiero mi video gratis</a>
         <p class="ficha">4 cursos · Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
@@ -1148,6 +1151,7 @@ a,button{-webkit-tap-highlight-color:transparent}
           <div class="tono-texto">
             <p class="tono-gana">Un look listo en 15 minutos</p>
             <h3>Soft Glam Express</h3>
+            <p class="tono-precio">US$ 19</p>
             <div class="tono-pie">
               <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-express/" aria-label="Ver el curso Soft Glam Express">Ver el curso</a>
             </div>
@@ -1158,6 +1162,7 @@ a,button{-webkit-tap-highlight-color:transparent}
           <div class="tono-texto">
             <p class="tono-gana">Luz, contorno y un look social que dure</p>
             <h3>Soft Glam Masterclass</h3>
+            <p class="tono-precio">US$ 29</p>
             <div class="tono-pie">
               <a class="boton boton--vidrio boton--chico tono-ver" href="curso/soft-glam-masterclass/" aria-label="Ver el curso Soft Glam Masterclass">Ver el curso</a>
             </div>
@@ -1168,6 +1173,7 @@ a,button{-webkit-tap-highlight-color:transparent}
           <div class="tono-texto">
             <p class="tono-gana">Una piel preparada para que el maquillaje dure</p>
             <h3>Protocolo de Piel Blindada</h3>
+            <p class="tono-precio">US$ 47</p>
             <div class="tono-pie">
               <a class="boton boton--vidrio boton--chico tono-ver" href="curso/piel-blindada/" aria-label="Ver el curso Protocolo de Piel Blindada">Ver el curso</a>
             </div>
@@ -1178,6 +1184,7 @@ a,button{-webkit-tap-highlight-color:transparent}
           <div class="tono-texto">
             <p class="tono-gana">Pieles de alta definición con aerógrafo</p>
             <h3>Especialización en Aerografía</h3>
+            <p class="tono-precio">US$ 57</p>
             <div class="tono-pie">
               <a class="boton boton--vidrio boton--chico tono-ver" href="curso/aerografia/" aria-label="Ver el curso Especialización en Aerografía">Ver el curso</a>
             </div>
@@ -1449,8 +1456,8 @@ var modal=d.getElementById('modal-registro'),mc=d.getElementById('modal-cuerpo')
 hueco=d.getElementById('hueco-form'),abrir=d.getElementById('abrir-registro'),yPrevia=0,disparador=null;
 function cerrarModal(){if(modal.open)modal.close();modal.style.minHeight=''}
 if(modal.showModal){
-function abrirModal(solo){if(modal.open)return;
-disparador=solo?null:abrir;yPrevia=scrollY;
+function abrirModal(solo,desde){if(modal.open)return;
+disparador=solo?null:(desde||abrir);yPrevia=scrollY;
 hueco.style.minHeight=tarjeta.offsetHeight+'px';mc.appendChild(tarjeta);
 /* Bloqueo de desplazamiento sin saltos (también en iOS): el cuerpo queda fijo donde estaba */
 d.body.style.top=-yPrevia+'px';d.body.classList.add('bloqueado');
@@ -1466,6 +1473,7 @@ removeEventListener('scroll',alBajar);clearTimeout(reloj);abrirModal(true)}
 function alBajar(){if(scrollY>innerHeight)sola()}
 if(!visto){reloj=setTimeout(sola,7000);addEventListener('scroll',alBajar,{passive:true})}
 abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
+var bh=d.querySelector('.hero-registro');bh.addEventListener('click',function(ev){ev.preventDefault();visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar);try{sessionStorage.setItem('bi_ventana','1')}catch(e){}abrirModal(false,bh)});
 modal.addEventListener('close',function(){hueco.appendChild(tarjeta);hueco.style.minHeight='';
 d.body.classList.remove('bloqueado');d.body.style.top='';raiz.style.scrollBehavior='auto';scrollTo(0,yPrevia);raiz.style.scrollBehavior='';
 if(disparador)disparador.focus({preventScroll:true})});
