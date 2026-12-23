@@ -1438,12 +1438,23 @@ var modal=d.getElementById('modal-registro'),mc=d.getElementById('modal-cuerpo')
 hueco=d.getElementById('hueco-form'),abrir=d.getElementById('abrir-registro'),yPrevia=0,disparador=null;
 function cerrarModal(){if(modal.open)modal.close();modal.style.minHeight=''}
 if(modal.showModal){
-abrir.addEventListener('click',function(ev){ev.preventDefault();if(modal.open)return;
-disparador=abrir;yPrevia=scrollY;
+function abrirModal(solo){if(modal.open)return;
+disparador=solo?null:abrir;yPrevia=scrollY;
 hueco.style.minHeight=tarjeta.offsetHeight+'px';mc.appendChild(tarjeta);
 /* Bloqueo de desplazamiento sin saltos (también en iOS): el cuerpo queda fijo donde estaba */
 d.body.style.top=-yPrevia+'px';d.body.classList.add('bloqueado');
-modal.showModal();var f=d.getElementById('f-nombre');if(!fm.hidden&&f)f.focus({preventScroll:true});else d.getElementById('form-ok').focus()});
+modal.showModal();var f=d.getElementById('f-nombre');if(solo)d.getElementById('cerrar-modal').focus({preventScroll:true});/* sola: sin abrir el teclado */else if(!fm.hidden&&f)f.focus({preventScroll:true});else d.getElementById('form-ok').focus()}
+abrir.addEventListener('click',function(ev){ev.preventDefault();abrirModal()});
+/* Sale sola una vez por visita: a los 7 s o al bajar una pantalla. Espera si escuchan un video o ya están en el formulario. */
+var visto=false,reloj;try{visto=!!sessionStorage.getItem('bi_ventana')}catch(e){}
+function sola(){if(visto||fm.hidden)return;
+var oyendo=[].some.call(d.querySelectorAll('video'),function(v){return !v.muted&&!v.paused});
+if(oyendo||tarjeta.contains(d.activeElement)||modal.open){clearTimeout(reloj);reloj=setTimeout(sola,4000);return}
+visto=true;try{sessionStorage.setItem('bi_ventana','1')}catch(e){}
+removeEventListener('scroll',alBajar);clearTimeout(reloj);abrirModal(true)}
+function alBajar(){if(scrollY>innerHeight)sola()}
+if(!visto){reloj=setTimeout(sola,7000);addEventListener('scroll',alBajar,{passive:true})}
+abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
 modal.addEventListener('close',function(){hueco.appendChild(tarjeta);hueco.style.minHeight='';
 d.body.classList.remove('bloqueado');d.body.style.top='';raiz.style.scrollBehavior='auto';scrollTo(0,yPrevia);raiz.style.scrollBehavior='';
 if(disparador)disparador.focus({preventScroll:true})});
