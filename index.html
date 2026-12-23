@@ -1005,7 +1005,6 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="hero-texto caja">
       <h1 id="titulo"><span class="linea">Aprende a</span> <span class="linea"><em>maquillarte</em></span> <span class="linea">sin complicaciones</span></h1>
       <div class="hero-accion">
-        <a class="boton boton--vidrio hero-registro" href="#registro">Quiero mi video gratis</a>
         <p class="ficha">4 cursos · Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
@@ -1470,10 +1469,9 @@ var oyendo=[].some.call(d.querySelectorAll('video'),function(v){return !v.muted&
 if(oyendo||tarjeta.contains(d.activeElement)||modal.open){clearTimeout(reloj);reloj=setTimeout(sola,4000);return}
 visto=true;try{sessionStorage.setItem('bi_ventana','1')}catch(e){}
 removeEventListener('scroll',alBajar);clearTimeout(reloj);abrirModal(true)}
-function alBajar(){if(scrollY>innerHeight)sola()}
-if(!visto){reloj=setTimeout(sola,7000);addEventListener('scroll',alBajar,{passive:true})}
+function alBajar(){if(scrollY>innerHeight*.35)sola()}
+if(!visto){reloj=setTimeout(sola,5000);addEventListener('scroll',alBajar,{passive:true})}
 abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
-var bh=d.querySelector('.hero-registro');bh.addEventListener('click',function(ev){ev.preventDefault();visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar);try{sessionStorage.setItem('bi_ventana','1')}catch(e){}abrirModal(false,bh)});
 modal.addEventListener('close',function(){hueco.appendChild(tarjeta);hueco.style.minHeight='';
 d.body.classList.remove('bloqueado');d.body.style.top='';raiz.style.scrollBehavior='auto';scrollTo(0,yPrevia);raiz.style.scrollBehavior='';
 if(disparador)disparador.focus({preventScroll:true})});
