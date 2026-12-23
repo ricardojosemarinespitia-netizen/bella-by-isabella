@@ -327,6 +327,17 @@ h3{font-size:var(--t-h3);line-height:1.15;font-family:var(--f-display);font-weig
 .modal-rotulo{--i:0}.modal-cabeza h2{--i:1}.modal-sub{--i:2}.c-nombre{--i:3}.c-correo{--i:4}.opciones{--i:5}.boton-enviar{--i:6}.nota-datos{--i:7}
 .modal[open] .modal-rotulo,.modal[open] .modal-cabeza h2,.modal[open] .modal-sub,.modal[open] #form-video > .campo,.modal[open] #form-video > .boton-enviar,.modal[open] .nota-datos{animation:entra 720ms var(--curva) both;animation-delay:calc(160ms + var(--i) * 70ms)}
 @media (max-width:420px){.opcion span{padding:10px 12px;gap:9px;font-size:.8125rem}}
+/* Pantallas bajas (navegador de Instagram/Facebook): foto corta para que el botón de enviar se vea sin bajar */
+@media (max-width:767px) and (max-height:780px){
+  .modal-foto{height:136px}
+  .modal-foto img{object-position:30% 38%}
+  .modal-panel{margin-top:-22px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .modal .modal-rotulo{display:none}
+  .modal #form-video .opcion span{min-height:46px}
+  .modal-cabeza h2{font-size:1.5rem}
+  .modal .modal-sub{display:none}
+  .modal #form-video .campo{margin-bottom:8px}
+}
 @media (min-width:768px){
   .modal{margin:auto;width:min(940px, calc(100% - 48px));max-height:calc(100dvh - 48px);border:1px solid rgba(227,195,159,.32);box-shadow:0 60px 120px -40px rgba(0,0,0,.8)}
   .modal[open]{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);animation-name:aparece-ventana}
