@@ -983,6 +983,15 @@ a,button{-webkit-tap-highlight-color:transparent}
   .isa-foto{height:calc(var(--vh-fijo,100svh)*0.62)}
   .cierre{min-height:calc(var(--vh-fijo,100svh)*0.94)}
 }
+/* Celular y tableta: los cuatro cursos en lista vertical, antes del Full Pass */
+#cursos{scroll-margin-top:12px}
+@media (max-width:1023px){
+  .tocador{display:flex;flex-direction:column}
+  .tocador .tonos{order:-1;flex-direction:column;overflow:visible;scroll-snap-type:none;margin:0 0 34px;padding:0;gap:12px}
+  .tocador .tonos .tono{flex:none;max-width:none;width:100%;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:0 14px;padding:8px 12px 8px 8px}
+  .tocador .tonos .tono-foto{aspect-ratio:4/5}
+  .tocador .tonos .godet{display:none}
+}
 </style>
 </head>
 <body>
@@ -1005,6 +1014,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="hero-texto caja">
       <h1 id="titulo"><span class="linea">Aprende a</span> <span class="linea"><em>maquillarte</em></span> <span class="linea">sin complicaciones</span></h1>
       <div class="hero-accion">
+        <a class="boton boton--champan" href="#cursos">Ver los cursos desde US$ 19</a>
         <p class="ficha">4 cursos · Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
@@ -1306,9 +1316,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="barra-fondo" aria-hidden="true"><span class="barra-filete"></span></div>
   <div class="barra-in">
     <span class="barra-hueco" id="barra-hueco" aria-hidden="true"></span>
-    <a class="barra-cta" id="abrir-registro" href="#registro">
-      <span class="barra-texto"><span class="barra-nombre">Mi video de bienvenida</span><span class="barra-sep" aria-hidden="true">·</span><span class="barra-sub">gratis, a tu correo</span></span>
-      <span class="barra-accion"><span class="txt">Ver video gratis</span><span class="barra-flecha" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+    <a class="barra-cta" id="abrir-cursos" href="#cursos">
+      <span class="barra-texto"><span class="barra-nombre">Cursos de maquillaje</span><span class="barra-sep" aria-hidden="true">·</span><span class="barra-sub">desde US$ 19</span></span>
+      <span class="barra-accion"><span class="txt">Ver cursos</span><span class="barra-flecha" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
   </div>
 </div>
@@ -1461,17 +1471,18 @@ hueco.style.minHeight=tarjeta.offsetHeight+'px';mc.appendChild(tarjeta);
 /* Bloqueo de desplazamiento sin saltos (también en iOS): el cuerpo queda fijo donde estaba */
 d.body.style.top=-yPrevia+'px';d.body.classList.add('bloqueado');
 modal.showModal();var f=d.getElementById('f-nombre');if(solo)d.getElementById('cerrar-modal').focus({preventScroll:true});/* sola: sin abrir el teclado */else if(!fm.hidden&&f)f.focus({preventScroll:true});else d.getElementById('form-ok').focus()}
-abrir.addEventListener('click',function(ev){ev.preventDefault();abrirModal()});
-/* Sale sola una vez por visita: a los 7 s o al bajar una pantalla. Espera si escuchan un video o ya están en el formulario. */
+if(abrir)abrir.addEventListener('click',function(ev){ev.preventDefault();abrirModal()});
+/* Sale sola una vez por visita, cuando ya pasaron los cursos. Espera si escuchan un video o ya están en el formulario. */
 var visto=false,reloj;try{visto=!!sessionStorage.getItem('bi_ventana')}catch(e){}
 function sola(){if(visto||fm.hidden)return;
 var oyendo=[].some.call(d.querySelectorAll('video'),function(v){return !v.muted&&!v.paused});
 if(oyendo||tarjeta.contains(d.activeElement)||modal.open){clearTimeout(reloj);reloj=setTimeout(sola,4000);return}
 visto=true;try{sessionStorage.setItem('bi_ventana','1')}catch(e){}
 removeEventListener('scroll',alBajar);clearTimeout(reloj);abrirModal(true)}
-function alBajar(){if(scrollY>innerHeight*.35)sola()}
-if(!visto){reloj=setTimeout(sola,5000);addEventListener('scroll',alBajar,{passive:true})}
-abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
+var zonaCursos=d.getElementById('cursos');
+function alBajar(){if(zonaCursos&&zonaCursos.getBoundingClientRect().bottom<innerHeight*.6)sola()}
+if(!visto)addEventListener('scroll',alBajar,{passive:true});
+if(abrir)abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
 modal.addEventListener('close',function(){hueco.appendChild(tarjeta);hueco.style.minHeight='';
 d.body.classList.remove('bloqueado');d.body.style.top='';raiz.style.scrollBehavior='auto';scrollTo(0,yPrevia);raiz.style.scrollBehavior='';
 if(disparador)disparador.focus({preventScroll:true})});
