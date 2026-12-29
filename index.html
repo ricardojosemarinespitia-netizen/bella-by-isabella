@@ -1472,17 +1472,15 @@ hueco.style.minHeight=tarjeta.offsetHeight+'px';mc.appendChild(tarjeta);
 d.body.style.top=-yPrevia+'px';d.body.classList.add('bloqueado');
 modal.showModal();var f=d.getElementById('f-nombre');if(solo)d.getElementById('cerrar-modal').focus({preventScroll:true});/* sola: sin abrir el teclado */else if(!fm.hidden&&f)f.focus({preventScroll:true});else d.getElementById('form-ok').focus()}
 if(abrir)abrir.addEventListener('click',function(ev){ev.preventDefault();abrirModal()});
-/* Sale sola una vez por visita, cuando ya pasaron los cursos. Espera si escuchan un video o ya están en el formulario. */
+/* Sale sola una vez por visita, a los 4 segundos. Espera si escuchan un video o ya están en el formulario. */
 var visto=false,reloj;try{visto=!!sessionStorage.getItem('bi_ventana')}catch(e){}
 function sola(){if(visto||fm.hidden)return;
 var oyendo=[].some.call(d.querySelectorAll('video'),function(v){return !v.muted&&!v.paused});
 if(oyendo||tarjeta.contains(d.activeElement)||modal.open){clearTimeout(reloj);reloj=setTimeout(sola,4000);return}
 visto=true;try{sessionStorage.setItem('bi_ventana','1')}catch(e){}
-removeEventListener('scroll',alBajar);clearTimeout(reloj);abrirModal(true)}
-var zonaCursos=d.getElementById('cursos');
-function alBajar(){if(zonaCursos&&zonaCursos.getBoundingClientRect().bottom<innerHeight*.6)sola()}
-if(!visto)addEventListener('scroll',alBajar,{passive:true});
-if(abrir)abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj);removeEventListener('scroll',alBajar)});
+clearTimeout(reloj);abrirModal(true)}
+if(!visto)reloj=setTimeout(sola,4000);
+if(abrir)abrir.addEventListener('click',function(){visto=true;clearTimeout(reloj)});
 modal.addEventListener('close',function(){hueco.appendChild(tarjeta);hueco.style.minHeight='';
 d.body.classList.remove('bloqueado');d.body.style.top='';raiz.style.scrollBehavior='auto';scrollTo(0,yPrevia);raiz.style.scrollBehavior='';
 if(disparador)disparador.focus({preventScroll:true})});
