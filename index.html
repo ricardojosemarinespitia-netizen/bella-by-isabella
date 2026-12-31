@@ -1017,6 +1017,20 @@ a,button{-webkit-tap-highlight-color:transparent}
   .hero-texto{padding-bottom:max(16px, calc(env(safe-area-inset-bottom) + 12px))}
 }
 @media (min-width:768px){.hero-quien{color:var(--suave);margin-bottom:14px}}
+/* Celular: ventana centrada en la pantalla (no pegada abajo), con la cara de Isa despejada */
+@media (max-width:767px){
+  .modal{margin:auto;width:calc(100% - 28px);max-height:calc(100dvh - 28px);border:1px solid rgba(227,195,159,.35);border-radius:6px;box-shadow:0 30px 80px -20px rgba(0,0,0,.75)}
+  .modal-foto{height:clamp(150px, 25svh, 210px)}
+  .modal-foto img{width:135%;max-width:none;height:auto;margin-top:-42%}
+  .modal-foto{-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 68%,transparent 100%)}
+  .modal-cerrar{background:rgba(42,14,12,.82)}
+  .modal-foto::after{background:radial-gradient(130px 120px at 100% 0,rgb(42,14,12) 45%,rgba(42,14,12,0) 100%);mix-blend-mode:normal}
+  .modal-panel{margin-top:-14px}
+}
+@media (max-width:380px){
+  .modal .opcion span{padding:10px 8px;gap:7px;font-size:.75rem}
+  .modal .boton-enviar{letter-spacing:.1em;white-space:nowrap}
+}
 </style>
 </head>
 <body>
