@@ -992,6 +992,31 @@ a,button{-webkit-tap-highlight-color:transparent}
   .tocador .tonos .tono-foto{aspect-ratio:4/5}
   .tocador .tonos .godet{display:none}
 }
+
+/* Primera pantalla en celular: los cursos se asoman con su precio */
+.hero-quien{font-size:.875rem;line-height:1.4;color:var(--luz);margin-bottom:8px}
+.hero-cursos{display:none;list-style:none;margin:0;padding:0}
+@media (max-width:767px){
+  .hero-medio video{height:74%;object-position:50% 12%}
+  .hero-velo{background:linear-gradient(180deg,rgba(20,5,4,.38) 0%,transparent 16%,transparent 24%,rgba(42,14,12,.5) 38%,rgba(42,14,12,.8) 52%,var(--sombra) 70%)}
+  .hero h1{font-size:clamp(1.75rem,8.3vw,2.3rem);line-height:1.02;margin-bottom:16px}
+  .hero h1 .linea{display:inline}
+  .hero h1 .linea:last-child{display:block}
+  .hero-cursos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1 * var(--m)) 16px;padding:0 var(--m);scroll-padding-left:var(--m)}
+  .hero-cursos::-webkit-scrollbar{display:none}
+  .hero-cursos li{flex:0 0 37vw;max-width:160px;scroll-snap-align:start}
+  .hero-cursos a{position:relative;display:block;height:clamp(138px,24svh,176px);overflow:hidden;border-radius:4px;color:var(--luz);text-decoration:none;background:var(--vino)}
+  .hero-cursos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .hero-cursos a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(30,9,8,.9) 100%)}
+  .hc-txt{position:absolute;z-index:1;left:10px;right:8px;bottom:9px;display:block}
+  .hc-nombre{display:block;font-size:.875rem;line-height:1.2}
+  .hc-precio{display:block;margin-top:3px;font-size:1rem;color:var(--champan)}
+  .hero-accion{gap:10px}
+  .hc-extra{display:none}
+  .hero-accion .boton{max-width:none}
+  .hero-texto{padding-bottom:max(16px, calc(env(safe-area-inset-bottom) + 12px))}
+}
+@media (min-width:768px){.hero-quien{color:var(--suave);margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -1012,10 +1037,17 @@ a,button{-webkit-tap-highlight-color:transparent}
       </header>
     </div>
     <div class="hero-texto caja">
+      <p class="hero-quien">Clases online con Isabella Jiménez Lafaurie</p>
       <h1 id="titulo"><span class="linea">Aprende a</span> <span class="linea"><em>maquillarte</em></span> <span class="linea">sin complicaciones</span></h1>
+      <ul class="hero-cursos" aria-label="Cursos">
+        <li><a href="curso/soft-glam-express/"><picture><source type="image/avif" srcset="media/trabajo-1-480.avif"><source type="image/webp" srcset="media/trabajo-1-480.webp"><img src="media/trabajo-1-480.jpg" width="480" height="600" alt="" decoding="async"></picture><span class="hc-txt"><span class="hc-nombre">Soft Glam Express</span><span class="hc-precio">US$ 19</span></span></a></li>
+        <li><a href="curso/soft-glam-masterclass/"><picture><source type="image/avif" srcset="media/trabajo-4-480.avif"><source type="image/webp" srcset="media/trabajo-4-480.webp"><img src="media/trabajo-4-480.jpg" width="480" height="600" alt="" decoding="async"></picture><span class="hc-txt"><span class="hc-nombre">Soft Glam Masterclass</span><span class="hc-precio">US$ 29</span></span></a></li>
+        <li><a href="curso/piel-blindada/"><picture><source type="image/avif" srcset="media/foto-brocha-480.avif"><source type="image/webp" srcset="media/foto-brocha-480.webp"><img src="media/foto-brocha-480.jpg" width="480" height="600" alt="" decoding="async"></picture><span class="hc-txt"><span class="hc-nombre">Piel Blindada</span><span class="hc-precio">US$ 47</span></span></a></li>
+        <li><a href="curso/aerografia/"><picture><source type="image/avif" srcset="media/foto-aerografo-480.avif"><source type="image/webp" srcset="media/foto-aerografo-480.webp"><img src="media/foto-aerografo-480.jpg" width="480" height="600" alt="" decoding="async"></picture><span class="hc-txt"><span class="hc-nombre">Aerografía</span><span class="hc-precio">US$ 57</span></span></a></li>
+      </ul>
       <div class="hero-accion">
         <a class="boton boton--champan" href="#cursos">Ver los cursos desde US$ 19</a>
-        <p class="ficha">4 cursos · Acceso para siempre · Garantía de 7 días</p>
+        <p class="ficha"><span class="hc-extra">4 cursos · </span>Acceso para siempre · Garantía de 7 días</p>
       </div>
     </div>
   </div>
