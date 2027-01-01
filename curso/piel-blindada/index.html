@@ -789,6 +789,23 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1351217757048069&amp;ev=PageView&amp;noscript=1"></noscript>
 <script>
+/* Precios en pesos para Colombia (zona horaria del celular o PC); los demás países ven dólares.
+   Valores leídos en Hotmart el 1 de enero de 2027 y redondeados a la centena: si cambia la tasa, actualizarlos aquí. */
+(function(){
+'use strict';
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+if(z!=='America/Bogota')return;
+var COP={19:'69.600',29:'106.200',47:'172.100',57:'208.800',97:'355.300',152:'556.700',55:'201.400'},d=document,n,t=[];
+var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,{acceptNode:function(x){return /^(SCRIPT|STYLE|NOSCRIPT)$/.test(x.parentNode.nodeName)?2:1}});
+while((n=w.nextNode()))if(n.data.indexOf('US$')>-1)t.push(n);
+t.forEach(function(x){x.data=x.data.replace(/US\$[\s\u00a0]*(\d+)/g,function(m,v){return COP[v]?'$\u00a0'+COP[v]:m})});
+[].forEach.call(d.querySelectorAll('.precio-grande small'),function(s){var v=s.nextSibling;if(v&&COP[v.data.trim()]){s.textContent='$';v.data=COP[v.data.trim()]}});
+function poner(q,x){var e=d.querySelector(q);if(e)e.textContent=x}
+var suma=d.querySelector('.fp-precio .linea-humo span');if(suma)suma.remove();
+poner('.nota-precios','Precios aproximados en pesos colombianos. Paga por Hotmart con Nequi, Efecty, Addi o tarjeta hasta en 12 cuotas.');
+poner('.fp-seguro','Nequi, Efecty, Addi o tarjeta hasta en 12 cuotas. Garantía de 7 días');
+poner('.seguro','Precio aproximado en pesos. Paga por Hotmart con Nequi, Efecty, Addi o tarjeta hasta en 12 cuotas. El acceso te llega a tu correo.');
+})();
 (function(){
 'use strict';
 /* Páginas de curso. Mismos productos, enlaces de pago y eventos que la landing (app.js). */
